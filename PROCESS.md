@@ -85,6 +85,11 @@ Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/che
 
 ## Repository settings
 
+repo-floor runs with the `contents: read` token each repository's workflow grants it, and that token
+cannot read the settings under `repository:` in [`repository-floor.yml`](repository-floor.yml):
+repo-floor reports each "not verified" and passes until it runs with a token that can read them
+([What this does not catch](https://github.com/WisewareOrg/wise-ci/blob/main/repo-floor/README.md#what-this-does-not-catch)).
+
 ### PROC-011 — Repository floor
 
 Each repository's settings shall meet at least those stated in
@@ -107,5 +112,29 @@ Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-
 ### PROC-014 — Default-branch force-push
 
 The default branch shall not be force-pushed.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-016 — Squash-only merges
+
+A pull request shall be merged only by squash.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-017 — Squash commit title
+
+A squash merge's commit title shall default to the pull request's title.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-018 — Auto-merge
+
+A pull request shall be eligible for auto-merge.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-019 — Head-branch deletion
+
+A pull request's head branch shall be deleted when the pull request is merged.
 
 Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
