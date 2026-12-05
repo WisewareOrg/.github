@@ -1,7 +1,7 @@
 # Minimum repository settings for every repository in WisewareOrg (PROC-011, PROCESS.md).
-# rulesets: follows the GitHub REST ruleset shape (repos/{owner}/{repo}/rulesets); repository:
-# follows the GitHub REST repository shape (repos/{owner}/{repo}). Fields not listed here are not
-# part of the floor.
+# rulesets: GitHub REST ruleset shape (repos/{owner}/{repo}/rulesets).
+# repository: GitHub REST repository shape (repos/{owner}/{repo}).
+# Fields not listed here are not part of the floor.
 rulesets:
   - name: process-gates
     target: branch

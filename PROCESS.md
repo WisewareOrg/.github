@@ -118,8 +118,7 @@ Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-
 
 ### PROC-017 — Squash commit title
 
-A squash merge shall title the commit it puts on the target branch with the pull request's
-title.
+A squash merge's commit title shall default to the pull request's title.
 
 Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
 
