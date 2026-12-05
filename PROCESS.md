@@ -109,3 +109,28 @@ Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-
 The default branch shall not be force-pushed.
 
 Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-016 — Squash-only merges
+
+A pull request shall be merged only by squash.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-017 — Squash commit title
+
+A squash merge shall title the commit it puts on the target branch with the pull request's
+title.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-018 — Auto-merge
+
+A pull request shall be eligible for auto-merge.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### PROC-019 — Head-branch deletion
+
+A pull request's head branch shall be deleted when the pull request is merged.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)

@@ -1,6 +1,7 @@
 # Minimum repository settings for every repository in WisewareOrg (PROC-011, PROCESS.md).
-# GitHub REST ruleset shape (repos/{owner}/{repo}/rulesets). Fields not listed here are not part
-# of the floor.
+# rulesets: follows the GitHub REST ruleset shape (repos/{owner}/{repo}/rulesets); repository:
+# follows the GitHub REST repository shape (repos/{owner}/{repo}). Fields not listed here are not
+# part of the floor.
 rulesets:
   - name: process-gates
     target: branch
@@ -46,3 +47,17 @@ rulesets:
       - type: deletion
       # PROC-014
       - type: non_fast_forward
+
+repository:
+  # PROC-016
+  allow_squash_merge: true
+  # PROC-016
+  allow_merge_commit: false
+  # PROC-016
+  allow_rebase_merge: false
+  # PROC-017
+  squash_merge_commit_title: PR_TITLE
+  # PROC-018
+  allow_auto_merge: true
+  # PROC-019
+  delete_branch_on_merge: true
