@@ -85,6 +85,11 @@ Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/che
 
 ## Repository settings
 
+Under the `contents: read` token each repository's workflow grants it, repo-floor cannot read the
+settings PROC-016 to PROC-019 state: it reports each "not verified" and passes until it runs with a
+token that can read them
+([What this does not catch](https://github.com/WisewareOrg/wise-ci/blob/main/repo-floor/README.md#what-this-does-not-catch)).
+
 ### PROC-011 — Repository floor
 
 Each repository's settings shall meet at least those stated in
