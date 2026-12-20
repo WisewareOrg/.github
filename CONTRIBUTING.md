@@ -30,7 +30,11 @@ asking for review.
 ## Decisions and documentation
 
 A choice that rejected a real alternative is written down as a decision record in the repository
-before the code that carries it out.
+before the code that carries it out. A maintained tool is preferred to code of our own; a piece built
+instead says why no tool fits.
+
+A check is trusted only after it has been seen to fail: seed the defect it exists to catch, confirm
+the seed landed, and confirm a valid input spelled differently still passes.
 
 Cite an issue, pull request, requirement or decision record by its number and its name. Cite a
 section by its heading, never by line number, with a link that resolves.
