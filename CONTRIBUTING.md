@@ -1,0 +1,43 @@
+# Contributing to WisewareOrg
+
+This is the contributing guide for every repository in WisewareOrg. No repository carries one of its
+own ([PROC-020](PROCESS.md#proc-020--organization-contributing-guide)). What a repository is, how to
+set up a clone and how to run its checks are in that repository's README.
+
+## Start from an issue
+
+Open an issue in the repository before you branch: the branch is named from it. The requirements a
+branch, its issue and its pull request must meet are in [`PROCESS.md`](PROCESS.md) § "Branches,
+tickets and pull requests", and the gates check them on every pull request.
+
+A closing keyword such as `Closes #N` records the issue in the pull request's Development field only
+when the pull request targets the default branch. A pull request into any other branch has its issue
+linked by hand
+([PROC-006](PROCESS.md#proc-006--development-link)).
+
+## Getting a change merged
+
+Size a change by what a reviewer can read in one sitting, and keep the diff to the files the change
+intends.
+
+A pull request lands as one squash commit: its subject is the pull request's title, and its body is
+the branch's commit messages. Put the reasoning for a change in its commit messages.
+
+Reviewers judge a pull request against the
+[reviewer mandates](https://github.com/tjwise99/dotfiles/tree/main/claude/reviews); read them before
+asking for review.
+
+## Decisions and documentation
+
+A choice that rejected a real alternative is written down as a decision record in the repository
+before the code that carries it out.
+
+Cite an issue, pull request, requirement or decision record by its number and its name. Cite a
+section by its heading, never by line number, with a link that resolves.
+
+## Public repositories
+
+Every WisewareOrg repository is public. No tracked file — document, test fixture or comment — holds
+an identifier of a real device, network or site: an address, hostname, SSID, MAC, serial number,
+machine-id, or key material or its hash. Real values stay in gitignored files, and a test that needs
+an address uses a documentation address.

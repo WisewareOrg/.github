@@ -1,7 +1,8 @@
 # WisewareOrg process
 
-These requirements apply to every repository in WisewareOrg. Each repository's `CONTRIBUTING.md`
-links here alongside its own contribution rules. Each requirement names the gate that enforces it.
+These requirements apply to every repository in WisewareOrg. How to take part is
+[`CONTRIBUTING.md`](CONTRIBUTING.md), the one contributing guide for every repository. Each
+requirement names the gate that enforces it.
 
 ## Branches, tickets and pull requests
 
@@ -107,5 +108,15 @@ Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-
 ### PROC-014 — Default-branch force-push
 
 The default branch shall not be force-pushed.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+## Repository contents
+
+### PROC-020 — Organization contributing guide
+
+A repository other than WisewareOrg/.github shall carry no contributing guide of its own: no file
+named `CONTRIBUTING`, with any extension and in any letter case, at its root or in `docs/` or
+`.github/`. GitHub then serves [`CONTRIBUTING.md`](CONTRIBUTING.md) from this repository to it.
 
 Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
