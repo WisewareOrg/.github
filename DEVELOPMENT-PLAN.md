@@ -30,8 +30,8 @@ each verification item is a test case that traces to the requirement it verifies
 
 ## Design and decisions
 
-A decision that earns a record is written to the [ADR template](ADR-TEMPLATE.md) before the code that
-carries it out.
+A decision that earns a record is written to the [ADR template](ADR-TEMPLATE.md) before the code
+that carries it out.
 
 ## Implementation and verification
 
