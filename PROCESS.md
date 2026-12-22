@@ -137,14 +137,15 @@ Every repository uses these four tiers, by these names.
 | **contract** | The product's code against a real outside system, service or tool it depends on | That outside interface |
 | **system** | The built product as a whole | The requirements |
 
-- **TST-3.** A test belongs to the tier that matches what it runs. A kind of test (function, load,
+- **TST-3.** A test belongs to the tier that matches what it runs. A test at any tier may be the
+  one a verification item points at (TRC-2). A kind of test (function, load,
   fuzzing, security) runs at one of the four tiers and is not a tier.
 - **TST-4.** Each fact is proven once, at the lowest tier that can show it.
 - **TST-5.** There is no acceptance tier. Acceptance is the product in use by the person it was
   built for. It has no test cases and no trace.
 - **TST-6.** `docs/TESTING.md` says what each tier covers in that repository.
-- **TST-7.** Every test of every tier is run by automation on the revision to be accepted, and a
-  change is accepted only when all of them pass.
+- **TST-7.** Every check, including every test of every tier, is run by automation on the revision
+  to be accepted, and a change is accepted only when all of them pass.
 
 ### Test cases
 
