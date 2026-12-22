@@ -19,15 +19,15 @@ record. That record is the input to the next step and the thing the result is ch
 |---|---|
 | Need | What a user wants of the product, and why |
 | Requirement | One thing the product shall do so that a need is met |
+| Process requirement | One thing a repository or a change shall meet. The PROC items under Change control are process requirements, and a check enforces each |
 | Verification item | One test case that shows a requirement is met |
 | Requirements tree | The needs, requirements and verification items of a product, with the trace between them |
 | Design | The parts of a product, what each is responsible for, and how they connect |
 | Test case | The inputs, the conditions and the expected result of one test |
-| Tier | One of the four levels at which tests run: unit, integration, contract, system |
-| Kind of test | What a test looks for: function, load, fuzzing, security. A kind runs at a tier; it is not one |
-| Check | An automated test of the repository, run on every change |
+| Tier | A level at which tests run |
+| Kind of test | What a test looks for, such as function, load or security |
+| Check | Anything automation runs against a change and that passes or fails: a test, or an analysis of the code or the repository |
 | Defect | Behaviour of the product that contradicts an accepted requirement, or that is wrong and that no requirement covers |
-| Mock | Anything that stands in for a real part in a test |
 
 ## The order of work
 
@@ -36,7 +36,7 @@ record. That record is the input to the next step and the thing the result is ch
 | 1. Need | What a user wants of the product, and why | The user |
 | 2. Requirement | What the product shall do to meet the need | Its need |
 | 3. Design | The change to the product's design | Its requirements |
-| 4. Test cases | The cases that will show each requirement is met | Its requirements |
+| 4. Test cases | The cases that will show each requirement is met and each part of the design works | Its requirements and its design |
 | 5. Tests | The test cases as tests, seen to fail | The test cases |
 | 6. Code | The least code that makes the tests pass | Its tests and its design |
 | 7. Review | Findings, and how each was resolved | This plan |
@@ -44,8 +44,8 @@ record. That record is the input to the next step and the thing the result is ch
 - **ORD-1.** A step starts from the record of the step before it.
 - **ORD-2.** The needs and requirements a change adds or alters are reviewed and accepted before
   design or code proceeds against them.
-- **ORD-3.** A change to the product's behaviour changes the requirement first, then the test
-  cases, then the tests, then the code.
+- **ORD-3.** A change to behaviour a requirement states changes the requirement first, then the
+  test cases, then the tests, then the code.
 - **ORD-4.** Code is written only to make a failing test pass, and only as much as that takes.
 
 Source: NPR 7150.2D chapter 4 (the life cycle); ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860036 (the
@@ -58,7 +58,7 @@ requirements are approved at a review of their own); ISTQB Foundation Level Syll
 
 - **REQ-1.** The requirements tree holds what the product is needed to do: its function, its
   performance and how it is operated. It is kept light.
-- **REQ-2.** The tree has three tiers, each traced to the one above: needs, requirements and
+- **REQ-2.** The tree has three levels, each traced to the one above: needs, requirements and
   verification items.
 - **REQ-3.** Other obligations are written in the document that owns them, and not in the tree:
 
@@ -71,6 +71,8 @@ requirements are approved at a review of their own); ISTQB Foundation Level Syll
 | How code in a language is written | The organization's standard for that language |
 
 ### How a requirement is written
+
+These rules govern the needs and requirements in a product's tree.
 
 - **REQ-4, one obligation.** A requirement is one *shall* statement with one subject and one
   verifiable obligation.
@@ -88,15 +90,17 @@ requirements are approved at a review of their own); ISTQB Foundation Level Syll
 ### Traceability
 
 - **TRC-1.** Every need has a requirement, every requirement a verification item, and every
-  verification item a system test that exists and runs.
-- **TRC-2.** The trace runs one way. A requirement must reach a test; a test need not reach a
-  requirement. A test of how the product is built, such as a unit test of a data structure, has no
-  item in the tree.
-- **TRC-3.** When an item changes, the items traced from it are read again against it.
+  verification item a test that exists and runs. Inside the tree each item also traces back to its
+  parent.
+- **TRC-2.** A verification item's test runs at the lowest tier that shows the requirement is met.
+- **TRC-3.** Between the tree and the tests the trace runs one way. A requirement must reach a
+  test; a test need not reach a requirement. A test of how the product is built, such as a unit
+  test of a data structure, has no item in the tree.
+- **TRC-4.** When an item changes, the items traced from it are read again against it.
 
 Source: ECSS-E-ST-10-06C §8 (how a technical requirement is formulated); NASA/SP-2016-6105 Rev 2
 Appendix C, which is the review checklist for a requirement; NPR 7150.2D §4.1.2 (SWE-050) and
-§3.12.1 (SWE-052). Organization decisions: REQ-1, REQ-3, and TRC-2.
+§3.12.1 (SWE-052). Organization decisions: REQ-1, REQ-3, TRC-2 and TRC-3.
 
 ## Design
 
@@ -126,12 +130,12 @@ Architecture Decisions"; NASA/SP-2016-6105 Rev 2 §6.8. Organization decisions: 
 
 Every repository uses these four tiers, by these names.
 
-| Tier | What runs | Verified against | In the tree |
-|---|---|---|---|
-| **unit** | One part in isolation | Its design | No |
-| **integration** | The product's own parts working together across their interfaces | The design and the interface definitions | No |
-| **contract** | The product's code against a real outside system, service or tool it depends on | That outside interface | No |
-| **system** | The built product as a whole | The requirements | Yes, through a verification item |
+| Tier | What runs | Verified against |
+|---|---|---|
+| **unit** | One part in isolation | Its design |
+| **integration** | The product's own parts working together across their interfaces | The design and the interface definitions |
+| **contract** | The product's code against a real outside system, service or tool it depends on | That outside interface |
+| **system** | The built product as a whole | The requirements |
 
 - **TST-3.** A test belongs to the tier that matches what it runs. A kind of test (function, load,
   fuzzing, security) runs at one of the four tiers and is not a tier.
@@ -139,34 +143,39 @@ Every repository uses these four tiers, by these names.
 - **TST-5.** There is no acceptance tier. Acceptance is the product in use by the person it was
   built for. It has no test cases and no trace.
 - **TST-6.** `docs/TESTING.md` says what each tier covers in that repository.
-- **TST-7.** Tests are run by automation, and at least one suite runs before a change is accepted.
+- **TST-7.** Every test of every tier is run by automation on the revision to be accepted, and a
+  change is accepted only when all of them pass.
 
 ### Test cases
 
 - **TST-8.** A verification item is a test case: the inputs, the conditions and the expected
   result.
 - **TST-9.** The test cases for a requirement are derived from the requirement and written before
-  the code. They cover its normal range, each boundary of every quantity it states, and its
-  off-nominal conditions: invalid input and the failure of what it depends on.
-- **TST-10.** Inputs that take the same path are one class, and one case covers the class. Cases
-  that differ only in their data are one test over a table of cases.
+  the code. They cover its normal range, both sides of each boundary of every quantity it states, and
+  its off-nominal conditions: invalid input and the failure of what it depends on. The test cases
+  for a part of the design are derived from the design in the same way.
+- **TST-10.** Inputs the requirement or the design treats alike are one class, and one case
+  covers the class. Cases that differ only in their data are one test over a table of cases.
 
 ### What makes a test worth having
 
 - **TST-11.** A test must fail when the code is broken. A test that would pass for a wrong
   implementation measures nothing.
-- **TST-12.** A test is seen to fail before the code that passes it is written.
+- **TST-12.** A test is seen to fail, because the behaviour it tests is missing, before the code
+  that passes it is written.
 - **TST-13.** The same revision gives the same result on every run. A test that passes only
-  sometimes is a defect, and its cause is found.
+  sometimes is broken, and its cause is found and fixed.
 
 ### Coverage
 
 - **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
-  it was checked.
+  it was checked. It is measured by line, and by branch where the language's tools measure
+  branches.
 - **TST-15.** Code that no test reaches fails the change. It means one of two things. Something
   was overbuilt, and the code is removed. Or something was underspecified, and the missing case is
-  added to the requirement or the test cases before the code stays.
-- **TST-16.** There is no percentage to meet.
+  added to the requirement or the test cases before the code stays. Code that runs in only one
+  configuration is reached by running the tests in that configuration.
+- **TST-16.** The gate is unreached code itself. There is no percentage to meet.
 
 Source: ISTQB Foundation Level Syllabus v4.0.1 §2.2.1 (test levels, distinguished "to avoid
 overlapping of test activities"), §2.2.2 (kinds of test), §4.2 (equivalence partitioning, boundary
@@ -175,13 +184,13 @@ ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b ta
 §4.4.6 (SWE-186), §4.5.9 (SWE-189), note; OSPS-QA-06.01; Beck, "Canon TDD"; Google Engineering
 Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
 Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
-TST-1's exclusion of the other three methods, the four tier names, TST-5, TST-15 as a gate, and
-TST-16.
+TST-1's exclusion of the other three methods, the four tier names and what each is verified
+against, TST-5, TST-7's requirement that every tier pass, TST-15 as a gate, and TST-16.
 
 ## Code
 
-- **COD-1.** Each language the organization accepts has an organization standard: a document,
-  kept beside this plan, that names the published coding standard for the language and the tools
+- **COD-1.** Each language the organization accepts has an organization standard: a document
+  in this repository, under `standards/`, that names the published coding standard for the language and the tools
   that enforce it. A repository follows the standard for each language it writes.
 - **COD-2.** Static analysis checks the code against that standard on every change.
 - **COD-3.** A finding is fixed, or recorded where it occurs with its reason.
@@ -193,8 +202,8 @@ decision: one standard per language, held by the organization.
 
 ## Checks
 
-- **CHK-1.** A check is relied on only after it has been seen to fail on the defect it exists to
-  catch.
+- **CHK-1.** A check is relied on only after it has been seen to fail on what it exists to catch
+  and to pass on a valid input.
 
 Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools that
 are relied on.
@@ -216,7 +225,8 @@ Organization decision: REV-4.
 
 - **DEF-1.** A defect is recorded as a `bug` issue that says which it is: the product contradicts
   an accepted requirement, or the product is wrong and no requirement covers it.
-- **DEF-2.** The fix adds the test that would have caught the defect. Where the requirement was
+- **DEF-2.** The fix adds the test case and the test that would have caught the defect, at the
+  lowest tier that shows it. Where the requirement was
   missing, the fix writes the requirement first.
 - **DEF-3.** There are no severity levels. Where a defect is serious enough, the process that let
   it through is reviewed and this plan is changed.
@@ -351,7 +361,8 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
 ## Security
 
 - **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline, with one
-  exception: approval by a second person (OSPS-QA-07.01) is replaced by the review REV-1 requires.
+  exception: approval by a second person (OSPS-QA-07.01) is replaced by the review REV-1 requires,
+  and by REV-4 for an automated dependency update.
 - **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
@@ -362,11 +373,13 @@ projects with more maintainers and users.
 
 ## Release
 
-- **REL-1.** A release is built by automation from a tagged revision.
+- **REL-1.** A release is built by automation from a tagged revision of the default branch on
+  which every test passed.
 - **REL-2.** A release has a Semantic Versioning identifier and a description of what changed and
   what defects are known.
 
 Source: NPR 7150.2D §4.4.7 (SWE-063); ECSS-E-ST-40C Rev.1 Annex G; Semantic Versioning 2.0.0.
+Organization decision: that the released revision is one on which every test passed.
 
 ## What every repository keeps
 
@@ -392,9 +405,8 @@ Organization decision: the names and locations.
 
 ## Applying and changing this plan
 
-- **PLN-1.** The plan applies to every change made after it is adopted. What a repository does not
-  meet on that day is recorded as issues in that repository, and does not block a change that
-  neither touches it nor makes it worse.
+- **PLN-1.** What a repository does not meet of this plan is a defect in that repository. It is
+  fixed before any new work proceeds.
 - **PLN-2.** The plan is a baseline. It changes, by the same process as any other change, when
   practice shows a rule to be wrong, missing or not worth its cost. A rule keeps its identifier for
   as long as it exists.
