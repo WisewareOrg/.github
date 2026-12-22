@@ -36,7 +36,7 @@ can say whether it does it.
 
 Source: NPR 7150.2D chapter 4 (the life cycle); ECSS-E-ST-40C Rev.1, project reviews
 (ECSS-E-ST-40_0860036 to 0860041); ISTQB Foundation Level Syllabus v4.0.1 §2.1.3 (tests defined
-before the code). The organization's own: the order in ORD-3, and ORD-4.
+before the code). No published source found for: the order in ORD-3, and ORD-4.
 
 ## Requirements
 
@@ -75,7 +75,7 @@ before the code). The organization's own: the order in ORD-3, and ORD-4.
 
 Source: ECSS-E-ST-10-06C §8 (requirements for formulating technical requirements);
 NASA/SP-2016-6105 Rev 2 Appendix C, which is the review checklist for a requirement; NPR 7150.2D
-§4.1.2 (SWE-050). The organization's own: REQ-1, REQ-3, that a requirement names no other item
+§4.1.2 (SWE-050). No published source found for: REQ-1, REQ-3, that a requirement names no other item
 (REQ-8), the two-sentence limit (REQ-9), and that an identifier is never reused (REQ-11).
 
 ### Traceability
@@ -87,8 +87,7 @@ NASA/SP-2016-6105 Rev 2 Appendix C, which is the review checklist for a requirem
 - **TRC-3.** A test encodes a requirement that can be named. A test that encodes none is removed
   or its requirement is written.
 
-Source: NPR 7150.2D §3.12.1 (SWE-052); ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860142. The
-organization's own: that the re-reading happens within the same change (TRC-2).
+Source: NPR 7150.2D §3.12.1 (SWE-052); ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860142. No published source found for: that the re-reading happens within the same change (TRC-2).
 
 ## Verification
 
@@ -112,8 +111,7 @@ organization's own: that the re-reading happens within the same change (TRC-2).
 
 Source: ECSS-Q-ST-80C Rev.1 §3 (definition of a test case); ECSS-E-ST-40C Rev.1 §5.5.3.2 and
 §5.6.3 (boundary and robustness cases); ISTQB Foundation Level Syllabus v4.0.1 §4.2 (equivalence
-partitioning, boundary value analysis); NASA-STD-8739.8B Table 1, SWE-065b task 2. The
-organization's own: VER-1's exclusion of the other three methods, which
+partitioning, boundary value analysis); NASA-STD-8739.8B Table 1, SWE-065b task 2. No published source found for: VER-1's exclusion of the other three methods, which
 NASA/SP-2016-6105 Rev 2 §5.3 lists beside test; VER-6.
 
 ### Test tiers
@@ -126,8 +124,8 @@ NASA/SP-2016-6105 Rev 2 §5.3 lists beside test; VER-6.
   that fails the moment the two diverge.
 - **VER-11.** A requirement on the product is verified on the built product in the environment it
   is used in. A test of a part does not verify a requirement on the whole.
-- **VER-12.** Every test in the repository is run by automation, when its tier states. A test no
-  runner reaches is a defect.
+- **VER-12.** Tests are run by automation, when their tier states, and at least one suite runs
+  before a change is accepted.
 
 ### What makes a test worth having
 
@@ -139,7 +137,7 @@ NASA/SP-2016-6105 Rev 2 §5.3 lists beside test; VER-6.
 - **VER-15.** A test asserts the outcome that matters. That a function was called, or returned
   something, is not an outcome.
 - **VER-16.** The same revision gives the same result on every run. A test that passes only
-  sometimes is a defect, and is never retried into passing.
+  sometimes is a defect, and its cause is found.
 - **VER-17.** A test is never loosened, skipped or deleted to make a change pass.
 - **VER-18.** A test tests behaviour the repository owns. It uses the real thing wherever the real
   thing can run. A mock is a claim about a contract, and is used only where that contract is held
@@ -148,9 +146,9 @@ NASA/SP-2016-6105 Rev 2 §5.3 lists beside test; VER-6.
 Source: ECSS-Q-ST-80C Rev.1 §6.3.5 (a test strategy for each level); ISTQB Foundation Level
 Syllabus v4.0.1 §5.1.6 (test pyramid) and §2.1.3 (test-first); NPR 7150.2D §4.5.8 (SWE-073) and
 §4.4.6 (SWE-186); Beck, "Canon TDD" (2023); Google Engineering Practices, reviewer guide ("Will
-the tests actually fail when the code is broken?"). The organization's own: VER-9, the shared
-definition in VER-10, VER-12, the "one right reason" of VER-14, "never retried" in VER-16, and
-VER-17.
+the tests actually fail when the code is broken?"); OSPS-QA-06.01 (a test suite runs before a
+change is accepted). No published source found for: VER-9, the shared definition in VER-10, the
+"one right reason" of VER-14, and VER-17.
 
 ### Coverage
 
@@ -191,7 +189,7 @@ test). ISTQB Foundation Level Syllabus v4.0.1 §4.2 for the classes of input.
 
 Source: NPR 7150.2D §4.2.3 (SWE-057), §4.3.2 (SWE-058), §3.1.2 (SWE-033); ECSS-E-ST-40C Rev.1,
 ECSS-E-ST-40_0860059; Nygard, "Documenting Architecture Decisions" (2011); NASA/SP-2016-6105 Rev 2
-§6.8 (decision analysis). The organization's own: "defined once" in DES-2, and the preference in
+§6.8 (decision analysis). No published source found for: "defined once" in DES-2, and the preference in
 DES-4.
 
 ## Code
@@ -207,7 +205,7 @@ DES-4.
 
 Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §3.11.6 (SWE-207), §3.11.7 (SWE-185),
 §5.1.4 (SWE-081); ECSS-Q-ST-80C Rev.1 §6.3.4; NIST SP 800-218 PW.5.1 and PW.7.2; MISRA
-Compliance:2020 §3.4 and §4 (fixing or recording a deviation). The organization's own: that no
+Compliance:2020 §3.4 and §4 (fixing or recording a deviation). No published source found for: that no
 analyser is advisory (COD-2).
 
 ## Checks
@@ -220,7 +218,7 @@ analyser is advisory (COD-2).
 - **CHK-3.** A check that finds nothing to examine fails.
 
 Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools
-relied on. The organization's own: the order in CHK-1, the seeded run in CHK-2, and CHK-3.
+relied on. No published source found for: the order in CHK-1, the seeded run in CHK-2, and CHK-3.
 
 ## Review
 
@@ -237,7 +235,7 @@ relied on. The organization's own: the order in CHK-1, the seeded run in CHK-2, 
 
 Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); NASA-STD-8739.9 (entry and exit
 criteria; the author is not the reviewer); ISTQB Foundation Level Syllabus v4.0.1 §1.5.3 and
-§3.2.2. The organization's own: that a breach is not waived (REV-3), and REV-5.
+§3.2.2. No published source found for: that a breach is not waived (REV-3), and REV-5.
 
 ## Change control
 
@@ -373,7 +371,7 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
   Each mitigation is a requirement.
 
 Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154), §3.11.5 (SWE-159);
-OWASP, *Threat Modeling*. The organization's own: meeting all three levels, where the Baseline
+OWASP, *Threat Modeling*. No published source found for: meeting all three levels, where the Baseline
 intends the upper two for projects with more maintainers and users, and that each mitigation is a
 requirement.
 
@@ -387,7 +385,7 @@ requirement.
   release.
 
 Source: NPR 7150.2D §4.4.7 (SWE-063), §4.6.4 (SWE-194); ECSS-E-ST-40C Rev.1 Annex G (the
-release document lists unsolved problems); Semantic Versioning 2.0.0. The organization's own: that
+release document lists unsolved problems); Semantic Versioning 2.0.0. No published source found for: that
 every check passed on the tagged revision (REL-1).
 
 ## What every repository keeps
@@ -410,8 +408,7 @@ cite it and do not restate it.
   the reason. A rule that applies and is not yet met is an open issue there, never an exemption.
   Nothing about one repository is written in this one.
 
-Source: NPR 7150.2D §3.1.3 (SWE-013) and §4.5.2 (SWE-065); OSPS-DO-01.01 and OSPS-VM-02.01. The
-organization's own: that each fact has one home.
+Source: NPR 7150.2D §3.1.3 (SWE-013) and §4.5.2 (SWE-065); OSPS-DO-01.01 and OSPS-VM-02.01. No published source found for: that each fact has one home.
 
 ## Applying and changing this plan
 
@@ -428,8 +425,9 @@ Source: NPR 7150.2D §5.5.4 (SWE-204), on process assessment after a high-severi
 
 ## Sources
 
-Each rule's source is one whose text was read for this plan, at the clause cited. A rule marked
-"the organization's own" is stated by no published source that was found.
+Each rule's source is one whose text was read for this plan, at the clause cited. Where a
+section says "no published source found", the rule named came from the organization's existing
+repositories and is kept or dropped on its merits.
 
 | Source | Version |
 |---|---|
