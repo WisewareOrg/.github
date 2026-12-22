@@ -159,9 +159,9 @@ Every repository uses these four tiers, by these names.
   what is observed, over classes of input. A requirement has one or more. Each item points at the
   tests that carry it out, and how they do so is the tests' own.
 - **TST-9.** The test cases for a requirement are derived from the requirement and written before
-  the code. They cover its normal range, both sides of each boundary of every quantity it states, and
-  its off-nominal conditions: invalid input and the failure of what it depends on. The test cases
-  for a part of the design are derived from the design in the same way.
+  the code. They cover its normal range, both sides of each boundary of every quantity it states,
+  and its off-nominal conditions: invalid input and the failure of what it depends on. The test
+  cases for a part of the design are derived from the design in the same way.
 - **TST-10.** Inputs the requirement or the design treats alike are one class, and one case
   covers the class. Cases that differ only in their data are one test over a table of cases.
 
@@ -395,8 +395,8 @@ decisions: the process requirements themselves.
   repository does not have, such as a release, does not apply to it.
 - **SEC-2.** A dependency with a known vulnerability, and a security finding from static
   analysis, each fail the change until fixed, or recorded where it occurs with the reason it
-  cannot be exploited. This is the policy OSPS-VM-05.02 and OSPS-VM-06.01 ask for, and OSPS-VM-05.01 for
-  vulnerabilities.
+  cannot be exploited. This is the policy OSPS-VM-05.02 and OSPS-VM-06.01 ask for, and
+  OSPS-VM-05.01 for vulnerabilities.
 - **SEC-3.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
