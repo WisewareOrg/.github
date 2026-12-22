@@ -51,31 +51,22 @@ lists each affected requirement with its justification (NPR 7150.2D Appendix C, 
 
 ## Software classification
 
-Each system containing software is classified (NPR 7150.2D §3.5.1, SWE-020), and each component is
-determined to be safety-critical or not (§3.7.1, SWE-205). This section is the record (§3.5.2,
-SWE-176).
-
+- Each repository classifies the software it holds and determines whether it is safety-critical
+  (NPR 7150.2D §3.5.1, SWE-020; §3.7.1, SWE-205). It records the class, the basis from Appendix D
+  and the determination in its own documentation (§3.5.2, SWE-176).
 - **Safety-critical.** "Software is classified as safety-critical if the software is determined by
   and traceable to a hazard analysis" and meets at least one criterion: it causes or contributes
   to a hazardous condition, controls a function identified in a hazard, mitigates a hazard or its
   damage, or detects and corrects a hazardous state (NASA-STD-8739.8B §3, *safety-critical
   software*).
-
-| System | Class | Basis, from Appendix D | Safety-critical |
-|---|---|---|---|
-| WiseGncDesign | D | Engineering design and modelling software. Its flight software is run only against simulation, so it does not meet the flight portions of Class A, B or C, which Class D excludes | No |
-| WiseDynamics | D | Engineering design and modelling tool: simulation | No |
-| WiseBenchManager | D | Software used for informal testing of software systems; operates a test laboratory that is not a major facility | No |
-| wise-ci | D | Software tools that support engineering development | No |
-| wise-renovate | D | Software tools that support engineering development | No |
-| WiseKiosk | D | Fits no class definition by name. Class D is this plan's selection: the product is operated, and Class E "does not support ground tests, flight tests, or operations" | No |
-| meta-wisekiosk | D | As WiseKiosk | No |
-| WisewareOrg/.github | none | Holds no software | No |
-| mergify-trial | none | A trial of a merge queue; holds no software | No |
-
-- A system is reclassified, and this plan revised, before it is put to a use that would change
-  its row: it flies, operates a vehicle, or controls equipment whose failure could injure a person
-  or damage property (NPR 7150.2D §2.2.8, SWE-021).
+- This plan states the requirements for Class D software that is not safety-critical: "Basic
+  Science/Engineering Design and Research and Technology Software" (Appendix D). By this plan's
+  selection, software that fits no class definition by name is held to Class D.
+- Software that meets the definition of Class A, B or C, or that is safety-critical, is outside
+  this plan. The plan is revised before such software is developed (NPR 7150.2D §2.2.8, SWE-021).
+- A repository reclassifies its software before putting it to a use that would change its class:
+  it flies, operates a vehicle, or controls equipment whose failure could injure a person or
+  damage property.
 
 ## Roles
 
@@ -419,14 +410,14 @@ A release is accepted when:
 - A requirement the organization does not meet is recorded there as a non-conformance, with its
   reason. The requirement is not reworded to fit.
 - A repository applies every requirement of this plan. A requirement it does not apply is
-  tailored: recorded in the matrix under the repository's name, with its justification and the
-  risk accepted, and approved by the project manager (NPR 7150.2D §3.1.12, SWE-121; Appendix C,
-  C.3). A repository's own documents tailor nothing.
-- A repository records in its own documentation the selections this plan leaves to it: the coding
+  tailored: recorded in the repository's own documentation with its justification and the risk
+  accepted, and approved by the project manager (NPR 7150.2D §3.1.12, SWE-121; Appendix C, C.3).
+- A repository records in its own documentation the selections this plan leaves to it: its
+  classification, the coding
   standard and secure coding rule set of each language (COD-1), its test plan (VER-8), the
   licenses it accepts in a component (SWE-027, item c), and its threat model where SWE-154 calls
   for one.
-- A non-conformance in a repository is tracked to closure (NPR 7150.2D §5.5.1, SWE-201; §3.1.4,
+- A non-conformance in a repository is an issue in that repository, tracked to closure (NPR 7150.2D §5.5.1, SWE-201; §3.1.4,
   SWE-024, item a).
 - This plan changes only under the change control procedure, with the project manager's
   authorization.

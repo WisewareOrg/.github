@@ -52,7 +52,8 @@ has its own or has none.
 
 ## Non-conformances
 
-Requirements the organization does not meet, as of 2026-12-22. NC-1 to NC-3 follow from the
+Requirements the organization does not meet, as of 2026-12-22. A shortfall in one repository is
+an issue in that repository and is not listed here. NC-1 to NC-3 follow from the
 organization being one person. They are accepted, and close only if that changes. No other
 non-conformance has an issue yet.
 
@@ -61,12 +62,12 @@ non-conformance has an issue yet.
 | NC-1 | NPR 7150.2D §2.2.5, §2.2.7; SWE-020, SWE-121, SWE-082 | The project manager is every approving authority. No second party concurs with a classification, a tailoring or an acceptance |
 | NC-2 | SWE-022; the plan's roles; ACC-R5 | No assurance organization exists apart from the project manager. A reviewing agent is separate from the author by working context only: it judges the work product from the work product and the documents that govern it. The assurance sign-off of a release is an audit by such an agent |
 | NC-3 | SWE-015, SWE-151, SWE-016, SWE-046 | No cost estimate and no dated schedule are kept. No assurance schedule is kept (SWE-016 task 2) |
-| NC-4 | SWE-205 | No hazard analysis has been performed. The safety-critical determinations in the plan rest on each system's stated use |
+| NC-4 | SWE-205 | No hazard analysis has been performed. A repository's safety-critical determination rests on its software's stated use |
 | NC-5 | OSPS-AC-01.01 | The organization does not require two-factor authentication of its members |
 | NC-6 | OSPS-AC-02.01 | The organization's base permission is read. The lowest available is none |
-| NC-7 | OSPS-AC-03.01, OSPS-AC-03.02, SWE-082 | WisewareOrg/.github has no rulesets: its default branch accepts a direct commit and can be deleted. The plan and this matrix are held there. mergify-trial's rulesets are not those of the repository floor |
-| NC-8 | OSPS-BR-07.01 | Push protection is off in WisewareOrg/.github, WiseBenchManager and mergify-trial |
-| NC-9 | OSPS-LE-03.01, OSPS-LE-02.01 | WisewareOrg/.github, wise-renovate, meta-wisekiosk and mergify-trial have no license |
+| NC-7 | OSPS-AC-03.01, OSPS-AC-03.02, SWE-082 | WisewareOrg/.github, which holds the plan and this matrix, has no rulesets: its default branch accepts a direct commit and can be deleted |
+| NC-8 | OSPS-BR-07.01 | Push protection is off in WisewareOrg/.github |
+| NC-9 | OSPS-LE-03.01, OSPS-LE-02.01 | WisewareOrg/.github has no license |
 | NC-10 | OSPS-VM-02.01 | The organization has no `SECURITY.md` |
 | NC-11 | OSPS-QA-04.01 | No document lists the organization's codebases |
 | NC-12 | The plan's ASR-3; SWE-176, SWE-083 | Gate evidence is a check run, which the hosting platform keeps for a limited period and not for the life of the project |
@@ -112,10 +113,10 @@ non-conformance has an issue yet.
 | 151 | None | None | NC-3 |
 | 016 | The issue of every branch carries an open milestone (PROC-005, milestone). No dates | Gate: change control, for the milestone | NC-3 |
 | 046 | None | None | NC-3 |
-| 020 | The plan's classification | Audit | Met. NC-1 |
-| 176 | The version history of the plan and of this matrix | Audit | Met. NC-12 |
+| 020 | Each repository's recorded classification | Audit | Repo. NC-1 |
+| 176 | The version history of this matrix and of each repository's recorded classification | Audit | Repo. NC-12 |
 | 022 | The *Assurance* column of this matrix | Audit | NC-2 |
-| 205 | The plan's classification | None | NC-4 |
+| 205 | Each repository's recorded determination | None | NC-4 |
 | 206 | A generator's input is tracked beside its output, and CI reproduces the output from it | Gate: tests | Repo |
 | 147 | A component another repository consumes states its interface and its version | Review | Repo |
 
