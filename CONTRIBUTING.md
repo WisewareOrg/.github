@@ -1,20 +1,19 @@
 # Contributing to WisewareOrg
 
 This is the contributing guide for every repository in WisewareOrg. No repository carries one of its
-own ([PROC-020](DEVELOPMENT-PLAN.md#proc-020--organization-contributing-guide)). What a repository is, how to
+own ([PROC-020](PROCESS.md#proc-020--organization-contributing-guide)). What a repository is, how to
 set up a clone and how to run its checks are in that repository's README.
 
 ## Start from an issue
 
 Open an issue in the repository before you branch: the branch is named from it. The requirements a
-branch, its issue and its pull request must meet are in
-[the development plan](DEVELOPMENT-PLAN.md) § "Branches, tickets and pull requests", and the gates
-check them on every pull request.
+branch, its issue and its pull request must meet are in [`PROCESS.md`](PROCESS.md) § "Branches,
+tickets and pull requests", and the gates check them on every pull request.
 
 A closing keyword such as `Closes #N` records the issue in the pull request's Development field only
 when the pull request targets the default branch. A pull request into any other branch has its issue
 linked by hand
-([PROC-006](DEVELOPMENT-PLAN.md#proc-006--development-link)).
+([PROC-006](PROCESS.md#proc-006--development-link)).
 
 ## Getting a change merged
 

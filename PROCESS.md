@@ -1,4 +1,428 @@
-# WisewareOrg process
+# Software development plan
 
-Superseded by the [software development plan](DEVELOPMENT-PLAN.md), whose section "Change control"
-holds every PROC requirement under its own number.
+How software is developed in WisewareOrg: what is written down, in what order, and what each
+written thing must be. Every repository follows it. Its practices are taken from published
+standards, named at the end of each section, and from decisions the organization has made, marked
+as such. It uses the standards as method and claims conformance to none.
+
+The aim is good, simple software, built quickly. Where two ways of working give the same quality,
+this plan takes the lighter one.
+
+## Principle
+
+**What will be built is written down before it is built.** Each step of the work produces a written
+record. That record is the input to the next step and the thing the result is checked against.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Need | What a user wants of the product, and why |
+| Requirement | One thing the product shall do so that a need is met |
+| Verification item | One test case that shows a requirement is met |
+| Requirements tree | The needs, requirements and verification items of a product, with the trace between them |
+| Design | The parts of a product, what each is responsible for, and how they connect |
+| Test case | The inputs, the conditions and the expected result of one test |
+| Tier | One of the four levels at which tests run: unit, integration, contract, system |
+| Kind of test | What a test looks for: function, load, fuzzing, security. A kind runs at a tier; it is not one |
+| Check | An automated test of the repository, run on every change |
+| Defect | Behaviour of the product that contradicts an accepted requirement, or that is wrong and that no requirement covers |
+| Mock | Anything that stands in for a real part in a test |
+
+## The order of work
+
+| Step | What is written down | It is checked against |
+|---|---|---|
+| 1. Need | What a user wants of the product, and why | The user |
+| 2. Requirement | What the product shall do to meet the need | Its need |
+| 3. Design | The change to the product's design | Its requirements |
+| 4. Test cases | The cases that will show each requirement is met | Its requirements |
+| 5. Tests | The test cases as tests, seen to fail | The test cases |
+| 6. Code | The least code that makes the tests pass | Its tests and its design |
+| 7. Review | Findings, and how each was resolved | This plan |
+
+- **ORD-1.** A step starts from the record of the step before it.
+- **ORD-2.** The needs and requirements a change adds or alters are reviewed and accepted before
+  design or code proceeds against them.
+- **ORD-3.** A change to the product's behaviour changes the requirement first, then the test
+  cases, then the tests, then the code.
+- **ORD-4.** Code is written only to make a failing test pass, and only as much as that takes.
+
+Source: NPR 7150.2D chapter 4 (the life cycle); ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860036 (the
+requirements are approved at a review of their own); ISTQB Foundation Level Syllabus v4.0.1 §2.1.3
+(tests defined before the code); Beck, "Canon TDD". Organization decisions: ORD-2's timing, ORD-3.
+
+## Requirements
+
+### What the requirements tree holds
+
+- **REQ-1.** The requirements tree holds what the product is needed to do: its function, its
+  performance and how it is operated. It is kept light.
+- **REQ-2.** The tree has three tiers, each traced to the one above: needs, requirements and
+  verification items.
+- **REQ-3.** Other obligations are written in the document that owns them, and not in the tree:
+
+| Obligation | Where it is written |
+|---|---|
+| Security: threats and their mitigations | `SECURITY.md` |
+| Data and interfaces, between parts and to the outside | The interface definition in the source, named in `docs/ARCHITECTURE.md` |
+| How the product is structured | `docs/ARCHITECTURE.md` |
+| What the repository's checks enforce | `docs/CI.md` |
+| How code in a language is written | The organization's standard for that language |
+
+### How a requirement is written
+
+- **REQ-4, one obligation.** A requirement is one *shall* statement with one subject and one
+  verifiable obligation.
+- **REQ-5, what, not how.** A requirement says what is needed, never how it is provided. No
+  requirement says "use a linked list".
+- **REQ-6, measurable.** A requirement that states a quantity states it with its unit and
+  tolerance.
+- **REQ-7, unambiguous.** A requirement uses no open-ended term ("as appropriate", "etc.",
+  "and/or") and no unverifiable term ("fast", "robust", "easy", "sufficient").
+- **REQ-8, rationale.** Every need and every requirement carries its rationale: why it exists,
+  apart from the statement.
+- **REQ-9, verifiable.** A requirement that no test can show to be met is rewritten until one can.
+- **REQ-10, identified.** Every item has a unique identifier.
+
+### Traceability
+
+- **TRC-1.** Every need has a requirement, every requirement a verification item, and every
+  verification item a system test that exists and runs.
+- **TRC-2.** The trace runs one way. A requirement must reach a test; a test need not reach a
+  requirement. A test of how the product is built, such as a unit test of a data structure, has no
+  item in the tree.
+- **TRC-3.** When an item changes, the items traced from it are read again against it.
+
+Source: ECSS-E-ST-10-06C §8 (how a technical requirement is formulated); NASA/SP-2016-6105 Rev 2
+Appendix C, which is the review checklist for a requirement; NPR 7150.2D §4.1.2 (SWE-050) and
+§3.12.1 (SWE-052). Organization decisions: REQ-1, REQ-3, and TRC-2.
+
+## Design
+
+- **DES-1.** The design of a product is a maintained record in its repository,
+  `docs/ARCHITECTURE.md`. A change that alters the design alters that record.
+- **DES-2.** The design worked out for one change, beyond what DES-1 holds, is a working aid. It is
+  not kept.
+- **DES-3.** An interface is defined in the source, in a form the parts on both sides are built or
+  checked from. The design record says where each one is.
+- **DES-4.** A decision that shapes the design is recorded with the alternatives it rejected, as
+  [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) states.
+
+Source: NPR 7150.2D §4.2.3 (SWE-057) and §4.3.2 (SWE-058), on recording and maintaining the
+architecture and design; ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860059; Nygard, "Documenting
+Architecture Decisions"; NASA/SP-2016-6105 Rev 2 §6.8. Organization decisions: DES-2, DES-3.
+
+## Tests
+
+### Method
+
+- **TST-1.** Every requirement is verified by test. Analysis, inspection and demonstration are not
+  used, because a test runs unattended on every change and the others do not.
+- **TST-2.** A test is fixed to what it verifies. When a system test and its requirement disagree,
+  the test is wrong, or the requirement is changed first under ORD-3.
+
+### Tiers
+
+Every repository uses these four tiers, by these names.
+
+| Tier | What runs | Verified against | In the tree |
+|---|---|---|---|
+| **unit** | One part in isolation | Its design | No |
+| **integration** | The product's own parts working together across their interfaces | The design and the interface definitions | No |
+| **contract** | The product's code against a real outside system, service or tool it depends on | That outside interface | No |
+| **system** | The built product as a whole | The requirements | Yes, through a verification item |
+
+- **TST-3.** A test belongs to the tier that matches what it runs. A kind of test (function, load,
+  fuzzing, security) runs at one of the four tiers and is not a tier.
+- **TST-4.** Each fact is proven once, at the lowest tier that can show it.
+- **TST-5.** There is no acceptance tier. Acceptance is the product in use by the person it was
+  built for. It has no test cases and no trace.
+- **TST-6.** `docs/TESTING.md` says what each tier covers in that repository.
+- **TST-7.** Tests are run by automation, and at least one suite runs before a change is accepted.
+
+### Test cases
+
+- **TST-8.** A verification item is a test case: the inputs, the conditions and the expected
+  result.
+- **TST-9.** The test cases for a requirement are derived from the requirement and written before
+  the code. They cover its normal range, each boundary of every quantity it states, and its
+  off-nominal conditions: invalid input and the failure of what it depends on.
+- **TST-10.** Inputs that take the same path are one class, and one case covers the class. Cases
+  that differ only in their data are one test over a table of cases.
+
+### What makes a test worth having
+
+- **TST-11.** A test must fail when the code is broken. A test that would pass for a wrong
+  implementation measures nothing.
+- **TST-12.** A test is seen to fail before the code that passes it is written.
+- **TST-13.** The same revision gives the same result on every run. A test that passes only
+  sometimes is a defect, and its cause is found.
+
+### Coverage
+
+- **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
+  it was checked.
+- **TST-15.** Code that no test reaches fails the change. It means one of two things. Something
+  was overbuilt, and the code is removed. Or something was underspecified, and the missing case is
+  added to the requirement or the test cases before the code stays.
+- **TST-16.** There is no percentage to meet.
+
+Source: ISTQB Foundation Level Syllabus v4.0.1 §2.2.1 (test levels, distinguished "to avoid
+overlapping of test activities"), §2.2.2 (kinds of test), §4.2 (equivalence partitioning, boundary
+value analysis); ECSS-Q-ST-80C Rev.1 §3 (test case) and §6.3.5 (a strategy for each level);
+ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b task 2; NPR 7150.2D
+§4.4.6 (SWE-186), §4.5.9 (SWE-189), note; OSPS-QA-06.01; Beck, "Canon TDD"; Google Engineering
+Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
+Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
+TST-1's exclusion of the other three methods, the four tier names, TST-5, TST-15 as a gate, and
+TST-16.
+
+## Code
+
+- **COD-1.** Each language the organization accepts has an organization standard: a document,
+  kept beside this plan, that names the published coding standard for the language and the tools
+  that enforce it. A repository follows the standard for each language it writes.
+- **COD-2.** Static analysis checks the code against that standard on every change.
+- **COD-3.** A finding is fixed, or recorded where it occurs with its reason.
+- **COD-4.** Every tool and dependency is pinned to an exact version.
+
+Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §5.1.4 (SWE-081); ECSS-Q-ST-80C Rev.1
+§6.3.4; NIST SP 800-218 PW.5.1 and PW.7.2; MISRA Compliance:2020 §3.4 and §4. Organization
+decision: one standard per language, held by the organization.
+
+## Checks
+
+- **CHK-1.** A check is relied on only after it has been seen to fail on the defect it exists to
+  catch.
+
+Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools that
+are relied on.
+
+## Review
+
+- **REV-1.** Every change is reviewed before it is accepted, by a reviewer who took no part in
+  producing it.
+- **REV-2.** The checklist is this plan: the section for each kind of work the change touches.
+- **REV-3.** A review is complete when every finding is fixed, or shown not to be a defect.
+- **REV-4.** An automated dependency update that passes every required check of its repository is
+  accepted without review.
+
+Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); NASA-STD-8739.9 (the author is not the
+reviewer; entry and exit criteria); ISTQB Foundation Level Syllabus v4.0.1 §1.5.3 and §3.2.2.
+Organization decision: REV-4.
+
+## Defects
+
+- **DEF-1.** A defect is recorded as a `bug` issue that says which it is: the product contradicts
+  an accepted requirement, or the product is wrong and no requirement covers it.
+- **DEF-2.** The fix adds the test that would have caught the defect. Where the requirement was
+  missing, the fix writes the requirement first.
+- **DEF-3.** There are no severity levels. Where a defect is serious enough, the process that let
+  it through is reviewed and this plan is changed.
+
+Source: NPR 7150.2D §5.5.1 (SWE-201) and §5.5.4 (SWE-204). Organization decision: no severity
+levels, where §5.5.2 (SWE-202) asks for them.
+
+## Change control
+
+How a change is proposed, named and brought to the default branch. Each requirement names the
+check that enforces it. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take part.
+
+### Branches, tickets and pull requests
+
+#### PROC-001 — Branch name
+
+The head branch of a pull request shall be named `<type>_<number>-<name>`: `<type>` one of the
+ticket types (PROC-010); `<number>` its issue's number, a positive integer with no leading zero;
+`<name>` one or more words, each made up of lowercase letters and digits, joined by single
+underscores.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-003 — Open issue
+
+A branch's number shall name an open issue — not a pull request — in the same repository.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-004 — Type label
+
+The branch's issue shall carry exactly one label from the ticket types (PROC-010), the one named by
+the branch's type. Labels outside the ticket types are permitted.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-005 — Milestone
+
+The branch's issue shall carry an open milestone.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-006 — Development link
+
+A pull request shall have its head branch's issue among the issues recorded in its Development
+field. Other linked issues are permitted.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-007 — Default-branch parent
+
+A pull request targeting the default branch shall come from a head branch whose issue has no parent
+issue.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-008 — Integration-branch parent
+
+A pull request targeting a branch other than the default branch shall target a branch named per
+PROC-001, and its head branch's issue shall be a sub-issue, in the same repository, of the target
+branch's issue.
+A pull request whose head branch is the default branch or begins with `renovate/` or
+`dependabot/` is exempt.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+#### PROC-009 — Pull-request title
+
+A pull-request title shall be a Conventional Commits subject (`type: subject` or `type(scope):
+subject`, per `@commitlint/config-conventional`), and shall not be a `fixup!`, `squash!` or merge
+subject. A pull request whose head branch begins with `dependabot/` is exempt.
+
+Enforced by: [pr-title](https://github.com/WisewareOrg/wise-ci/tree/main/pr-title)
+
+#### PROC-010 — Ticket types
+
+The ticket types are `task`, `bug`, `design` and `process`.
+
+Enforced by: [check-branch](https://github.com/WisewareOrg/wise-ci/tree/main/check-branch)
+
+### Repository settings
+
+#### PROC-011 — Repository floor
+
+Each repository's settings shall meet at least those stated in
+[`repository-floor.yml`](repository-floor.yml).
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+#### PROC-012 — Default-branch pull requests
+
+Changes shall reach the default branch only by pull request.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+#### PROC-013 — Default-branch deletion
+
+The default branch shall not be deleted.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+#### PROC-014 — Default-branch force-push
+
+The default branch shall not be force-pushed.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+### Repository contents
+
+#### PROC-020 — Organization contributing guide
+
+A repository other than WisewareOrg/.github shall carry no contributing guide of its own: no file
+named `CONTRIBUTING`, with any extension and in any letter case, at its root or in `docs/` or
+`.github/`. GitHub then serves [`CONTRIBUTING.md`](CONTRIBUTING.md) from this repository to it.
+
+Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
+
+Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0.
+
+## Security
+
+- **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline, with one
+  exception: approval by a second person (OSPS-QA-07.01) is replaced by the review REV-1 requires.
+- **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
+  privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
+  its mitigation.
+
+Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154); OWASP, *Threat Modeling*.
+Organization decision: all three of the Baseline's levels, where it intends the upper two for
+projects with more maintainers and users.
+
+## Release
+
+- **REL-1.** A release is built by automation from a tagged revision.
+- **REL-2.** A release has a Semantic Versioning identifier and a description of what changed and
+  what defects are known.
+
+Source: NPR 7150.2D §4.4.7 (SWE-063); ECSS-E-ST-40C Rev.1 Annex G; Semantic Versioning 2.0.0.
+
+## What every repository keeps
+
+The same documents, by the same names, in the same places. Each fact is written in one of them.
+
+| Document | Location | Holds |
+|---|---|---|
+| README | `README.md` | What the repository is, how to set it up, how to run its checks |
+| License | `LICENSE` | The license |
+| Security | `SECURITY.md` | The security contact, and the threat model where SEC-2 calls for one |
+| Document index | `docs/README.md` | Every document, and what each one holds |
+| Requirements | `docs/requirements/` | The requirements tree |
+| Architecture | `docs/ARCHITECTURE.md` | The design, and where each interface is defined |
+| Decisions | `docs/decisions/` | The decision records |
+| Testing | `docs/TESTING.md` | What each tier covers in this repository |
+| CI | `docs/CI.md` | Each check, what it enforces, and how to run it |
+
+- **DOC-1.** A document that does not apply to a repository is absent, and the document index says
+  so. Nothing about one repository is written in this one.
+
+Source: NPR 7150.2D §3.1.3 (SWE-013) and §4.5.2 (SWE-065); OSPS-DO-01.01 and OSPS-VM-02.01.
+Organization decision: the names and locations.
+
+## Applying and changing this plan
+
+- **PLN-1.** The plan applies to every change made after it is adopted. What a repository does not
+  meet on that day is recorded as issues in that repository, and does not block a change that
+  neither touches it nor makes it worse.
+- **PLN-2.** The plan is a baseline. It changes, by the same process as any other change, when
+  practice shows a rule to be wrong, missing or not worth its cost. A rule keeps its identifier for
+  as long as it exists.
+
+## Sources
+
+Each source was read at the clause cited.
+
+| Source | Version |
+|---|---|
+| NASA NPR 7150.2D, *NASA Software Engineering Requirements* | Effective 2022-03-08, expires 2027-03-08 |
+| NASA-STD-8739.8B, *Software Assurance and Software Safety Standard* | 2022 |
+| NASA-STD-8739.9, *Software Formal Inspections Standard* | 2013, with Change 1 |
+| NASA/SP-2016-6105 Rev 2, *NASA Systems Engineering Handbook* | Rev 2 |
+| ECSS-E-ST-40C Rev.1, *Space engineering: Software* | 30 April 2025 |
+| ECSS-E-ST-10-06C, *Space engineering: Technical requirements specification* | 6 March 2009 |
+| ECSS-Q-ST-80C Rev.1, *Space product assurance: Software product assurance* | 15 February 2017 |
+| ISTQB *Certified Tester Foundation Level Syllabus* | v4.0.1 |
+| NIST SP 800-218, *Secure Software Development Framework* | Version 1.1 |
+| OpenSSF *Open Source Project Security Baseline* | 2026.08.28 |
+| MISRA Compliance:2020 | 2020 |
+| Beck, "Canon TDD" | 2023 |
+| Google Engineering Practices, reviewer guide; Google Testing Blog, "Code Coverage Best Practices" | 2020 |
+| Inozemtseva and Holmes, "Coverage Is Not Strongly Correlated with Test Suite Effectiveness" | ICSE 2014 |
+| Nygard, "Documenting Architecture Decisions" | 2011 |
+| OWASP, *Threat Modeling* | As read 2026-12 |
+| Semantic Versioning; Conventional Commits | 2.0.0; 1.0.0 |
+
+Not read, because their text is not free to read, and relied on by no rule here: RTCA DO-178C;
+ISO/IEC/IEEE 29148, 29119-4, 15288 and 15289; the INCOSE *Guide to Writing Requirements*; IEEE
+1028.
