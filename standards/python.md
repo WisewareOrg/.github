@@ -61,8 +61,9 @@ PY-6; and the choice of each tool below.
   fires on every subprocess call and cannot tell a safe one from an unsafe one; the rules for
   running a shell and for building a command from input stay, and CodeQL traces whether input
   reaches a command.
-- **PY-9.** `source` makes a file no test imports count as unreached. `fail_under = 100` is how the tool fails on any
-  unreached line or branch. `exclude_lines = []` removes the default `# pragma: no cover`.
+- **PY-9.** `source` makes a file no test imports count as unreached. `fail_under = 100` is how
+  the tool fails on any unreached line or branch. `exclude_lines = []` removes the default
+  `# pragma: no cover`.
 
 Source: the documentation of each tool; the ruff documentation for which published standard each
 rule family implements (`E`, `W`: pycodestyle, PEP 8; `N`: pep8-naming; `D`: pydocstyle, PEP 257;
