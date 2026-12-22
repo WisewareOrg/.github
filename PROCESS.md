@@ -186,6 +186,15 @@ Every repository uses these four tiers, by these names.
   is reached by running the tests in that configuration.
 - **TST-16.** The gate is unreached code itself. There is no percentage to meet.
 
+Source for TST-15: NPR 7150.2D §4.5.9 (SWE-189), note, which says that code the tests do not cover
+"means one of four things and each requires action": a missing requirement, a missing test,
+extraneous or dead code, or deactivated code. ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860097, which
+requires "testing with stress, boundary, and singular inputs" and "testing the software product
+for its ability to isolate and reduce the effect of errors": an error path is tested by causing
+the error. Organization decision: neither source's exits are taken. The NPR's note lets coverage
+be reached by inspection or analysis, and deactivated code is tested in the configuration that
+runs it.
+
 Source: ISTQB Foundation Level Syllabus v4.0.1 §2.2.1 (test levels, distinguished "to avoid
 overlapping of test activities"), §2.2.2 (kinds of test), §4.2 (equivalence partitioning, boundary
 value analysis); ECSS-Q-ST-80C Rev.1 §3 (test case) and §6.3.5 (a strategy for each level);
@@ -373,10 +382,12 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
 ## Security
 
 - **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline at all three
-  of its levels, with two exceptions. Approval by a second person (OSPS-QA-07.01) is replaced by
+  of its levels, with these exceptions. Approval by a second person (OSPS-QA-07.01) is replaced by
   the review REV-1 requires, and by REV-4 for an automated dependency update. A contributor's
   assertion of the right to contribute on every commit (OSPS-LE-01.01) is not required, because
-  the organization's contributors commit their own work. A control that governs something a
+  the organization's contributors commit their own work. The controls that ask only for a written
+  policy or statement are not required: OSPS-BR-07.02, OSPS-DO-04.01, OSPS-DO-05.01,
+  OSPS-DO-06.01, OSPS-GV-01.01, OSPS-GV-01.02, OSPS-VM-05.01 and OSPS-VM-06.01. A control that governs something a
   repository does not have, such as a release, does not apply to it.
 - **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
@@ -389,7 +400,7 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
 Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154) and §3.11.5 (SWE-159, each
 mitigation is tested); OWASP, *Threat Modeling*.
 Organization decisions: all three of the Baseline's levels, where it intends the upper two for
-projects with more maintainers and users, and the two exceptions.
+projects with more maintainers and users, and the exceptions.
 
 ## Release
 
