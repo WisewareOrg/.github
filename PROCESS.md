@@ -366,16 +366,19 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
 
 ## Security
 
-- **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline, with one
-  exception: approval by a second person (OSPS-QA-07.01) is replaced by the review REV-1 requires,
-  and by REV-4 for an automated dependency update.
+- **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline at all three
+  of its levels, with two exceptions. Approval by a second person (OSPS-QA-07.01) is replaced by
+  the review REV-1 requires, and by REV-4 for an automated dependency update. A contributor's
+  assertion of the right to contribute on every commit (OSPS-LE-01.01) is not required, because
+  the organization's contributors commit their own work. A control that governs something a
+  repository does not have, such as a release, does not apply to it.
 - **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
 
 Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154); OWASP, *Threat Modeling*.
-Organization decision: all three of the Baseline's levels, where it intends the upper two for
-projects with more maintainers and users.
+Organization decisions: all three of the Baseline's levels, where it intends the upper two for
+projects with more maintainers and users, and the two exceptions.
 
 ## Release
 
