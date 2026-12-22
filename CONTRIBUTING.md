@@ -36,8 +36,9 @@ preferred to code of our own; a piece built instead says why no tool fits.
 A check is trusted only after it has been seen to fail: seed the defect it exists to catch, confirm
 the seed landed, and confirm a valid input spelled differently still passes.
 
-Cite an issue, pull request, requirement or decision record by its number and its name. Cite a
-section by its heading, never by line number, with a link that resolves.
+Cite an issue, pull request or requirement by its number and its name, and a decision record as
+the ADR template says. Cite a section by its heading, never by line number, with a link that
+resolves.
 
 ## Public repositories
 

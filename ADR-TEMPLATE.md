@@ -1,9 +1,8 @@
 # ADR template
 
-Every WisewareOrg repository records its decisions to this document. Read it when a decision is
-made: it says whether the decision earns an architecture decision record (ADR), what an ADR holds,
-and how one is revised and cited. A repository's `docs/decisions/README.md` holds its index and a
-link here, and nothing else.
+Every WisewareOrg repository follows this document. Read it when a decision is made: it says
+whether the decision earns an architecture decision record (ADR), what an ADR holds, and how one is
+revised and cited.
 
 ## What earns an ADR
 
@@ -19,7 +18,7 @@ design work of that order, beyond the scope of an ordinary requirement. Nothing 
 - A choice that an ordinary requirement would surface as a user need is a requirement. It is written
   in the repository's requirements, not in an ADR.
 - A choice made without that work is a convention. It is written in the document that governs its
-  subject (a README, a contract, the checks document) and gets no ADR.
+  subject (a README, a contract) and gets no ADR.
 - A code change, a renamed file or flag, or a bumped version is none of these. It changes no ADR
   unless it changes what an ADR decided.
 
@@ -87,8 +86,9 @@ the choice was taken, not when the work merged. A rev that changes only the basi
 **A citation pins a rev**: `ADR NNNN rev M`, never bare, and a link to an ADR is titled the same
 way. Revving an ADR therefore reaches every document citing it, and each is reread and then updated
 or re-decided rather than left to age silently. A *Revisions* line pins the rev it names
-deliberately, and is the one exemption. **Write an illustrative example with `NNNN`, never a live
-number**: nothing distinguishes an example from a citation.
+deliberately and keeps it when that ADR revs: it is the one citation never re-pinned. **Write an
+illustrative example with `NNNN`, never a live number**: nothing distinguishes an example from a
+citation.
 
 **A citation names what the citing text relies on.** Code, a test or a document cites an ADR where
 it relies on why something was chosen. It cites the requirement or the governing document for what
@@ -101,20 +101,23 @@ changes what the citing ADR decides, or the basis it rests on, that is a rev of 
 
 **Supersession is expressed through revving.** The replacing ADR lands alongside, and the replaced
 one takes a rev whose *Revisions* line records `superseded by ADR NNNN rev M`: wholly, with
-`Status:` flipped, or in the named part. A decision simply gone is `deprecated`.
+`Status:` flipped, or in the named part. A decision simply gone is `deprecated`. An ADR whose
+subject another document now states (the development plan, a requirement, a README) is deleted.
 
 ## Files, numbers and the index
 
 - An ADR is `docs/decisions/NNNN-<lowercase-slug>.md`, titled `# NNNN — <the decision, as an
   imperative>`. The slug stays when the title is reworded. A title never cites an ADR.
-- **Numbers are contiguous and reusable.** Where documents merge, the freed numbers return to the
-  pool. A number identifies a document rather than a moment: a squash commit on `main` naming one
+- **Numbers are contiguous from 0001.** Where ADRs merge or one is deleted, the ADRs after it are
+  renumbered down, and every citation of a moved number is re-pinned in the same change. A number
+  identifies a document rather than a moment: a squash commit on `main` naming one
   cannot be amended, so a number in git history need not mean what it means here.
 - `docs/decisions/README.md` holds a link here and the index: under the header
   `| # | Rev | Decision |`, one row per ADR, `| [NNNN](NNNN-<slug>.md) | <rev> | <the ADR's title,
   verbatim> |`.
-- A new ADR takes the lowest free number, copies the skeleton below, and adds its row.
-- An ADR written to an earlier template takes this shape when it is next revved.
+- A new ADR takes the next number, copies the skeleton below, and adds its row.
+- An ADR written to an earlier template is moved into this shape in one rev, whose *Revisions* line
+  says the decision is unchanged. It is the one rev that is not a re-decision.
 - Where a repository runs wise-ci's
   [`check-adrs`](https://github.com/WisewareOrg/wise-ci/tree/main/check-adrs), it holds the file
   names, the index, the rev pins and the one-rev-per-release rule. The rest of this document is the
@@ -170,8 +173,7 @@ The finding that would overturn this decision.
   tailors. This template reads them as the line between an ADR and the development plan.
 - RTCA DO-178C: §4 Software planning process and §11.1-11.8, the plans and standards set before
   development, read the same way.
-- M. Nygard, *Documenting Architecture Decisions* (2011): one decision per record, numbered and
-  kept.
+- M. Nygard, *Documenting Architecture Decisions* (2011): one decision per record.
 - MADR 4.0.0: considered options and decision outcome; Consequences optional.
 - AWS Prescriptive Guidance, *Using architectural decision records*: a record states the reason for
   a decision, not how it was implemented.
