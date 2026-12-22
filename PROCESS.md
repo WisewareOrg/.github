@@ -27,6 +27,7 @@ record. That record is the input to the next step and the thing the result is ch
 | Tier | A level at which tests run |
 | Kind of test | What a test looks for, such as function, load or security |
 | Check | Anything automation runs against a change and that passes or fails: a test, or an analysis of the code or the repository |
+| Mock | Anything that stands in for a real part in a test |
 | Defect | Behaviour of the product that contradicts an accepted requirement, or that is wrong and that no requirement covers; or a repository's shortfall against this plan |
 
 ## The order of work
@@ -177,10 +178,12 @@ Every repository uses these four tiers, by these names.
 - **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
   it was checked. It is measured by line, and by branch where the language's tools measure
   branches.
-- **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of two things. Something
-  was overbuilt, and the code is removed. Or something was underspecified, and the missing case is
-  added to the requirement or the test cases before the code stays. Code that runs in only one
-  configuration is reached by running the tests in that configuration.
+- **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of three
+  things. Something was overbuilt, and the code is removed. Something was underspecified, and the
+  missing case is added to the requirement or the test cases. Or the tests cannot yet reach code
+  that is right, and the means to reach it is built: a full disk is tested with a mock that
+  reports one. Defensive code is kept, and it is tested. Code that runs in only one configuration
+  is reached by running the tests in that configuration.
 - **TST-16.** The gate is unreached code itself. There is no percentage to meet.
 
 Source: ISTQB Foundation Level Syllabus v4.0.1 §2.2.1 (test levels, distinguished "to avoid
