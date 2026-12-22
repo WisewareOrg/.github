@@ -1,4 +1,5 @@
-# Minimum repository settings for every repository in WisewareOrg (PROC-011, PROCESS.md).
+# Minimum repository settings for every repository in WisewareOrg (PROC-011, PROCESS.md),
+# implementing DEVELOPMENT-PLAN.md section 11.3 Levels of control and change authority.
 # GitHub REST ruleset shape (repos/{owner}/{repo}/rulesets). Fields not listed here are not part
 # of the floor.
 rulesets:
