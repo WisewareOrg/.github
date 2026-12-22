@@ -108,7 +108,8 @@ Appendix C, which is the review checklist for a requirement; NPR 7150.2D §4.1.2
 - **DES-1.** The design of a product is a maintained record in its repository,
   `docs/ARCHITECTURE.md`. A change that alters the design alters that record.
 - **DES-2.** The design worked out for one change, beyond what DES-1 holds, is a working aid. It is
-  not kept.
+  reviewed before code is written from it, the findings are recorded on the change, and the design
+  itself is not kept.
 - **DES-3.** An interface is defined in the source, in a form the parts on both sides are built or
   checked from. The design record says where each one is.
 - **DES-4.** A decision that shapes the design is recorded with the alternatives it rejected, as
