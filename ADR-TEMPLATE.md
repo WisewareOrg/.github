@@ -102,16 +102,17 @@ changes what the citing ADR decides, or the basis it rests on, that is a rev of 
 **Supersession is expressed through revving.** The replacing ADR lands alongside, and the replaced
 one takes a rev whose *Revisions* line records `superseded by ADR NNNN rev M`: wholly, with
 `Status:` flipped, or in the named part. A decision simply gone is `deprecated`. An ADR whose
-subject another document now states (the development plan, a requirement, a README) is deleted.
+subject another document states (the development plan, a requirement, a README) is deleted.
 
 ## Files, numbers and the index
 
 - An ADR is `docs/decisions/NNNN-<lowercase-slug>.md`, titled `# NNNN — <the decision, as an
   imperative>`. The slug stays when the title is reworded. A title never cites an ADR.
-- **Numbers are contiguous from 0001.** Where ADRs merge or one is deleted, the ADRs after it are
-  renumbered down, and every citation of a moved number is re-pinned in the same change. A number
-  identifies a document rather than a moment: a squash commit on `main` naming one
-  cannot be amended, so a number in git history need not mean what it means here.
+- **Numbers are contiguous from 0001.** Where ADRs merge or one is deleted, every citation of the
+  removed ADR is first removed or re-pointed; then the ADRs after it are renumbered down, and every
+  citation of a moved ADR is rewritten to its new number, all in the same change. A number
+  identifies a document rather than a moment: a squash commit on `main` naming one cannot be
+  amended, so a number in git history need not mean what it means here.
 - `docs/decisions/README.md` holds a link here and the index: under the header
   `| # | Rev | Decision |`, one row per ADR, `| [NNNN](NNNN-<slug>.md) | <rev> | <the ADR's title,
   verbatim> |`.
