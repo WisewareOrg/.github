@@ -58,8 +58,9 @@ requirements are approved at a review of their own); ISTQB Foundation Level Syll
 
 ### What the requirements tree holds
 
-- **REQ-1.** The requirements tree holds what the product itself is needed to do: its function,
-  its performance, how it is operated, and the protection it gives its user. It is kept light.
+- **REQ-1.** The requirements tree holds the needs of the product itself: what it does for its
+  user, including its function, its performance, how it is operated and the protection it gives
+  its user. It is kept light.
 - **REQ-2.** The tree has three levels, each traced to the one above: needs, requirements and
   verification items.
 - **REQ-3.** Other obligations are written in the document that owns them, and not in the tree:
@@ -125,9 +126,9 @@ Architecture Decisions"; NASA/SP-2016-6105 Rev 2 §6.8. Organization decisions: 
 ### Method
 
 - **TST-1.** Every requirement is verified by test. Analysis, inspection and demonstration are not
-  used, because a test runs unattended on every change and the others do not.
-- **TST-2.** A test is fixed to what it verifies. When a test and the requirement it verifies disagree,
-  the test is wrong, or the requirement is changed first under ORD-3.
+  used, because a test runs unattended and the others do not.
+- **TST-2.** A test is fixed to what it verifies. When a test and the requirement it verifies
+  disagree, the test is wrong, or the requirement is changed first under ORD-3.
 
 ### Tiers
 
@@ -177,7 +178,7 @@ Every repository uses these four tiers, by these names.
 
 - **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
   it was checked. It is measured by line, and by branch where the language's tools measure
-  branches.
+  branches, over the tests of every tier on a revision on which they have all run.
 - **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of three
   things. Something was overbuilt, and the code is removed. Something was underspecified, and the
   missing case is added to the requirement or the test cases. Or the tests cannot yet reach code
@@ -199,7 +200,7 @@ Source: ISTQB Foundation Level Syllabus v4.0.1 §2.2.1 (test levels, distinguish
 overlapping of test activities"), §2.2.2 (kinds of test), §4.2 (equivalence partitioning, boundary
 value analysis); ECSS-Q-ST-80C Rev.1 §3 (test case) and §6.3.5 (a strategy for each level);
 ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b task 2; NPR 7150.2D
-§4.4.6 (SWE-186), §4.5.9 (SWE-189), note; OSPS-QA-06.01; Beck, "Canon TDD"; Google Engineering
+§4.4.6 (SWE-186); OSPS-QA-06.01; Beck, "Canon TDD"; Google Engineering
 Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
 Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
 TST-1's exclusion of the other three methods, the four tier names and what each is verified
@@ -208,8 +209,9 @@ against, TST-5, TST-7, TST-15 as a gate, and TST-16.
 ## Code
 
 - **COD-1.** Each language the organization accepts has an organization standard: a document
-  in this repository, under `standards/`, that names the published coding standard for the language and the tools
-  that enforce it. A repository follows the standard for each language it writes.
+  under `standards/` in WisewareOrg/.github that names the published coding standard for the
+  language and the tools that enforce it. A repository follows the standard for each language it
+  writes.
 - **COD-2.** Static analysis checks the code against that standard on every change.
 - **COD-3.** A finding is fixed, or recorded where it occurs with its reason.
 - **COD-4.** Every tool and dependency is pinned to an exact version.
@@ -223,7 +225,7 @@ decision: one standard per language, held by the organization.
 - **CHK-1.** A rule of this plan is enforced by an automated check wherever a check can decide
   it, as the process requirements under Change control are.
 - **CHK-2.** A check is relied on only after it has been seen to fail on what it exists to catch
-  and to pass on a valid input.
+  and to pass on a valid input. That run is recorded on the change that adds or alters the check.
 
 Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools that
 are relied on. Organization decision: CHK-1.
@@ -233,9 +235,10 @@ are relied on. Organization decision: CHK-1.
 - **REV-1.** Every change is reviewed before it is accepted, by a reviewer who took no part in
   producing it.
 - **REV-2.** The checklist is this plan: the section for each kind of work the change touches.
-- **REV-3.** A review is complete when every finding is fixed, or shown not to be a defect.
-- **REV-4.** An automated dependency update that passes every required check of its repository is
-  accepted without review.
+- **REV-3.** The findings of a review are recorded on the change. A review is complete when every
+  finding is fixed, or shown not to be a defect.
+- **REV-4.** An automated dependency update that passes every check due before its merge (TST-7)
+  is accepted without review.
 
 Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); NASA-STD-8739.9 (the author is not the
 reviewer; entry and exit criteria); ISTQB Foundation Level Syllabus v4.0.1 §1.5.3 and §3.2.2.
@@ -246,9 +249,9 @@ Organization decision: REV-4.
 - **DEF-1.** A defect is recorded as a `bug` issue that says which it is: the product contradicts
   an accepted requirement, the product is wrong and no requirement covers it, or the repository
   falls short of this plan.
-- **DEF-2.** The fix adds the test case and the test that would have caught the defect, at the
-  lowest tier that shows it, where a test can show it. Where the requirement was missing, the fix
-  writes the requirement first.
+- **DEF-2.** The fix of a defect in the product adds the test case and the test that would have
+  caught it, at the lowest tier that shows it. Where the requirement was missing, the fix writes
+  the requirement first. A shortfall against this plan gets a test where a test can show it.
 - **DEF-3.** There are no severity levels. Where a defect is serious enough, the process that let
   it through is reviewed and this plan is changed.
 
@@ -377,7 +380,8 @@ named `CONTRIBUTING`, with any extension and in any letter case, at its root or 
 
 Enforced by: [repo-floor](https://github.com/WisewareOrg/wise-ci/tree/main/repo-floor)
 
-Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0.
+Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0. Organization
+decisions: the process requirements themselves.
 
 ## Security
 
@@ -391,7 +395,8 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
   repository does not have, such as a release, does not apply to it.
 - **SEC-2.** A dependency with a known vulnerability, and a security finding from static
   analysis, each fail the change until fixed, or recorded where it occurs with the reason it
-  cannot be exploited. This is the policy OSPS-VM-05.01, OSPS-VM-05.02 and OSPS-VM-06.01 ask for.
+  cannot be exploited. This is the policy OSPS-VM-05.02 and OSPS-VM-06.01 ask for, and OSPS-VM-05.01 for
+  vulnerabilities.
 - **SEC-3.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
