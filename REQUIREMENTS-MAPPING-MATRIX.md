@@ -25,7 +25,7 @@ four performers. A row with one performer assigns it every task.
 | **Audit** | A task that takes judgement across a repository or over time | An issue stating the audit's scope, with each shortfall filed as its own issue |
 | **PM** | An approval by the project manager | The merge, the release, or a comment on the issue or pull request |
 
-Tasks on hazards and safety-critical software (SWE-052 task 2; SWE-066 tasks 2 and 3; SWE-068
+Tasks on hazards and safety-critical software (SWE-052 task 2; SWE-065a task 2; SWE-065b task 2, item d; SWE-066 tasks 2 and 3; SWE-068
 task 3; SWE-081 task 2; SWE-087 task 4; SWE-135 tasks 5 and 6) have no performer while no software
 is safety-critical.
 
@@ -41,20 +41,20 @@ has its own or has none.
 | **Coding standard** | Code breaks a rule of the coding standard selected for its language, or a function's cyclomatic complexity is above 15, with no disposition at the line | `check-python`, for Python |
 | **Security analysis** | A security analyser of the language reports a finding with no disposition at the line | none |
 | **Secret scan** | The change or its history holds a credential. Push protection refuses the push that carries one | none |
-| **Tests** | An automated test fails, is skipped without a disposition, or gives a different result on a second run of the same revision | none |
-| **Coverage** | A line or branch no test reaches carries no disposition | none |
+| **Tests** | An automated test fails, is skipped in the environment its test plan assigns it, or gives a different result on a second run of the same revision | none |
+| **Coverage** | A line or branch no test reaches is not identified as deactivated code with the configuration that executes it | none |
 | **Requirements** | A requirement is unreviewed, a trace link does not resolve, an approved requirement has no test, a test traces to no requirement, or a `bug` issue names no requirement | `check-reqs`, for review status and links |
 | **Dependencies** | A dependency is not pinned in a lock, has a reported vulnerability with no disposition, or carries a license not on the repository's accepted list | none |
-| **Workflow audit** | A CI workflow expands a value an outsider controls into a shell, runs outside code with access to a secret, uses an action not pinned to a commit, or grants a permission it does not use | none |
-| **Repository content** | The repository has no license file, a license that is not OSI-approved, no test plan, no security contacts, a README of a released product that does not say how to report a defect, or a tracked generated executable or unreviewable binary | none |
-| **Dispositions** | Never fails. It lists every disposition the change adds, for the peer review to judge | none |
+| **Workflow audit** | A CI workflow expands a value an outsider controls into a shell, runs outside code with access to a secret or uses an action not pinned to a commit | none |
+| **Repository content** | The repository has no license file, a license that is not an open source license, no test plan, no security contacts, a README of a released product that does not say how to report a defect, or a tracked generated executable or unreviewable binary | none |
 | **Release** | A release acceptance criterion of the plan does not hold for the commit being released | none |
 | **Organization settings** | The organization does not require multi-factor authentication, grants a new member more than the lowest permission, or has a repository that is private or has issues disabled | none |
 
 ## Non-conformances
 
-Requirements the organization does not meet, as of 2026-12-22. The first three follow from the
-organization being one person.
+Requirements the organization does not meet, as of 2026-12-22. NC-1 to NC-3 follow from the
+organization being one person. They are accepted, and close only if that changes. No other
+non-conformance has an issue yet.
 
 | | Requirement | What is not met |
 |---|---|---|
@@ -64,25 +64,29 @@ organization being one person.
 | NC-4 | SWE-205 | No hazard analysis has been performed. The safety-critical determinations in the plan rest on each system's stated use |
 | NC-5 | OSPS-AC-01.01 | The organization does not require two-factor authentication of its members |
 | NC-6 | OSPS-AC-02.01 | The organization's base permission is read. The lowest available is none |
-| NC-7 | OSPS-AC-03.01, OSPS-AC-03.02, SWE-082 | WisewareOrg/.github and WiseOS have no rulesets: their default branches accept a direct commit and can be deleted. The plan and this matrix are held in the first |
-| NC-8 | OSPS-BR-07.01 | Push protection is off in WisewareOrg/.github, WiseBenchManager and WiseOS |
-| NC-9 | OSPS-LE-03.01, OSPS-LE-02.01 | WisewareOrg/.github, WiseOS, wise-renovate and meta-wisekiosk have no license |
+| NC-7 | OSPS-AC-03.01, OSPS-AC-03.02, SWE-082 | WisewareOrg/.github has no rulesets: its default branch accepts a direct commit and can be deleted. The plan and this matrix are held there. mergify-trial's rulesets are not those of the repository floor |
+| NC-8 | OSPS-BR-07.01 | Push protection is off in WisewareOrg/.github, WiseBenchManager and mergify-trial |
+| NC-9 | OSPS-LE-03.01, OSPS-LE-02.01 | WisewareOrg/.github, wise-renovate, meta-wisekiosk and mergify-trial have no license |
 | NC-10 | OSPS-VM-02.01 | The organization has no `SECURITY.md` |
 | NC-11 | OSPS-QA-04.01 | No document lists the organization's codebases |
 | NC-12 | The plan's ASR-3; SWE-176, SWE-083 | Gate evidence is a check run, which the hosting platform keeps for a limited period and not for the life of the project |
-| NC-13 | The plan's ACC-C10 | [`repository-floor.yml`](repository-floor.yml) does not require a pull request's checks to have run against the current default branch, and no check runs on the commit a merge creates |
-| NC-14 | SWE-081 | The instructions reviewing agents work from are kept outside the organization's repositories, at no pinned version |
+| NC-13 | The plan's ACC-C10 | [`repository-floor.yml`](repository-floor.yml) does not require a pull request's checks to have run against the current default branch. Where a check runs on the commit a merge creates, it runs after the merge |
+| NC-14 | SWE-081 | The instructions reviewing agents work from are kept outside the organization's repositories, at no pinned version, and do not refer to the plan's checklists |
 | NC-15 | The plan's ASR-4; SWE-088 | A gate could decide that every review finding is resolved, and none does |
 | NC-16 | SWE-040 | No development or management metrics are collected beyond coverage and complexity |
 | NC-17 | SWE-027 | (c) No intellectual property counsel is consulted. (f) A dependency's reported vulnerabilities are checked; its other reported defects are not |
 | NC-18 | The plan's ASR-4 | Most gates have no organization check, and no repository runs all of them |
-| NC-19 | SWE-139 | Follows from the rows above |
+| NC-19 | SWE-139 | Follows from the other rows |
+| NC-20 | SWE-082, SWE-087; the plan's ACC-C9, ACC-C11 | The dependency update tool merges minor, patch, digest and lock updates itself, with no peer review and no authorization by the project manager. The updates include the shared checks |
+| NC-21 | SWE-013 | The assurance plan's content has not been compared with NASA-HDBK-2203, which Table 1 task 2 names |
+| NC-22 | SWE-080 | A change is approved at its merge, after it is implemented. Table 1 task 2, item b, has it approved before |
 
 ## The matrix
 
 *Status* is the organization's position:
 
-- **Met**: met for the organization by a document in WisewareOrg/.github.
+- **Met**: met for the organization, by a document in WisewareOrg/.github or by a setting read
+  on the date above. Followed by an NC, it is met except as that NC states.
 - **Repo**: met or not in each repository. An audit decides, and each shortfall is an issue there.
   No repository has been audited against this matrix.
 - **NC**: not met, as the non-conformance named states.
@@ -92,7 +96,7 @@ organization being one person.
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 033 | The pull request that adds a developed component records the existing components considered and why none was taken | Review | Repo |
-| 013 | The development plan; each repository's test plan | Audit | Met; Repo for the test plan |
+| 013 | The development plan; each repository's test plan | Audit | Met; Repo for the test plan. NC-21 |
 | 024 | A shortfall against the plan is an issue, closed by its fix. A change to the plan is a merged pull request | Audit | Repo |
 | 034 | The plan's acceptance criteria | Audit | Met |
 | 036 | The plan and [`PROCESS.md`](PROCESS.md) are the processes. A repository's documentation index lists its documents and products. Its open issues are the task list | Audit | Repo |
@@ -106,12 +110,12 @@ organization being one person.
 | 027 | (a), (d) The pull request that adds a direct dependency records what it is needed for and that it is maintained. (b) It has usage documentation. (c) Its license is on the repository's accepted list. (e) The product's tests exercise every use the product makes of it. (f) Every dependency is checked against reported vulnerabilities on every change and on a schedule | Gate: dependencies (c, f); tests and coverage (e). Review (a, b, d) | Repo. NC-17 |
 | 015 | None | None | NC-3 |
 | 151 | None | None | NC-3 |
-| 016 | Every issue carries a milestone. No dates | Gate: change control, for the milestone | NC-3 |
+| 016 | The issue of every branch carries an open milestone (PROC-005, milestone). No dates | Gate: change control, for the milestone | NC-3 |
 | 046 | None | None | NC-3 |
 | 020 | The plan's classification | Audit | Met. NC-1 |
 | 176 | The version history of the plan and of this matrix | Audit | Met. NC-12 |
 | 022 | The *Assurance* column of this matrix | Audit | NC-2 |
-| 205 | The plan's classification | Audit | NC-4 |
+| 205 | The plan's classification | None | NC-4 |
 | 206 | A generator's input is tracked beside its output, and CI reproduces the output from it | Gate: tests | Repo |
 | 147 | A component another repository consumes states its interface and its version | Review | Repo |
 
@@ -168,7 +172,7 @@ organization being one person.
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 061 | The coding standard for each language is named in the repository and checked by an analyser | 1 Audit. 2 Gate: coding standard; Review, for a rule no analyser checks | Repo |
-| 135 | The coding standard, security analysis and coverage gates on every pull request | 1, 2, 4 Gate: coding standard, security analysis, coverage. 3 Review, of each disposition the dispositions gate lists. 7 Audit | Repo |
+| 135 | The coding standard, security analysis and coverage gates on every pull request | 1, 2, 4 Gate: coding standard, security analysis, coverage. 3 Review, of each disposition the change adds. 7 Audit | Repo |
 | 062 | Every unit has tests | Gate: tests, coverage | Repo |
 | 186 | The test environment is defined in the repository and pinned. A test that passes only sometimes is a defect | Gate: tests | Repo |
 | 063 | Generated by the release workflow from the tag | Gate: release | Repo |
@@ -193,20 +197,20 @@ organization being one person.
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 079 | The plan's configuration management requirements, with [`PROCESS.md`](PROCESS.md) | Audit | Met |
-| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | 1 Review. 2, 3 Gate: change control, tests | Repo |
+| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | 1 Review. 2, 3 Gate: change control, tests | Repo. NC-22 |
 | 081 | Source, tests and their data, requirements, documents and CI configuration are tracked; every tool and dependency is pinned in a lock. A version is a commit | Gate: dependencies. Audit | Repo. NC-14 |
-| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges. A release tag is created once and never moved | 1 Review, of every change. 2 Audit. PM | Repo. NC-1, NC-7 |
+| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges. A release tag is created once and never moved | 1 Review, of every change. 2 Audit. PM | Repo. NC-1, NC-7, NC-20 |
 | 083 | Version history, issues, pull requests, check runs and releases | Audit | Repo. NC-12 |
 | 084 | The release gate: the artifacts are built from the tagged commit, and their digests and provenance match | Gate: release | Repo |
-| 085 | Releases are made only by the release workflow, from a tag | 1 Gate: release. 2 Audit | Repo |
+| 085 | Releases are made only by the release workflow, from a tag | Audit | Repo |
 | 201 | Every defect is a `bug` issue, open until its fix merges. One accepted without a fix is closed with the project manager's stated reason | 1 Audit. 2 Review, of each disposition; Audit | Repo |
 
 ### Peer review
 
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 087 | Every pull request is reviewed by an agent in a context separate from its author's | 1, 2 Audit. 3 Review, of a change to the plan | Repo. NC-2 |
-| 088 | The plan's checklists and criteria. The review's record names the reviewer and the inputs it was given | 1, 2 Review. 3 Audit | Repo. NC-2, NC-14, NC-15 |
+| 087 | Every pull request is reviewed by an agent in a context separate from its author's | 1, 2 Audit. 3 Review, of a change to the plan | Repo. NC-2, NC-20 |
+| 088 | The plan's checklists and criteria. The review's record names the reviewer and the inputs it was given | 1, 3 Audit. 2 Review | Repo. NC-2, NC-14, NC-15 |
 
 ## Not adopted
 

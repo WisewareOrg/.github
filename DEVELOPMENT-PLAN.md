@@ -60,8 +60,6 @@ SWE-176).
   to a hazardous condition, controls a function identified in a hazard, mitigates a hazard or its
   damage, or detects and corrects a hazardous state (NASA-STD-8739.8B §3, *safety-critical
   software*).
-- **Class.** Where more than one class appears to apply, "assign the higher of the classes" (NPR
-  7150.2D Appendix D, D.2).
 
 | System | Class | Basis, from Appendix D | Safety-critical |
 |---|---|---|---|
@@ -70,10 +68,10 @@ SWE-176).
 | WiseBenchManager | D | Software used for informal testing of software systems; operates a test laboratory that is not a major facility | No |
 | wise-ci | D | Software tools that support engineering development | No |
 | wise-renovate | D | Software tools that support engineering development | No |
-| WiseKiosk | D | Fits no class by name. It is operated, which Class E "does not support"; the higher of D and E is taken | No |
+| WiseKiosk | D | Fits no class definition by name. Class D is this plan's selection: the product is operated, and Class E "does not support ground tests, flight tests, or operations" | No |
 | meta-wisekiosk | D | As WiseKiosk | No |
-| WiseOS | D | As WiseKiosk | No |
 | WisewareOrg/.github | none | Holds no software | No |
+| mergify-trial | none | A trial of a merge queue; holds no software | No |
 
 - A system is reclassified, and this plan revised, before it is put to a use that would change
   its row: it flies, operates a vehicle, or controls equipment whose failure could injure a person
@@ -282,7 +280,8 @@ plan are assured is [Software assurance](#software-assurance).
 - **VER-1, method.** Every software requirement is verified by test: "The use of an end product
   to obtain detailed data needed to verify performance" (NASA/SP-2016-6105 Rev 2 §5.3.1.2.1).
   Analysis, inspection and demonstration are not used to verify a software requirement. A
-  requirement no test can verify does not meet REQ-13 and is rewritten.
+  static check of source is analysis, not a test. A requirement no test can verify does not meet
+  REQ-13 and is rewritten.
 - **VER-2, requirements-based.** Every test is derived from a requirement and traces to it, and
   every requirement has tests (SWE-066; NASA-STD-8739.8B Table 1, SWE-066 task 1; SWE-052).
 - **VER-3, level.** A requirement is verified by a test at the level at which it is stated. A
@@ -304,13 +303,15 @@ plan are assured is [Software assurance](#software-assurance).
   proves, the environment each runs in, and the "identification of test configuration and any
   differences from flight operational configuration" (SWE-065, item a; NASA/SP-2016-6105 Rev 2
   Table 5.3-1).
-- **VER-9, procedures.** A test procedure is automated, and is a configuration item like the code
-  it tests (SWE-065, items b and c; NASA-STD-8739.8B Table 1, SWE-065c task 1).
-- **VER-10, repeatable.** The same configuration gives the same result on every run. The
+- **VER-9, procedures.** A test procedure is a configuration item like the code it tests
+  (SWE-065, items b and c; NASA-STD-8739.8B Table 1, SWE-065c task 1). By this plan's selection
+  it is automated.
+- **VER-10, repeatable.** The same configuration gives the same result on every run. Every test
+  runs in the environment its test plan assigns it; none is skipped there. The
   procedures, scripts, results and data needed to repeat a test are kept (NPR 7150.2D §4.4.6,
   SWE-186; NASA-STD-8739.8B Table 1, SWE-186 task 1).
 - **VER-11, coverage.** Line and branch coverage of the tests is measured. Code no test reaches
-  is one of four things, and each is acted on: a missing requirement is written; a missing test
+  is one of four things, and no other resolution is accepted: a missing requirement is written; a missing test
   is added; extraneous or dead code is removed; deactivated code is identified with the
   configuration that executes it (NPR 7150.2D §4.5.9, SWE-189, note).
 - **VER-12, results.** Every test result is evaluated against its criteria and recorded. A
@@ -327,8 +328,8 @@ plan are assured is [Software assurance](#software-assurance).
 
 How code is written and checked (NPR 7150.2D §4.4.3, SWE-061; §4.4.4, SWE-135).
 
-- **COD-1, standard.** Each programming language a repository writes has one published coding
-  standard and one published secure coding rule set, each named in the repository (SWE-061;
+- **COD-1, standard.** Each programming language a repository writes has a published coding
+  standard and a published secure coding rule set, each named in the repository (SWE-061;
   §3.11.6, SWE-207). Where none is published for a language, the repository records that.
 - **COD-2, analysis.** Static analysis checks the code against both on every change (SWE-135;
   §3.11.7, SWE-185). A rule no analyser can check is checked in peer review (NASA-STD-8739.8B
@@ -339,9 +340,9 @@ How code is written and checked (NPR 7150.2D §4.4.3, SWE-061; §4.4.4, SWE-135)
   15 is a finding, fixed or dispositioned as COD-3 states. The NPR requires no maximum for
   software that is not safety-critical (§4.4.4, note); 15 is the value it sets for safety-critical
   components (§3.7.5, SWE-220), taken here as the threshold for attention.
-- **COD-5, dispositions.** Every disposition, of a static analysis finding, a skipped test, code
-  no test reaches or a reported vulnerability, is judged in peer review for whether its reason is
-  true (NASA-STD-8739.8B Table 1, SWE-135 task 3; SWE-201 task 2).
+- **COD-5, dispositions.** Every disposition of a static analysis finding or of a reported
+  vulnerability, and every identification of deactivated code (VER-11), is judged in peer review
+  for whether its reason is true (NASA-STD-8739.8B Table 1, SWE-135 task 3; SWE-201 task 2).
 
 ## Software assurance
 
@@ -355,7 +356,7 @@ How code is written and checked (NPR 7150.2D §4.4.3, SWE-061; §4.4.4, SWE-135)
 - **ASR-3, evidence.** Evidence is objective and recorded. It identifies the exact configuration
   it was obtained on, and it is kept for the life of the project with the change or the release it
   supports (NPR 7150.2D §3.5.2, SWE-176; §5.1.6, SWE-083).
-- **ASR-4, automation.** Where a task can be decided by an automated check, an automated check
+- **ASR-4, automation.** By this plan's selection, where a task can be decided by an automated check, an automated check
   decides it. An automated check is relied on only after it has been shown to detect the defect it
   exists to detect and to pass a conforming input, with the record of that kept.
 - **ASR-5, checklists.** A peer review uses a checklist (NPR 7150.2D §5.3.3, SWE-088, item a).
