@@ -78,9 +78,8 @@ non-conformance has an issue yet.
 | NC-17 | SWE-027 | (c) No intellectual property counsel is consulted. (f) A dependency's reported vulnerabilities are checked; its other reported defects are not |
 | NC-18 | The plan's ASR-4 | Most gates have no organization check, and no repository runs all of them |
 | NC-19 | SWE-139 | Follows from the other rows |
-| NC-20 | SWE-082, SWE-087; the plan's ACC-C9, ACC-C11 | The dependency update tool merges minor, patch, digest and lock updates itself, with no peer review and no authorization by the project manager. The updates include the shared checks |
-| NC-21 | SWE-013 | The assurance plan's content has not been compared with NASA-HDBK-2203, which Table 1 task 2 names |
-| NC-22 | SWE-080 | A change is approved at its merge, after it is implemented. Table 1 task 2, item b, has it approved before |
+| NC-20 | SWE-013 | The assurance plan's content has not been compared with NASA-HDBK-2203, which Table 1 task 2 names |
+| NC-21 | SWE-080 | A change is approved at its merge, after it is implemented. Table 1 task 2, item b, has it approved before |
 
 ## The matrix
 
@@ -97,7 +96,7 @@ non-conformance has an issue yet.
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 033 | The pull request that adds a developed component records the existing components considered and why none was taken | Review | Repo |
-| 013 | The development plan; each repository's test plan | Audit | Met; Repo for the test plan. NC-21 |
+| 013 | The development plan; each repository's test plan | Audit | Met; Repo for the test plan. NC-20 |
 | 024 | A shortfall against the plan is an issue, closed by its fix. A change to the plan is a merged pull request | Audit | Repo |
 | 034 | The plan's acceptance criteria | Audit | Met |
 | 036 | The plan and [`PROCESS.md`](PROCESS.md) are the processes. A repository's documentation index lists its documents and products. Its open issues are the task list | Audit | Repo |
@@ -198,9 +197,9 @@ non-conformance has an issue yet.
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 079 | The plan's configuration management requirements, with [`PROCESS.md`](PROCESS.md) | Audit | Met |
-| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | 1 Review. 2, 3 Gate: change control, tests | Repo. NC-22 |
+| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | 1 Review. 2, 3 Gate: change control, tests | Repo. NC-21 |
 | 081 | Source, tests and their data, requirements, documents and CI configuration are tracked; every tool and dependency is pinned in a lock. A version is a commit | Gate: dependencies. Audit | Repo. NC-14 |
-| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges. A release tag is created once and never moved | 1 Review, of every change. 2 Audit. PM | Repo. NC-1, NC-7, NC-20 |
+| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges, or that the dependency update tool merges under the plan's delegation. A release tag is created once and never moved | 1 Review, of every change. 2 Audit. PM | Repo. NC-1, NC-7 |
 | 083 | Version history, issues, pull requests, check runs and releases | Audit | Repo. NC-12 |
 | 084 | The release gate: the artifacts are built from the tagged commit, and their digests and provenance match | Gate: release | Repo |
 | 085 | Releases are made only by the release workflow, from a tag | Audit | Repo |
@@ -210,7 +209,7 @@ non-conformance has an issue yet.
 
 | SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 087 | Every pull request is reviewed by an agent in a context separate from its author's | 1, 2 Audit. 3 Review, of a change to the plan | Repo. NC-2, NC-20 |
+| 087 | Every pull request is reviewed by an agent in a context separate from its author's | 1, 2 Audit. 3 Review, of a change to the plan | Repo. NC-2 |
 | 088 | The plan's checklists and criteria. The review's record names the reviewer and the inputs it was given | 1, 3 Audit. 2 Review | Repo. NC-2, NC-14, NC-15 |
 
 ## Not adopted

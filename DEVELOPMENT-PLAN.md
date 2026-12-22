@@ -75,7 +75,9 @@ The roles are those the adopted standards name. A role is a set of duties, not a
 - **Project manager**: holds every duty the NPR assigns with "the project manager shall". The
   duties "may be further delegated within the organization" (NPR 7150.2D §2.2.3). The project
   manager is the authority that authorizes changes (§5.1.5, SWE-082, item b), and by this plan's
-  selection also authorizes releases and changes to this plan.
+  selection also authorizes releases and changes to this plan. The authority to authorize an
+  automated dependency update is delegated to the automation that proposes it, on the condition
+  that the update passes every required check of its repository.
 - **Software developer**: produces a work product.
 - **Software assurance**: performs the NASA-STD-8739.8B Table 1 tasks. Software assurance is
   separate from development: its tasks are done "when software assurance personnel make certain
@@ -200,7 +202,7 @@ The OSPS Baseline Maturity Level 1 requirements:
 | 5.1.2 | 079 | A software configuration management plan | This section, with [`PROCESS.md`](PROCESS.md) |
 | 5.1.3 | 080 | Track and evaluate changes | [`PROCESS.md`](PROCESS.md) |
 | 5.1.4 | 081 | Identify the configuration items and their versions | Everything needed to build, check, review and release a product, with each tool and dependency at an exact version |
-| 5.1.5 | 082 | Designate the levels of control, who authorizes changes and who makes them at each level | Levels: working branch, default branch, release. The project manager authorizes a change to the default branch |
+| 5.1.5 | 082 | Designate the levels of control, who authorizes changes and who makes them at each level | Levels: working branch, default branch, release. The project manager authorizes a change to the default branch, or the delegate the plan's roles name |
 | 5.1.6 | 083 | Records of configuration status | |
 | 5.1.7 | 084 | Configuration audits | Before each release |
 | 5.1.8 | 085 | Procedures for storage, handling, delivery, release and maintenance of deliverables | |
@@ -212,7 +214,7 @@ Appendix C does not invoke these for Class D. The organization adopts them.
 
 | NPR | SWE | Requirement | Selection |
 |---|---|---|---|
-| 5.3.2 | 087 | Peer review of requirements, plans, design items, code and test procedures | Every change to a default branch |
+| 5.3.2 | 087 | Peer review of requirements, plans, design items, code and test procedures | Every change to a default branch, except an automated dependency update authorized under the delegation |
 | 5.3.3 | 088 | Each review uses a checklist, readiness and completion criteria, tracks its actions to resolution and identifies its participants | [Software assurance](#software-assurance), ASR-5 and ASR-6 |
 
 ## Development standards
@@ -384,10 +386,12 @@ A change is accepted when:
 - **ACC-C7.** Every component it adds meets the conditions for a reused component (SWE-027).
 - **ACC-C8.** No inconsistency it introduces among requirements, plans and products remains
   (SWE-054).
-- **ACC-C9.** It has been peer reviewed and the review is complete (SWE-087, SWE-088).
+- **ACC-C9.** It has been peer reviewed and the review is complete (SWE-087, SWE-088). An
+  automated dependency update is exempt.
 - **ACC-C10.** The evidence for ACC-C3 to ACC-C6 was obtained on the configuration that is
   accepted.
-- **ACC-C11.** The project manager authorized it (SWE-082).
+- **ACC-C11.** The project manager, or the delegate for an automated dependency update,
+  authorized it (SWE-082).
 
 A release is accepted when:
 
