@@ -10,14 +10,15 @@ In order of precedence: where two disagree, the earlier one governs.
 
 | Order | Standard | Applies to |
 |---|---|---|
-| 1 | The F´ C++ rules, CPP-1 to CPP-37, and the F´ style guide, as of F´ v4.4.2 | Code built on F´ |
+| 1 | The F´ C++ rules, CPP-1 to CPP-37, and the F´ style guide, as of F´ v4.4.2 | Flight code built on F´ |
 | 2 | The JPL *Institutional Coding Standard for the C Programming Language* (D-60411), levels 1 to 4, with Holzmann's *The Power of Ten* | All C and C++ |
 | 3 | The *Joint Strike Fighter Air Vehicle C++ Coding Standards*: AV 3, AV 162, AV 180, AV 202 and AV 203 | All C and C++ |
 | 4 | The *SEI CERT C Coding Standard*: INT33-C and FLP32-C | All C and C++ |
 
 ## Rules
 
-- **CXX-1, standards.** Code follows the standards above, in that order.
+- **CXX-1, standards.** Code follows the standards above, in that order. The F´ rules govern
+  flight code. Test code and language bindings built on F´ follow the other three.
 - **CXX-2, language version.** Code is written to the language version its framework requires,
   which is C++14 on F´. Code built on no framework states its language version in its build.
 - **CXX-3, format.** Code is formatted by the formatter, to one format: 4 spaces, wrapped at 120
@@ -32,7 +33,8 @@ In order of precedence: where two disagree, the earlier one governs.
 Source: the F´ C++ rules and style guide; JPL D-60411, which requires compiling with all warnings
 enabled and no warning, and *The Power of Ten*, rule 10; JSF AV C++ AV 3, "All functions shall
 have a cyclomatic complexity number of 20 or less". Organization decisions: the choice and order
-of the standards, and the selection of AV and CERT rules; CXX-3's format, which is the one F´
+of the standards, and the selection of AV and CERT rules; the limit of the F´ rules to flight
+code; CXX-3's format, which is the one F´
 publishes, applied to all C and C++; CXX-5; CXX-7's figure of 20 in place of LANG-6's 15; and the
 choice of each tool below.
 
