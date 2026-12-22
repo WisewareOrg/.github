@@ -2,7 +2,8 @@
 
 This is the contributing guide for every repository in WisewareOrg. No repository carries one of its
 own ([PROC-020](PROCESS.md#proc-020--organization-contributing-guide)). What a repository is, how to
-set up a clone and how to run its checks are in that repository's README.
+set up a clone and how to run its checks are in that repository's README. The standards the work is
+held to are in the [development plan](DEVELOPMENT-PLAN.md).
 
 ## Start from an issue
 

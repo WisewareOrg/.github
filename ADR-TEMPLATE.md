@@ -7,8 +7,9 @@ revised and cited.
 ## What earns an ADR
 
 An ADR records a decision about the system the repository builds. Which standards, processes and
-development tools a repository uses is not such a decision: the organization's software development
-plan states it, with the repository's tailoring, and it gets no ADR.
+development tools a repository uses is not such a decision: the organization's
+[development plan](DEVELOPMENT-PLAN.md) states it, with the repository's tailoring, and it gets no
+ADR.
 
 A decision about the system earns an ADR when it took a trade study, a spike, industry research, or
 design work of that order, beyond the scope of an ordinary requirement. Nothing else asks for one.
