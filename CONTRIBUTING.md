@@ -23,8 +23,7 @@ intends.
 A pull request lands as one squash commit: its subject is the pull request's title, and its body is
 the branch's commit messages. Put the reasoning for a change in its commit messages.
 
-Reviewers judge a pull request against the
-[reviewer mandates](https://github.com/tjwise99/dotfiles/tree/main/claude/reviews); read them before
+Reviewers judge a pull request against the [software development plan](PROCESS.md); read it before
 asking for review.
 
 ## Decisions and documentation
