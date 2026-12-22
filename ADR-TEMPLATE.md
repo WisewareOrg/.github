@@ -13,26 +13,29 @@ document gives the form only.
   `| # | Rev | Decision |`, one row per ADR, `| [NNNN](NNNN-<slug>.md) | <rev> | <the ADR's title,
   verbatim> |`.
 - A new ADR takes the next number, copies the skeleton below, and adds its row. Numbering and
-  renumbering follow §6.5. A number identifies a document rather than a moment: a squash commit on
-  `main` naming one cannot be amended, so a number in git history need not mean what it means here.
+  renumbering follow [§6.5 Decision records](DEVELOPMENT-PLAN.md#65-decision-records). A number
+  identifies a document rather than a moment: a squash commit on `main` naming one cannot be
+  amended, so a number in git history need not mean what it means here.
 - The revision is the head's `**Rev:**` line, and each revision has one line in *Revisions*, newest
   first: `- **rev N** — YYYY-MM-DD — <what changed> (#N <ticket name>).` A replaced ADR's line
-  records `superseded by ADR NNNN rev M`.
+  records `superseded by ADR NNNN rev M`, or `superseded in part by ADR NNNN rev M`.
 - A citation is written `ADR NNNN rev M`, and a link to an ADR is titled the same way.
-- *Status* is `accepted`, `superseded by NNNN` or `deprecated`. *Decided* is the date the choice
-  was taken, with the study that settled it.
-- *Method* names its evaluation method from NASA/SP-2016-6105 Rev 2 §6.8.1.2.3, as §6.5 lists them.
+- *Status* is `accepted`, `superseded by NNNN`, `superseded in part by NNNN` or `deprecated`.
+  *Decided* is the date the choice was taken, with the study that settled it.
+- *Method* names its evaluation method from NASA/SP-2016-6105 Rev 2 §6.8.1.2.3, as [§6.5 Decision
+  records](DEVELOPMENT-PLAN.md#65-decision-records) lists them.
 - Where a repository runs wise-ci's
   [`check-adrs`](https://github.com/WisewareOrg/wise-ci/tree/main/check-adrs), it holds the file
-  names, the index, the revision pins, and that a change takes an ADR at most one revision past
-  its revision on the default branch. The rest of §6.5 is the author's and the reviewer's to hold.
+  names, the index, the revision pins, and that a change takes an ADR at most one revision past its
+  revision on the default branch. The rest of [§6.5 Decision
+  records](DEVELOPMENT-PLAN.md#65-decision-records) is the author's and the reviewer's to hold.
 
 ## Skeleton
 
 ```markdown
 # NNNN — The decision, as an imperative
 
-**Status:** accepted | superseded by NNNN | deprecated
+**Status:** accepted | superseded by NNNN | superseded in part by NNNN | deprecated
 **Decided:** YYYY-MM-DD (the study that settled it: the spike, issue or pull request)
 **Rev:** 1
 

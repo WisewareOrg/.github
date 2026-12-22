@@ -36,15 +36,13 @@ linked by hand ([PROC-006](PROCESS.md#proc-006--development-link)).
   whether it earns a decision record, and [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) gives the form.
 - Before writing a piece of your own, look for a maintained tool
   ([§6.4 Design principles](DEVELOPMENT-PLAN.md#64-design-principles), *Reuse before writing*).
-- Before trusting a check you add or change, run it once against a seeded defect and once against
-  a valid variant, and keep the record of that run with the change
-  ([§8.10 Mocks, test code and test
-  environments](DEVELOPMENT-PLAN.md#810-mocks-test-code-and-test-environments)).
+- Before trusting a check you add or change, prove it and keep the record as
+  [§8.10 Mocks, test code and test
+  environments](DEVELOPMENT-PLAN.md#810-mocks-test-code-and-test-environments) says.
 - Cite issues, pull requests, requirements, sections and decision records as
   [§14.2 Rules](DEVELOPMENT-PLAN.md#142-rules) says.
 
 ## Public repositories
 
-Every WisewareOrg repository is public. Keep identifiers of real devices, networks and sites out of
-tracked files, and use a documentation address in tests, as
-[§13.3 Secrets and identifiers](DEVELOPMENT-PLAN.md#133-secrets-and-identifiers) says.
+Every WisewareOrg repository is public. Before committing a file, a fixture or a test, check it
+against [§13.3 Secrets and identifiers](DEVELOPMENT-PLAN.md#133-secrets-and-identifiers).

@@ -3,7 +3,9 @@
 These requirements apply to every repository in WisewareOrg. Each restates, in a form a gate can
 check, a rule of the [development plan](DEVELOPMENT-PLAN.md), names the plan section it derives
 from, and names the gate that enforces it. Where a requirement and the plan differ, the plan
-governs. How to take part is [`CONTRIBUTING.md`](CONTRIBUTING.md).
+governs. The branch prefixes `renovate/` and `dependabot/` stand, for the gates, for a pull request
+opened by an automated dependency-update tool; a branch with such a prefix that no such tool opened
+is still bound by every requirement. How to take part is [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Branches, tickets and pull requests
 
