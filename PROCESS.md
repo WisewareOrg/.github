@@ -57,15 +57,15 @@ requirements are approved at a review of their own); ISTQB Foundation Level Syll
 
 ### What the requirements tree holds
 
-- **REQ-1.** The requirements tree holds what the product is needed to do: its function, its
-  performance and how it is operated. It is kept light.
+- **REQ-1.** The requirements tree holds what the product itself is needed to do: its function,
+  its performance, how it is operated, and the protection it gives its user. It is kept light.
 - **REQ-2.** The tree has three levels, each traced to the one above: needs, requirements and
   verification items.
 - **REQ-3.** Other obligations are written in the document that owns them, and not in the tree:
 
 | Obligation | Where it is written |
 |---|---|
-| Security: threats and their mitigations | `SECURITY.md` |
+| The security process: the threats named, and how the product is kept up to date | `SECURITY.md` |
 | Data and interfaces, between parts and to the outside | The interface definition in the source, named in `docs/ARCHITECTURE.md` |
 | How the product is structured | `docs/ARCHITECTURE.md` |
 | What the repository's checks enforce | `docs/CI.md` |
@@ -378,8 +378,13 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
 - **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
+- **SEC-3.** A protection the product itself gives its user is a need of the product. It is a
+  requirement in the tree, verified like any other, and `SECURITY.md` names it as the mitigation.
+  Naming threats and keeping the product up to date are needs of the process, and are not in the
+  tree.
 
-Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154); OWASP, *Threat Modeling*.
+Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154) and §3.11.5 (SWE-159, each
+mitigation is tested); OWASP, *Threat Modeling*.
 Organization decisions: all three of the Baseline's levels, where it intends the upper two for
 projects with more maintainers and users, and the two exceptions.
 
