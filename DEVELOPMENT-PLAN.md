@@ -34,8 +34,8 @@ other process document implements it ([section 1.3](#13-the-documents-and-their-
   configuration that builds, checks and releases them (NPR 7150.2D §5.1.4, SWE-081 and its note).
 - It covers nothing outside WisewareOrg (organization policy).
 - It covers only software that is not safety-critical ([section 3.1](#31-classification)).
-- Its rules bind every change merged once the plan is in force. Work merged before that which falls
-  short of a rule is a nonconformance under [section
+- Its rules bind every change merged from the merge that adds this plan. Work merged before that
+  which falls short of a rule is a nonconformance under [section
   15.5](#155-nonconformance-and-corrective-action): it is filed as an issue and does not block a
   change that does not touch it (organization policy).
 
@@ -51,7 +51,9 @@ The organization's process is stated in these documents, highest first (organiza
      [14.1](#141-the-document-set), each with the gate that holds it;
    - [`CONTRIBUTING.md`](CONTRIBUTING.md): how a contributor carries out this plan;
    - [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md): the form of a decision record, implementing [section
-     6.5](#65-decision-records).
+     6.5](#65-decision-records);
+   - `SECURITY.md`, which this plan requires: the organization's one security policy,
+     implementing [section 13.4](#134-vulnerability-reporting-and-handling).
 3. **A repository's `docs/development-plan.md`**: its tailoring of this plan ([section
    16](#16-tailoring-by-a-repository)).
 4. **A repository's other documents**: its requirements, designs, decision records and guides.
@@ -69,9 +71,11 @@ The organization's process is stated in these documents, highest first (organiza
 - A contributor's working instructions conform to the documents above them and are never the
   authority for a rule. Where they disagree, the higher document governs and the instructions are
   corrected (organization policy).
-- Two documents that contradict each other are a defect. The contributor who finds the
-  contradiction stops at that point and puts it to the owner, and it is fixed in the document that
-  is wrong, in one change (organization policy).
+- Two documents that contradict each other are a defect. Where one stands higher in the list above,
+  it governs and the lower one is corrected in the same change. Where both stand at the same level,
+  or the contradiction is inside this plan, the contributor who finds it stops at that point and
+  puts it to the owner, and it is fixed in the document that is wrong, in one change (organization
+  policy).
 
 ### 1.4 How a citation is read
 
@@ -148,8 +152,9 @@ choice):
   a risk evaluation");
 - a change to what an accepted requirement obliges, and a trade between competing requirements
   ([section 5](#5-requirements));
-- every contradiction between documents and every question the documents do not settle ([section
-  1.3](#13-the-documents-and-their-precedence)).
+- every contradiction between documents that the precedence of [section
+  1.3](#13-the-documents-and-their-precedence) does not settle, and every question the documents do
+  not settle.
 
 - A decision reaches the owner as the output of a decision analysis scaled to it: the options, what
   was found for each, and a recommendation (NASA/SP-2016-6105 Rev 2 §6.8.1: "Not all decisions
@@ -187,7 +192,8 @@ choice):
 - The rule holds when the owner is the author. The owner's approval of a merge is approval, not
   review; it does not stand in for the independent review (NASA-STD-8739.8B §3, definitions of
   *Approve* and *Assess*).
-- Where independence is required: the review of every work product ([section 10](#10-reviews)), the
+- Where independence is required: the review of every work product, except as [section
+  10.1](#101-what-is-reviewed) provides for a change inside a standing delegation, the
   test cases for a change ([section 8.9](#89-independence-of-tests)), and the process audit
   ([section 15.4](#154-process-audits)).
 
@@ -210,8 +216,9 @@ choice):
   analogues of Class D (tools that support engineering development; software that operates a test
   bench or laboratory) and Class E (design concepts and prototypes; general-purpose software). A
   product whose analogue is Class C or higher is out of scope like a safety-critical one.
-- The class records the product's scope and its reason, and decides whether a repository keeps a
-  requirements tree ([section 5.1](#51-when-a-repository-keeps-a-requirements-tree)); it does not
+- The class records the product's scope and its reason, and, with the criteria of [section
+  5.1](#51-when-a-repository-keeps-a-requirements-tree), decides whether a repository keeps a
+  requirements tree; it does not
   otherwise change which rules apply. Within scope, rigor scales with the reach of a change
   ([section 3.2](#32-reach-of-a-change)), not with the class (organization policy; NPR 7150.2D
   Appendix C is not adopted, [section 17.3](#173-not-adopted)).
@@ -245,12 +252,16 @@ whether it has an appreciable effect on the product's characteristics.
 
 ### 3.3 Rigor by reach
 
-Each reach requires everything the reach listed before it requires, and adds its own.
+Each reach requires everything the reach listed before it requires, and adds its own
+(NASA/SP-2016-6105 Rev 2 §1.2: formality and depth "varied as appropriate for the type, size, and
+complexity"; what each reach requires is organization policy).
 
 - **Local**: an issue, a branch and a pull request as [section 11.4](#114-change-control) requires;
-  every check passing on the final revision; an independent review ([section 10](#10-reviews)) with
-  its findings resolved ([section 10.4](#104-findings-and-their-resolution)); the owner's approval
-  to merge, or a standing delegation ([section 2.2](#22-the-owners-decision-authority)).
+  every check passing on the final revision; an independent review ([section 10](#10-reviews)), or
+  for a change inside a standing delegation its checks alone ([section
+  10.1](#101-what-is-reviewed)), with its findings resolved ([section
+  10.4](#104-findings-and-their-resolution)); the owner's approval to merge, or a standing
+  delegation ([section 2.2](#22-the-owners-decision-authority)).
 - **Behaviour**: the requirements and verification items it changes are written before the code
   (sections [5](#5-requirements) and [8.6](#86-test-first)); every document that states the
   behaviour is updated in the same change ([section 14.2](#142-rules)).
@@ -268,6 +279,10 @@ Each reach requires everything the reach listed before it requires, and adds its
   change made during review is reviewed and checked again (SLSA v1.2 Source, *Two-party review*:
   "if additional changes are made during the review process, those changes MUST be reviewed as
   well").
+- The revision that merges is the pull request's head when that head contains the current head of
+  the branch it merges into, or the revision a merge queue tests. A run on any other revision is not
+  evidence for the merge (DO-178C §3.3, *Transition Criteria Between Processes*, title only;
+  organization policy).
 
 ## 4. Life cycle
 
@@ -298,7 +313,8 @@ Each reach requires everything the reach listed before it requires, and adds its
 A stage's output is not used by the next stage until it meets its transition criterion
 (ECSS-E-ST-40C Rev.1 §5.3.2.1d: "The output of each phase and their status of completion ... shall
 be specified in the software life cycle definition"; DO-178C §3.3, *Transition Criteria Between
-Processes*, title only; NASA-HDBK-2203 topic 5.08 §3.16).
+Processes*, title only; NASA-HDBK-2203 topic 5.08 §3.16). Which stages a change runs follows its
+reach (NASA/SP-2016-6105 Rev 2 §1.2; the allocation is organization policy).
 
 1. **Need** (every reach). Output: an issue stating the need. Leaves the stage when it meets
    [section 11.4](#114-change-control) and its reach is judged.
@@ -388,8 +404,9 @@ requirements" (§3.1.23).
     decomposes into elements that have requirements of their own, this tier holds one level per
     layer of elements, and each level traces to the one above it (NASA/SP-2016-6105 Rev 2
     §4.2.1.2.2 and Figure 4.2-3, flowdown).
-  - **Verification items**: each states one way its requirement can fail, as a test case written
-    to [section 8](#8-verification) (NASA/SP-2016-6105 Rev 2 Appendix D; DO-178C §6.5).
+  - **Verification items**: each states one way its requirement can fail, which the test cases
+    that discharge it, written to [section 8](#8-verification), show absent (NASA/SP-2016-6105 Rev 2
+    Appendix D; DO-178C §6.5).
 - An item that repeats its parent at a lower tier belongs at one tier only (NASA/SP-2016-6105 Rev 2
   §6.2.1.2.3: "Duplication between levels should be resolved").
 - A verification item claims nothing its parent does not oblige. It carries no copy of its
@@ -441,7 +458,8 @@ requirements" (§3.1.23).
 ### 5.4 Characteristics of an item
 
 - Each requirement is necessary, appropriate, unambiguous, complete, singular, feasible, verifiable,
-  correct and conforming (ISO/IEC/IEEE 29148:2018 §5.2.5). It answers the six validation questions
+  correct and conforming (ISO/IEC/IEEE 29148:2018 §5.2.5, *Characteristics of individual
+  requirements*, title only). It answers the six validation questions
   of NASA/SP-2016-6105 Rev 2 §4.2.1.2.4 and passes the checklist of its Appendix C.
 - It is one *shall* statement and one obligation, in a complete sentence with one subject and one
   predicate. It is not a list of obligations joined by "and", and its header does not list them
@@ -469,7 +487,8 @@ requirements" (§3.1.23).
 ### 5.5 Characteristics of the set
 
 - The items of each tier, read together, are complete, consistent, feasible, comprehensible and
-  able to be validated (ISO/IEC/IEEE 29148:2018 §5.2.6; NASA/SP-2016-6105 Rev 2 Appendix C.4).
+  able to be validated (ISO/IEC/IEEE 29148:2018 §5.2.6, *Characteristics of a set of requirements*,
+  title only; NASA/SP-2016-6105 Rev 2 Appendix C.4).
 - The decomposition has no holes. Every clause of a parent is discharged by a child, including the
   parent's failure paths, its boundaries and every figure it states. Every child discharges a
   clause that can be pointed to in its parent's text, not merely its topic (NASA/SP-2016-6105 Rev 2
@@ -503,8 +522,9 @@ requirements" (§3.1.23).
   - **an identifier**, unique and never reassigned to other content (NASA/SP-2016-6105 Rev 2
     Table 4.2-2, Requirement ID; Appendix C.4, Traceability; permanence is organization policy);
   - **a name**, short and unique in the tree (organization policy);
-  - **text**: the *shall* statement, or for a verification item its test case
-    (NASA/SP-2016-6105 Rev 2 §4.2.1.2.3);
+  - **text**: the *shall* statement, or for a verification item the one way its requirement can
+    fail that its tests show absent; the test cases themselves are test code ([section
+    8.4](#84-test-cases)) (NASA/SP-2016-6105 Rev 2 §4.2.1.2.3);
   - **a status**, *proposed* or *accepted*. A proposed item records why it is proposed and what will
     accept it (NASA/SP-2016-6105 Rev 2 §4.2.1.2.6, baseline; Appendix C.3, TBR). A need is accepted
     by the owner ([section 5.10](#510-how-requirements-are-reviewed)). A requirement or verification
@@ -526,7 +546,8 @@ requirements" (§3.1.23).
   validation as the deciding factor in whether to proceed; §4.2.1.2.6).
 - An item carries no verification method. [Section 8.1](#81-method-test-only) fixes every method at
   test, so the attribute could hold only one value and would record nothing (organization policy).
-- An item carries no owner. The owner holds every item ([section 2.1](#21-roles)).
+- An item carries no owner. The owner holds every item ([section 2.1](#21-roles); organization
+  policy).
 - Whether an item is verified is derived from its tests' results and never stored by hand, so it
   cannot go stale (NASA/SP-2016-6105 Rev 2 §6.2.1.1, verification results mapped to the
   requirements; organization policy).
@@ -877,8 +898,8 @@ input and determinism and resource rules for flight-style code (organization pol
 - **CI workflow definitions**: GitHub Docs, *Secure use reference* for Actions.
 - **Container build files**: Docker Docs, *Building best practices*.
 
-A language not listed has its standard named in the repository's tailoring, or the tailoring
-states that none is published.
+A language not listed has its standard named in the repository's tailoring (organization policy), or
+the tailoring states that none is published.
 
 ### 7.3 Static analysis
 
@@ -949,8 +970,8 @@ What the excluded methods would have given, and how these rules obtain it:
   limit, is asserted across the input domain. The inputs come from boundary values, random inputs
   with a recorded seed, and metamorphic relations (ISO/IEC/IEEE 29119-4:2021 §5.2.3, §5.2.10,
   §5.2.11, titles only).
-  - A simulation counts as a test only when it runs the product's code. A model of the product
-    that is not the product verifies nothing.
+  - A simulation counts as a test only when it runs the product's code (organization policy). A
+    model of the product that is not the product verifies nothing.
   - Similarity is not accepted. A reused or third-party component is tested for its intended use
     to the same level as the organization's own code (NPR 7150.2D §4.5.14, SWE-211).
 - **Inspection** is visual examination of the product, its drawings, documents or records
@@ -1032,7 +1053,9 @@ Each test case:
 - has one objective, which its name states (Meszaros, "Principles of Test Automation", *Verify One
   Condition per Test*; naming it is organization policy).
 - traces to the requirement it verifies through the repository's trace data ([section
-  5.8](#58-traceability)), never through prose in the test. A test of a shared element traces
+  5.8](#58-traceability)), never through prose in the test. In a repository with no tree, the
+  test's documentation comment links the issue or README section that states the behaviour, and
+  that link is its trace (organization policy). A test of a shared element traces
   through the consumers' verification items that cite it. A test that traces to nothing gets its
   requirement found, or it is deleted (DO-178C §6.5; §6.4.4.1, items c and d; NASA/SP-2016-6105 Rev
   2 §5.3.1.3, bidirectional traceability).
@@ -1115,8 +1138,8 @@ Across a file of test cases:
   before any code is written (DO-178C §6.4.2, Note: test cases may reveal inadequate requirements;
   the timing is organization policy).
 - A change that alters no stated behaviour, such as restructuring code, rewording text or updating
-  a dependency, adds no test. The existing tests passing is its verification (organization
-  policy).
+  a dependency, adds no test unless [section 8.7](#87-coverage) finds a region its tests leave
+  unexercised. The existing tests passing is its verification (organization policy).
 - A test is never edited so that it passes. When a test and the code disagree, the requirement
   decides which one changes (organization policy; [section 5.9](#59-how-a-change-propagates)).
 
@@ -1245,9 +1268,13 @@ Test environments:
 ### 8.11 Verification record and completion
 
 - The record of verification is the result of the automated test run against an identified commit,
-  kept with the change. It shows which tests ran, against which version of the product and of its
-  requirements, and whether each passed or failed (NASA/SP-2016-6105 Rev 2 §5.3.1.2.3, contents of
-  the verification report; NASA-HDBK-2203 topic 5.08 §1 item 9.4). Where it is kept is [section
+  kept with the change. A passing check on that commit, with the test code at that commit, shows
+  which tests ran and that each passed; a result that only a CI log holds (a skipped test, a run on
+  a cadence, the seeded run of [section 8.10](#810-mocks-test-code-and-test-environments)) is copied
+  into the pull request or the issue, because a CI log is not kept (organization policy). It shows
+  which tests ran, against which version of the product and of its requirements, and whether each
+  passed or failed (NASA/SP-2016-6105 Rev 2 §5.3.1.2.3, contents of the verification report;
+  NASA-HDBK-2203 topic 5.08 §1 item 9.4). Where it is kept is [section
   11.5](#115-status-accounting)'s. No other record of verification is written (organization policy).
 - Verification of a change is complete when three things hold: every requirement it adds or alters
   has passing test cases that trace to it, every structural coverage gap it introduces is resolved
@@ -1323,8 +1350,9 @@ end product realized?" (NASA/SP-2016-6105 Rev 2 §5.3; §5.4).
 - The reviewer reviews the work product from the work product itself, its parents and the standards
   that apply. The author's account of the work is not an input ([section 2.4](#24-independence);
   organization policy).
-- An author never accepts their own work. A change is accepted only when its review has left no
-  finding unresolved, and the owner has approved it as [section
+- An author never clears their own work: a change's review is cleared by its reviewer, when no
+  finding is left unresolved. The owner's approval of the merge is a separate act ([section
+  2.4](#24-independence)), and a change is accepted only with both, as [section
   11.3](#113-levels-of-control-and-change-authority) requires (organization policy).
 - More than one reviewer may read a change. Each reads against the same criteria. Reviewers settle
   disagreements between themselves from those criteria, and take to the owner only what the
@@ -1459,8 +1487,9 @@ the levels of control, who authorizes changes, who makes them at each level).
 ### 11.4 Change control
 
 - A change is proposed and justified in an issue, implemented and evaluated in a pull request (its
-  checks and its review), approved by the owner's merge, and verified by its checks on the merged
-  revision (NASA/SP-2016-6105 Rev 2 §6.5.1.2.3: "systematic proposal, justification, and
+  checks and its review), with its checks passing on the revision that merges before the merge
+  ([section 3.3](#33-rigor-by-reach)), and approved by the owner's merge (NASA/SP-2016-6105 Rev 2
+  §6.5.1.2.3: "systematic proposal, justification, and
   evaluation of proposed changes followed by incorporation of approved changes and verification of
   implementation"; NPR 7150.2D §5.1.3, SWE-080).
 - **Issue.** Every change starts from an open issue in the repository it changes, opened before the
@@ -1500,12 +1529,13 @@ the levels of control, who authorizes changes, who makes them at each level).
 
 ### 11.5 Status accounting
 
-- The version-control history, the issues, and the pull requests with their check results,
-  verification records ([section 8.11](#811-verification-record-and-completion)) and reviews with
-  their findings ([section 10.4](#104-findings-and-their-resolution)) are the configuration status
-  records. No other status record is kept (NPR 7150.2D §5.1.6, SWE-083; NASA/SP-2016-6105 Rev 2
-  §6.5.1.2.4: status accounting is "the recording and reporting of configuration data"; keeping
-  nothing else is organization policy).
+- The version-control history, the issues, and the pull requests with their check results, approvals
+  ([section 15.2](#152-evidence-for-each-change)), verification records ([section
+  8.11](#811-verification-record-and-completion)) and reviews with their findings ([section
+  10.4](#104-findings-and-their-resolution)) are the configuration status records. No other status
+  record is kept (NPR 7150.2D §5.1.6, SWE-083; NASA/SP-2016-6105 Rev 2 §6.5.1.2.4: status accounting
+  is "the recording and reporting of configuration data"; keeping nothing else is organization
+  policy).
 - These records are not rewritten: the default branch's history is not force-pushed ([section
   11.3](#113-levels-of-control-and-change-authority)), and issues and pull requests are closed,
   never deleted (organization policy).
@@ -1623,6 +1653,11 @@ Software Development Framework (SSDF), cited as a benchmark ([section
   6.3](#63-interfaces-and-their-contracts)); output is encoded for the context it is written into; a
   query or command is built with parameters, never by joining an untrusted string into it (OWASP
   ASVS 5.0.0 V1, V2.2; CWE-78, CWE-89).
+- **Personal data.** A product that collects or keeps data about a person has requirements that
+  state what it collects, why, where it is kept and when it is deleted (OWASP ASVS 5.0.0 V14.1.1 and
+  V14.1.2: sensitive data identified, classified, and given documented protection requirements,
+  retention among them; V14.2.7: unnecessary data deleted on a defined schedule). It collects
+  nothing those requirements do not need (organization policy).
 - **Cryptography.** Only published, reviewed algorithms and protocols are used, through the
   platform's or a maintained library's implementation; none is written here (OpenSSF Best
   Practices `crypto_published`, `crypto_call`; OWASP ASVS 5.0.0 V11).
@@ -1813,8 +1848,17 @@ NASA-HDBK-2203 topic 5.08 §3.18, §3.22). Every document is written by a contri
 - **Review.** The independent review ([section 10](#10-reviews)) judges the change against the rules
   that apply at its reach, citing the clause behind each finding, and each finding's resolution is
   recorded on the pull request ([section 10.4](#104-findings-and-their-resolution)).
+- **Approvals.** Each owner approval this plan requires before a step (a design, a need, a
+  release, an act that cannot be undone, an accepted discrepancy or an escalated finding) is
+  recorded by the owner on the issue or pull request it approves, before the step it allows; an
+  approval given anywhere else is not evidence. The merge of a pull request records the owner's
+  approval of that merge only (NASA-STD-8739.8B §3, definition of *Approve*; organization policy).
+- **Independence.** A review's record names the inputs its reviewer was given, and a change's
+  record names the contributor that wrote its code and the one that wrote its tests, so that the
+  independence [section 2.4](#24-independence) requires can be read from the record (organization
+  policy).
 - **Rigor.** The reviewer checks that the change's reach was judged right and that the rigor of
-  [section 3.3](#33-rigor-by-reach) was applied.
+  [section 3.3](#33-rigor-by-reach) was applied (organization policy).
 
 ### 15.3 Evidence that the checks can be trusted
 
@@ -1835,8 +1879,9 @@ NASA-HDBK-2203 topic 5.08 §3.18, §3.22). Every document is written by a contri
   every two years").
 - It is performed by a contributor independent of the work audited ([section
   2.4](#24-independence)).
-- Each shortfall found is an issue in the repository it concerns; the issues are the audit's whole
-  record (organization policy).
+- Each audit is itself an issue in WisewareOrg/.github that names its trigger and scope, and is
+  closed with the issues it filed linked from it. Each shortfall found is an issue in the
+  repository it concerns; these issues are the audit's whole record (organization policy).
 - The plan itself is checked, in each change to it, for consistency with the clauses it cites, and
   each implementing document changed with it is checked to trace to the rule it implements (DO-178C
   §8.1, as the FAA's Differences Tool reads it: "Software plans and standards are developed and
@@ -1902,7 +1947,7 @@ NASA-HDBK-2203 topic 5.08 §3.18, §3.22). Every document is written by a contri
   definition of *Approve*), and is reflected in the repository's own documents that govern the
   affected work (NPR 7150.2D §3.1.12, SWE-121).
 - When this plan changes, each repository's tailoring is read again against it ([section
-  15.4](#154-process-audits)).
+  15.4](#154-process-audits); organization policy).
 
 ## 17. Standards adopted, cited and not adopted
 
@@ -1961,6 +2006,9 @@ From NASA-HDBK-2203 topic 5.08's content:
   13.4](#134-vulnerability-reporting-and-handling)).
 - §3.15, training and training records: a contributor is given the governing documents, and
   competence is shown by work that passes its checks and review.
+- §3.6, management of quality characteristics as a separate process: each quality a product needs is
+  a requirement with its measurable criterion ([section 5.3](#53-what-is-and-is-not-a-requirement)),
+  verified by test ([section 8](#8-verification)); no quality is tracked outside the requirements.
 - §3.21, a measurement programme: checks report what they measure ([section 8](#8-verification)); no
   metrics are collected for their own sake.
 
@@ -2066,8 +2114,7 @@ read**. A URL too long for one line stands alone on its line.
   (publisher preview).
   <https://cdn.standards.iteh.ai/samples/74909/24359dd8f7184f7dbec19eed52a9e9ad/ISO-IEC-IEEE-15289-2019.pdf>
 - ISO/IEC/IEEE 29148:2018, *Requirements engineering*. Text of §3.1.7, §3.1.19, §3.1.23, §3.1.25
-  and §3.1.26 (publisher preview), and of the lists in §5.2.5 and §5.2.6 (a full-text copy);
-  titles only for §6.3, §6.4, §6.5.2 and §6.6.2.
+  and §3.1.26 (publisher preview); titles only for §5.2.5, §5.2.6, §6.3, §6.4, §6.5.2 and §6.6.2.
   <https://cdn.standards.iteh.ai/samples/72089/62bb2ea1ef8b4f33a80d984f826267c1/ISO-IEC-IEEE-29148-2018.pdf>
 - ISO/IEC/IEEE 42010:2022, *Architecture description*. Titles only.
   <https://cdn.standards.iteh.ai/samples/74393/fc7b7f103d8446a4b87a3261e31370d3/ISO-IEC-IEEE-42010-2022.pdf>
@@ -2232,7 +2279,7 @@ read**. A URL too long for one line stands alone on its line.
   Automation", *Verify One Condition per Test*. Text, from the author's pattern site.
   <http://xunitpatterns.com/Test%20Double.html>
 
-### Standards weighed and not adopted
+### Standards considered and not adopted
 
 - IEEE 730-2014, *IEEE Standard for Software Quality Assurance Processes*. Not read.
   <https://doi.org/10.1109/IEEESTD.2014.6835311>
