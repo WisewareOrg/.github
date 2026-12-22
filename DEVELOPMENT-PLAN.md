@@ -34,8 +34,9 @@ can say whether it does it.
 - **ORD-4.** Existing software that predates its requirements gets them when it is next changed:
   the change writes the requirements for the behaviour it touches before it alters that behaviour.
 
-Source: the life cycle of NPR 7150.2D chapter 4 and of ISO/IEC/IEEE 15288; DO-178C's planning,
-requirements, design, coding and verification processes.
+Source: NPR 7150.2D chapter 4 (the life cycle); ECSS-E-ST-40C Rev.1, project reviews
+(ECSS-E-ST-40_0860036 to 0860041); ISTQB Foundation Level Syllabus v4.0.1 §2.1.3 (tests defined
+before the code). The organization's own: the order in ORD-3, and ORD-4.
 
 ## Requirements
 
@@ -72,9 +73,10 @@ requirements, design, coding and verification processes.
 - **REQ-12, accepted before use.** An item is proposed until it has been reviewed against these
   rules and against its parent. Only an accepted requirement is designed or built against.
 
-Source: ISO/IEC/IEEE 29148:2018 §5.2.5 (characteristics of a requirement); INCOSE *Guide to
-Writing Requirements*; NASA/SP-2016-6105 Rev 2 Appendix C, which is the review checklist for a
-requirement.
+Source: ECSS-E-ST-10-06C §8 (requirements for formulating technical requirements);
+NASA/SP-2016-6105 Rev 2 Appendix C, which is the review checklist for a requirement; NPR 7150.2D
+§4.1.2 (SWE-050). The organization's own: REQ-1, REQ-3, that a requirement names no other item
+(REQ-8), the two-sentence limit (REQ-9), and that an identifier is never reused (REQ-11).
 
 ### Traceability
 
@@ -85,7 +87,8 @@ requirement.
 - **TRC-3.** A test encodes a requirement that can be named. A test that encodes none is removed
   or its requirement is written.
 
-Source: NPR 7150.2D §3.12.1 (SWE-052); DO-178C §6.4.4.1.
+Source: NPR 7150.2D §3.12.1 (SWE-052); ECSS-E-ST-40C Rev.1, ECSS-E-ST-40_0860142. The
+organization's own: that the re-reading happens within the same change (TRC-2).
 
 ## Verification
 
@@ -107,9 +110,11 @@ Source: NPR 7150.2D §3.12.1 (SWE-052); DO-178C §6.4.4.1.
 - **VER-6.** A quantity a requirement states is asserted by a test that reads that quantity, not a
   constant of the implementation.
 
-Source: DO-178C Annex B (test case), §6.4.2.1 (normal range) and §6.4.2.2 (robustness);
-ISO/IEC/IEEE 29119-4 (equivalence partitioning, boundary value analysis); NASA-STD-8739.8B
-Table 1, SWE-065b task 2.
+Source: ECSS-Q-ST-80C Rev.1 §3 (definition of a test case); ECSS-E-ST-40C Rev.1 §5.5.3.2 and
+§5.6.3 (boundary and robustness cases); ISTQB Foundation Level Syllabus v4.0.1 §4.2 (equivalence
+partitioning, boundary value analysis); NASA-STD-8739.8B Table 1, SWE-065b task 2. The
+organization's own: VER-1's exclusion of the other three methods, which
+NASA/SP-2016-6105 Rev 2 §5.3 lists beside test; VER-6.
 
 ### Test tiers
 
@@ -140,9 +145,12 @@ Table 1, SWE-065b task 2.
   thing can run. A mock is a claim about a contract, and is used only where that contract is held
   by a shared definition or proven against the real thing.
 
-Source for VER-7 to VER-18: the organization's own practice, drawn from DO-178C §6.4
-(requirements-based testing) and test-first development (Beck, *Test-Driven Development*). No
-published standard states them in this form.
+Source: ECSS-Q-ST-80C Rev.1 §6.3.5 (a test strategy for each level); ISTQB Foundation Level
+Syllabus v4.0.1 §5.1.6 (test pyramid) and §2.1.3 (test-first); NPR 7150.2D §4.5.8 (SWE-073) and
+§4.4.6 (SWE-186); Beck, "Canon TDD" (2023); Google Engineering Practices, reviewer guide ("Will
+the tests actually fail when the code is broken?"). The organization's own: VER-9, the shared
+definition in VER-10, VER-12, the "one right reason" of VER-14, "never retried" in VER-16, and
+VER-17.
 
 ### Coverage
 
@@ -156,7 +164,9 @@ published standard states them in this form.
   identified with the configuration that executes it. Code is never removed, and a test never
   shaped, to move the number.
 
-Source: NPR 7150.2D §4.5.9 (SWE-189), note; DO-178C §6.4.4 and Table A-7.
+Source: NPR 7150.2D §4.5.9 (SWE-189), note, and §4.5.10 (SWE-190); ECSS-E-ST-40C Rev.1 §5.8.3;
+Google Testing Blog, "Code Coverage Best Practices" (2020); Inozemtseva and Holmes, "Coverage Is
+Not Strongly Correlated with Test Suite Effectiveness" (ICSE 2014).
 
 ### How a test is written
 
@@ -165,8 +175,8 @@ Source: NPR 7150.2D §4.5.9 (SWE-189), note; DO-178C §6.4.4 and Table A-7.
 - **VER-23.** Cases that differ only in their data are one test over a table of cases, with one row
   for each class of input and each boundary.
 
-Source: Meszaros, *xUnit Test Patterns* (four-phase test, parameterized test); ISO/IEC/IEEE
-29119-4 (equivalence partitioning).
+Source: named and not read: Meszaros, *xUnit Test Patterns* (four-phase test, parameterized
+test). ISTQB Foundation Level Syllabus v4.0.1 §4.2 for the classes of input.
 
 ## Design and decisions
 
@@ -179,8 +189,10 @@ Source: Meszaros, *xUnit Test Patterns* (four-phase test, parameterized test); I
 - **DES-4.** A maintained tool is preferred to code of our own. What is built instead says why no
   tool fits.
 
-Source: NPR 7150.2D §4.2.3 (SWE-057), §4.3.2 (SWE-058), §3.1.2 (SWE-033); the C4 model;
-NASA/SP-2016-6105 Rev 2 §6.8 (decision analysis).
+Source: NPR 7150.2D §4.2.3 (SWE-057), §4.3.2 (SWE-058), §3.1.2 (SWE-033); ECSS-E-ST-40C Rev.1,
+ECSS-E-ST-40_0860059; Nygard, "Documenting Architecture Decisions" (2011); NASA/SP-2016-6105 Rev 2
+§6.8 (decision analysis). The organization's own: "defined once" in DES-2, and the preference in
+DES-4.
 
 ## Code
 
@@ -193,7 +205,10 @@ NASA/SP-2016-6105 Rev 2 §6.8 (decision analysis).
 - **COD-4.** Every tool and dependency is pinned to an exact version, and one command runs locally
   what runs on a change.
 
-Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §3.11.6 (SWE-207), §3.11.7 (SWE-185).
+Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §3.11.6 (SWE-207), §3.11.7 (SWE-185),
+§5.1.4 (SWE-081); ECSS-Q-ST-80C Rev.1 §6.3.4; NIST SP 800-218 PW.5.1 and PW.7.2; MISRA
+Compliance:2020 §3.4 and §4 (fixing or recording a deviation). The organization's own: that no
+analyser is advisory (COD-2).
 
 ## Checks
 
@@ -204,8 +219,8 @@ Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §3.11.6 (SWE-207), §
   with the change that adds the check.
 - **CHK-3.** A check that finds nothing to examine fails.
 
-Source: DO-178C §12.2 (the conditions under which a tool may stand in for a human check), used as
-the lens and not as tool qualification.
+Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools
+relied on. The organization's own: the order in CHK-1, the seeded run in CHK-2, and CHK-3.
 
 ## Review
 
@@ -220,7 +235,9 @@ the lens and not as tool qualification.
 - **REV-5.** An automated dependency update that passes every required check of its repository is
   accepted without review.
 
-Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); IEEE 1028 (reviews).
+Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); NASA-STD-8739.9 (entry and exit
+criteria; the author is not the reviewer); ISTQB Foundation Level Syllabus v4.0.1 §1.5.3 and
+§3.2.2. The organization's own: that a breach is not waived (REV-3), and REV-5.
 
 ## Change control
 
@@ -355,7 +372,10 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
   privilege has a threat model: its assets, its trust boundaries, each threat and its mitigation.
   Each mitigation is a requirement.
 
-Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154), §3.11.5 (SWE-159).
+Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154), §3.11.5 (SWE-159);
+OWASP, *Threat Modeling*. The organization's own: meeting all three levels, where the Baseline
+intends the upper two for projects with more maintainers and users, and that each mitigation is a
+requirement.
 
 ## Release
 
@@ -366,7 +386,9 @@ Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154), §3.11
 - **REL-3.** Every requirement planned for a release is met, or its absence is stated in the
   release.
 
-Source: NPR 7150.2D §4.4.7 (SWE-063), §4.6.4 (SWE-194); Semantic Versioning 2.0.0.
+Source: NPR 7150.2D §4.4.7 (SWE-063), §4.6.4 (SWE-194); ECSS-E-ST-40C Rev.1 Annex G (the
+release document lists unsolved problems); Semantic Versioning 2.0.0. The organization's own: that
+every check passed on the tagged revision (REL-1).
 
 ## What every repository keeps
 
@@ -388,7 +410,8 @@ cite it and do not restate it.
   the reason. A rule that applies and is not yet met is an open issue there, never an exemption.
   Nothing about one repository is written in this one.
 
-Source: ISO/IEC/IEEE 15289:2019 (information items), as guidance.
+Source: NPR 7150.2D §3.1.3 (SWE-013) and §4.5.2 (SWE-065); OSPS-DO-01.01 and OSPS-VM-02.01. The
+organization's own: that each fact has one home.
 
 ## Applying and changing this plan
 
@@ -405,21 +428,30 @@ Source: NPR 7150.2D §5.5.4 (SWE-204), on process assessment after a high-severi
 
 ## Sources
 
-How far each source was read for this plan. Where the text was not read, the clause is cited as the
-organization's existing documents cite it, and is to be checked against the text.
+Each rule's source is one whose text was read for this plan, at the clause cited. A rule marked
+"the organization's own" is stated by no published source that was found.
 
-| Source | Read |
+| Source | Version |
 |---|---|
-| NASA NPR 7150.2D, *NASA Software Engineering Requirements* | The cited requirements, in full |
-| NASA-STD-8739.8B, *Software Assurance and Software Safety Standard* | The cited task |
-| NASA/SP-2016-6105 Rev 2, *NASA Systems Engineering Handbook* | Appendix C in full; §6.8 not read |
-| OpenSSF *Open Source Project Security Baseline*, version 2026.08.28 | Every requirement, in its source |
-| ISO/IEC/IEEE 29148:2018, *Requirements engineering* | Not read |
-| INCOSE *Guide to Writing Requirements* | Not read |
-| RTCA DO-178C, *Software Considerations in Airborne Systems and Equipment Certification* | Not read |
-| ISO/IEC/IEEE 29119-4, *Test techniques* | Not read |
-| ISO/IEC/IEEE 15288:2023 and 15289:2019 | Not read |
-| IEEE 1028-2008, *Software Reviews and Audits* | Not read |
-| Beck, *Test-Driven Development: By Example* (2002) | Not read |
-| Meszaros, *xUnit Test Patterns* (2007) | Not read |
-| Semantic Versioning 2.0.0 | Read |
+| NASA NPR 7150.2D, *NASA Software Engineering Requirements* | Effective 2022-03-08, expires 2027-03-08 |
+| NASA-STD-8739.8B, *Software Assurance and Software Safety Standard* | 2022 |
+| NASA-STD-8739.9, *Software Formal Inspections Standard* | 2013, with Change 1 |
+| NASA/SP-2016-6105 Rev 2, *NASA Systems Engineering Handbook* | Rev 2 |
+| ECSS-E-ST-40C Rev.1, *Space engineering: Software* | 30 April 2025 |
+| ECSS-E-ST-10-06C, *Space engineering: Technical requirements specification* | 6 March 2009 |
+| ECSS-Q-ST-80C Rev.1, *Space product assurance: Software product assurance* | 15 February 2017 |
+| ISTQB *Certified Tester Foundation Level Syllabus* | v4.0.1 |
+| NIST SP 800-218, *Secure Software Development Framework* | Version 1.1 |
+| OpenSSF *Open Source Project Security Baseline* | 2026.08.28 |
+| MISRA Compliance:2020 | 2020 |
+| Beck, "Canon TDD" | 2023 |
+| Google Engineering Practices, reviewer guide; Google Testing Blog, "Code Coverage Best Practices" | 2020 |
+| Inozemtseva and Holmes, "Coverage Is Not Strongly Correlated with Test Suite Effectiveness" | ICSE 2014 |
+| Nygard, "Documenting Architecture Decisions" | 2011 |
+| OWASP, *Threat Modeling* | As read 2026-12 |
+| Semantic Versioning; Conventional Commits | 2.0.0; 1.0.0 |
+
+Named by the organization's repositories and not read, because their text is not free to read:
+RTCA DO-178C; ISO/IEC/IEEE 29148, 29119-4, 15288 and 15289; the INCOSE *Guide to Writing
+Requirements*; IEEE 1028; Meszaros, *xUnit Test Patterns*. No rule of this plan rests on one of
+them.
