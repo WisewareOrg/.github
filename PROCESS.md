@@ -387,12 +387,15 @@ Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0
   assertion of the right to contribute on every commit (OSPS-LE-01.01) is not required, because
   the organization's contributors commit their own work. The controls that ask only for a written
   policy or statement are not required: OSPS-BR-07.02, OSPS-DO-04.01, OSPS-DO-05.01,
-  OSPS-DO-06.01, OSPS-GV-01.01, OSPS-GV-01.02, OSPS-VM-05.01 and OSPS-VM-06.01. A control that governs something a
+  OSPS-DO-06.01, OSPS-GV-01.01 and OSPS-GV-01.02. A control that governs something a
   repository does not have, such as a release, does not apply to it.
-- **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
+- **SEC-2.** A dependency with a known vulnerability, and a security finding from static
+  analysis, each fail the change until fixed, or recorded where it occurs with the reason it
+  cannot be exploited. This is the policy OSPS-VM-05.01, OSPS-VM-05.02 and OSPS-VM-06.01 ask for.
+- **SEC-3.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model in `SECURITY.md`: its assets, its trust boundaries, each threat and
   its mitigation.
-- **SEC-3.** A protection the product itself gives its user is a need of the product. It is a
+- **SEC-4.** A protection the product itself gives its user is a need of the product. It is a
   requirement in the tree, verified like any other, and `SECURITY.md` names it as the mitigation.
   Naming threats and keeping the product up to date are needs of the process, and are not in the
   tree.
@@ -420,7 +423,7 @@ The same documents, by the same names, in the same places. Each fact is written 
 |---|---|---|
 | README | `README.md` | What the repository is, how to set it up, how to run its checks |
 | License | `LICENSE` | The license |
-| Security | `SECURITY.md` | The security contact, and the threat model where SEC-2 calls for one |
+| Security | `SECURITY.md` | The security contact, and the threat model where SEC-3 calls for one |
 | Document index | `docs/README.md` | Every document, and what each one holds |
 | Requirements | `docs/requirements/` | The requirements tree |
 | Architecture | `docs/ARCHITECTURE.md` | The design, and where each interface is defined |
