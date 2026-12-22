@@ -1,448 +1,302 @@
 # Software development plan
 
-The process requirements for software developed in WisewareOrg. The plan adopts published
-requirements by their own identifiers and states the selections those requirements leave to a
-project. It does not say who or what carries a requirement out, or how far practice meets it; the
-[requirements mapping matrix](REQUIREMENTS-MAPPING-MATRIX.md) records that.
+How software is developed in WisewareOrg: what is written down, in what order, and what each
+written thing must be. Every repository follows it. It takes its practices from published standards
+and names the source of each; it uses them as method and claims conformance to none.
 
-## Purpose and scope
+## Principle
 
-- This plan is the software development plan, the software configuration management plan and the
-  software assurance plan for every WisewareOrg repository (NPR 7150.2D §3.1.3, SWE-013; §5.1.2,
-  SWE-079; NASA-STD-8739.8B Table 1, SWE-013 task 2).
-- It applies to every work product of a repository: code, tests, requirements, designs, decision
-  records, documentation, and the configuration that builds, checks and releases them.
-- It claims conformance to no standard. Where the organization does not meet a requirement of this
-  plan, the requirement stands as written and the shortfall is recorded as a non-conformance
-  ([Compliance and non-conformance](#compliance-and-non-conformance)).
+**What will be built is written down before it is built.** Each step of the work produces a written
+record. That record is the input to the next step and the thing the result is checked against. Work
+that skips a record is rework waiting to happen: nobody can say what it was meant to do, so nobody
+can say whether it does it.
 
-## Applicable documents
+## The order of work
 
-| Document | What is adopted |
+| Step | What is written down | Before | It is checked against |
+|---|---|---|---|
+| 1. Need | What a stakeholder wants of the product, and why | Any requirement | The stakeholder |
+| 2. Requirement | What the product shall do to meet the need | Any design | Its need |
+| 3. Design | The structure that meets the requirements, and each decision that shaped it | Any code | Its requirements |
+| 4. Verification design | The test cases that will show each requirement is met | Any code | Its requirements |
+| 5. Tests | The test cases as tests, seen to fail | The code that passes them | The verification design |
+| 6. Code | The implementation | Review | Its tests, its design, the coding standard |
+| 7. Review | Findings, and how each was resolved | Acceptance | This plan |
+| 8. Release | What was built, from what, and what changed | Delivery | Everything above |
+
+- **ORD-1.** A step does not start until the record of the step before it exists and has been
+  reviewed.
+- **ORD-2.** Anything observable about the product that no requirement states becomes a requirement
+  before it is built: an interface, a payload, a configuration key, a failure behaviour, a
+  threshold.
+- **ORD-3.** A change to behaviour changes the requirement first, then the verification design,
+  then the tests, then the code, all within the one change.
+- **ORD-4.** Existing software that predates its requirements gets them when it is next changed:
+  the change writes the requirements for the behaviour it touches before it alters that behaviour.
+
+Source: the life cycle of NPR 7150.2D chapter 4 and of ISO/IEC/IEEE 15288; DO-178C's planning,
+requirements, design, coding and verification processes.
+
+## Requirements
+
+### What a requirement is
+
+- **REQ-1.** A requirement states an obligation on the running product. An obligation on the
+  repository that a machine can decide is a check. An obligation on an author is stated in this
+  plan or in the document that owns its topic. Neither is a requirement.
+- **REQ-2.** Requirements form three tiers, each traced to the one above:
+  - a **need**: what a stakeholder wants of the product;
+  - a **requirement**: one thing the product shall do so that the need is met;
+  - a **verification item**: one test case that shows a requirement is met.
+- **REQ-3.** A requirement lives with the product or component whose user needs it. Shared code
+  carries no requirements of its own beyond those of what consumes it.
+
+### How one is written
+
+- **REQ-4, one obligation.** A requirement is one *shall* statement with one subject and one
+  verifiable obligation. A list of obligations is several requirements.
+- **REQ-5, a want, not a mechanism.** A requirement says what is needed, never how it is provided.
+  The test: if another design could meet the need and make the statement false, the statement names
+  a mechanism. A file, a field name, an algorithm or a component is a mechanism.
+- **REQ-6, measurable.** A requirement that states a quantity states it with its unit and
+  tolerance. A performance or resource bound is a want and belongs in a requirement.
+- **REQ-7, unambiguous.** A requirement uses no indefinite pronoun, no open-ended term ("as
+  appropriate", "etc.", "and/or") and no unverifiable term ("fast", "robust", "easy", "sufficient").
+- **REQ-8, stands alone.** A requirement can be read without any other item. It names no other
+  item; the trace link does that.
+- **REQ-9, rationale.** Every need and every requirement carries its rationale: why it exists, in
+  one or two sentences, apart from the statement.
+- **REQ-10, verifiable.** A requirement that no test can show to be met is rewritten until one can.
+- **REQ-11, identified.** Every item has a permanent identifier, never reused or renumbered. An
+  item no longer needed is deleted.
+- **REQ-12, accepted before use.** An item is proposed until it has been reviewed against these
+  rules and against its parent. Only an accepted requirement is designed or built against.
+
+Source: ISO/IEC/IEEE 29148:2018 §5.2.5 (characteristics of a requirement); INCOSE *Guide to
+Writing Requirements*; NASA/SP-2016-6105 Rev 2 Appendix C, which is the review checklist for a
+requirement.
+
+### Traceability
+
+- **TRC-1.** Every need has a requirement, every requirement a verification item, and every
+  verification item a test that exists and runs. Nothing is orphaned in either direction.
+- **TRC-2.** When an item changes, every item traced from it is read again against it within the
+  same change.
+- **TRC-3.** A test encodes a requirement that can be named. A test that encodes none is removed
+  or its requirement is written.
+
+Source: NPR 7150.2D §3.12.1 (SWE-052); DO-178C §6.4.4.1.
+
+## Verification
+
+### Method
+
+- **VER-1.** Every requirement is verified by test. Analysis, inspection and demonstration are not
+  used, because a test runs unattended on every change and the others do not.
+- **VER-2.** A test is fixed to its requirement. When the two disagree the test is wrong, or the
+  requirement is changed first under ORD-3. A requirement is never reworded to match a test.
+
+### The verification design
+
+- **VER-3.** A verification item is a test case: the inputs, the conditions and the expected
+  result, stated as classes of input and not as code.
+- **VER-4.** The cases for a requirement are derived from the requirement and written before the
+  code. They cover its normal range, each boundary of every quantity it states, and its off-nominal
+  conditions: invalid input, failure of what it depends on, and each failure behaviour it states.
+- **VER-5.** Every verification item says what its test settles and what it leaves unproven.
+- **VER-6.** A quantity a requirement states is asserted by a test that reads that quantity, not a
+  constant of the implementation.
+
+Source: DO-178C Annex B (test case), §6.4.2.1 (normal range) and §6.4.2.2 (robustness);
+ISO/IEC/IEEE 29119-4 (equivalence partitioning, boundary value analysis); NASA-STD-8739.8B
+Table 1, SWE-065b task 2.
+
+### Test tiers
+
+- **VER-7.** Each repository states its test tiers. For each tier it states what the tier
+  guarantees, what it may not be used for, what it leaves unproven, and when it runs.
+- **VER-8.** Every tier guarantees something the tier below it cannot.
+- **VER-9.** Each fact is proven once, at the lowest tier that can see it.
+- **VER-10.** Any value two sides must agree on is held by one shared definition, or by a test
+  that fails the moment the two diverge.
+- **VER-11.** A requirement on the product is verified on the built product in the environment it
+  is used in. A test of a part does not verify a requirement on the whole.
+- **VER-12.** Every test in the repository is run on every change. A test no runner reaches is a
+  defect.
+
+### What makes a test worth having
+
+- **VER-13.** A test must fail for a wrong implementation. For every test its author can name the
+  requirement it proves and a wrong behaviour that would make it fail. A test for which no wrong
+  implementation fails measures nothing.
+- **VER-14.** Every test is seen to fail, for its one right reason, before the code that passes it
+  is written.
+- **VER-15.** A test asserts the outcome that matters. That a function was called, or returned
+  something, is not an outcome.
+- **VER-16.** The same revision gives the same result on every run. A test that passes only
+  sometimes is a defect, and is never retried into passing.
+- **VER-17.** A test is never loosened, skipped or deleted to make a change pass.
+- **VER-18.** A test tests behaviour the repository owns. It uses the real thing wherever the real
+  thing can run. A mock is a claim about a contract, and is used only where that contract is held
+  by a shared definition or proven against the real thing.
+
+Source for VER-7 to VER-18: the organization's own practice, drawn from DO-178C §6.4
+(requirements-based testing) and test-first development (Beck, *Test-Driven Development*). No
+published standard states them in this form.
+
+### Coverage
+
+- **VER-19.** Coverage is diagnostic, never evidence. A covered line was executed; nothing shows it
+  was checked.
+- **VER-20.** Structural coverage of the tests is measured on every change, by the strongest
+  measure the language's tools provide: modified condition/decision coverage, else branch, else
+  statement.
+- **VER-21.** Code no test reaches is one of four things, and each is acted on: a missing
+  requirement is written; a missing test is added; dead code is removed; deactivated code is
+  identified with the configuration that executes it. Code is never removed, and a test never
+  shaped, to move the number.
+
+Source: NPR 7150.2D §4.5.9 (SWE-189), note; DO-178C §6.4.4 and Table A-7.
+
+## Design and decisions
+
+- **DES-1.** The architecture of a product is recorded before its code is written: its parts, what
+  each is responsible for, and the interfaces between them. Each requirement is allocated to the
+  part that meets it.
+- **DES-2.** An interface is defined once, in a form both sides are built or checked from.
+- **DES-3.** A decision that shapes the design is recorded with the alternatives it rejected, as
+  [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) states.
+- **DES-4.** A maintained tool is preferred to code of our own. What is built instead says why no
+  tool fits.
+
+Source: NPR 7150.2D §4.2.3 (SWE-057), §4.3.2 (SWE-058), §3.1.2 (SWE-033); the C4 model;
+NASA/SP-2016-6105 Rev 2 §6.8 (decision analysis).
+
+## Code
+
+- **COD-1.** Each language a repository writes has a published coding standard, named in the
+  repository, and a published secure coding rule set where one exists.
+- **COD-2.** Static analysis checks the code against both on every change. No analyser is advisory:
+  a rule is enforced or it is not configured.
+- **COD-3.** A finding is fixed, or dispositioned at the place it occurs with its reason. The
+  reason is judged in review.
+- **COD-4.** Every tool and dependency is pinned to an exact version, and one command runs locally
+  what runs on a change.
+
+Source: NPR 7150.2D §4.4.3 (SWE-061), §4.4.4 (SWE-135), §3.11.6 (SWE-207), §3.11.7 (SWE-185).
+
+## Checks
+
+- **CHK-1.** A rule is held by the strongest means available: a structure that makes the defect
+  impossible, else an automated check, else review.
+- **CHK-2.** A check is trusted only after it has been seen to fail: the defect it exists to catch
+  is seeded, the check fails, a valid input spelled differently passes, and the run is recorded
+  with the change that adds the check.
+- **CHK-3.** A check that finds nothing to examine fails.
+
+Source: DO-178C §12.2 (the conditions under which a tool may stand in for a human check), used as
+the lens and not as tool qualification.
+
+## Review
+
+- **REV-1.** Every change is reviewed before it is accepted, by a reviewer who took no part in
+  producing it and who judges it from the change and the documents that govern it.
+- **REV-2.** The checklist is this plan: the section for each kind of work product the change
+  touches.
+- **REV-3.** A finding that rests on a standard cites it. A breach of this plan is fixed, not
+  waived.
+- **REV-4.** A review is complete when every finding is fixed or shown, with evidence, not to be a
+  defect.
+- **REV-5.** An automated dependency update that passes every required check of its repository is
+  accepted without review.
+
+Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); IEEE 1028 (reviews).
+
+## Change control
+
+[`PROCESS.md`](PROCESS.md) states it: every change has an issue, a branch and a pull request, and
+reaches the default branch only through one. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take
+part.
+
+Source: NPR 7150.2D §5.1 (configuration management).
+
+## Security and supply chain
+
+- **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline at all three
+  maturity levels, with one exception: review by a second person (OSPS-QA-07.01) is met as REV-1
+  states.
+- **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
+  privilege has a threat model: its assets, its trust boundaries, each threat and its mitigation.
+  Each mitigation is a requirement.
+
+Source: OSPS Baseline version 2026.08.28; NPR 7150.2D §3.11.3 (SWE-154), §3.11.5 (SWE-159).
+
+## Release
+
+- **REL-1.** A release is built by automation from a tagged revision. What ships is what was
+  verified: every check passed on that revision.
+- **REL-2.** A release has a Semantic Versioning identifier and a description of what changed and
+  what defects are known.
+- **REL-3.** Every requirement planned for a release is met, or its absence is stated in the
+  release.
+
+Source: NPR 7150.2D §4.4.7 (SWE-063), §4.6.4 (SWE-194); Semantic Versioning 2.0.0.
+
+## What every repository keeps
+
+The same records, in the same places, in every repository. Each fact has one home; other documents
+cite it and do not restate it.
+
+| Record | Holds |
 |---|---|
-| NASA NPR 7150.2D, *NASA Software Engineering Requirements* | The requirements Appendix C marks for Class D software, with the exceptions listed below, and §5.3.2 and §5.3.3 |
-| NASA-STD-8739.8B, *Software Assurance and Software Safety Standard* | The Table 1 assurance tasks for each adopted NPR requirement, and the §3 definitions |
-| OpenSSF *Open Source Project Security Baseline* (OSPS Baseline), version 2026.08.28 | Every Maturity Level 1 requirement |
-| NASA/SP-2016-6105 Rev 2, *NASA Systems Engineering Handbook* | Appendix C, how to write a requirement; the definition of *test* in §5.3.1.2.1, and Table 5.3-1; §6.8, decision analysis |
-| Semantic Versioning 2.0.0 | Release identification |
+| README | What the repository is, how to set it up, how to run its checks |
+| Requirements | The needs, requirements and verification items, with their traces |
+| Test plan | The test tiers, as VER-7 states |
+| Architecture | The design, as DES-1 states |
+| Decisions | The decision records |
+| Standards | The coding standard and secure coding rule set of each language |
+| Security | The security contact, and the threat model where SEC-2 calls for one |
 
-- A requirement is cited by its identifier (`SWE-135`, `OSPS-BR-07.01`). The source's own text
-  governs; the brief statement in this plan is an index to it.
-- A rule this plan states itself carries an identifier of its own (`REQ-3`, `VER-5`, `ACC-C4`).
-- The organization's procedures implement this plan: [`PROCESS.md`](PROCESS.md) for change
-  control, [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) for decision analysis and its record,
-  [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to take part. Where a procedure and this plan
-  differ, this plan governs.
+- **DOC-1.** A repository that does not apply a rule of this plan says so in its own documentation,
+  with the reason. Nothing about one repository is written in this one.
 
-### Reading the NPR outside NASA
+Source: ISO/IEC/IEEE 15289:2019 (information items), as guidance.
 
-The NPR is written for NASA. It is read here with these substitutions and no others. The matrix
-lists each affected requirement with its justification (NPR 7150.2D Appendix C, C.3).
+## Definition of done
 
-- *NASA*, *the Government* and *the Center* mean the organization.
-- *Agency security policies* (SWE-156) means the OSPS Baseline as adopted above.
-- *NASA-STD-1006* (SWE-157) means the product's threat model (SWE-154): software with
-  communications capabilities is protected against unauthorized access as that model states.
-- Two requirements name a NASA facility that has no counterpart, and are not adopted: the Center
-  measurement repository (SWE-174) and the NASA software sharing and reuse system (SWE-148).
-- Five requirements apply only to safety-critical software or to hazards (SWE-023, SWE-134,
-  SWE-219, SWE-220, SWE-192). They are not applied while no software is safety-critical
-  ([Software classification](#software-classification)).
+A change is done when all of these hold:
 
-## Software classification
+1. Every behaviour it adds or alters is stated by an accepted requirement, written before the code
+   (ORD-2, ORD-3, REQ-12).
+2. Every requirement it touches meets the rules for writing one (REQ-4 to REQ-11).
+3. Every requirement it touches has verification items covering its normal range, boundaries and
+   off-nominal conditions (VER-4), and each traces to a test that runs (TRC-1).
+4. Every item traced from one it changed has been read again (TRC-2).
+5. Every test it adds was seen to fail first, and would fail for a wrong implementation (VER-13,
+   VER-14).
+6. Every test passes, repeatably, and none was loosened or skipped (VER-16, VER-17).
+7. Coverage was measured, and all code no test reaches is resolved (VER-21).
+8. Static analysis reports no open finding (COD-3).
+9. The design and decision records agree with what was built (DES-1, DES-3).
+10. Every check it adds was seen to fail (CHK-2).
+11. It has been reviewed, and the review is complete (REV-1, REV-4).
 
-- Each repository classifies the software it holds and determines whether it is safety-critical
-  (NPR 7150.2D §3.5.1, SWE-020; §3.7.1, SWE-205). It records the class, the basis from Appendix D
-  and the determination in its own documentation (§3.5.2, SWE-176).
-- **Safety-critical.** "Software is classified as safety-critical if the software is determined by
-  and traceable to a hazard analysis" and meets at least one criterion: it causes or contributes
-  to a hazardous condition, controls a function identified in a hazard, mitigates a hazard or its
-  damage, or detects and corrects a hazardous state (NASA-STD-8739.8B §3, *safety-critical
-  software*).
-- This plan states the requirements for Class D software that is not safety-critical: "Basic
-  Science/Engineering Design and Research and Technology Software" (Appendix D). By this plan's
-  selection, software that fits no class definition by name is held to Class D.
-- Software that meets the definition of Class A, B or C, or that is safety-critical, is outside
-  this plan. The plan is revised before such software is developed (NPR 7150.2D §2.2.8, SWE-021).
-- A repository reclassifies its software before putting it to a use that would change its class:
-  it flies, operates a vehicle, or controls equipment whose failure could injure a person or
-  damage property.
+## Sources
 
-## Roles
+How far each source was read for this plan. Where the text was not read, the clause is cited as the
+organization's existing documents cite it, and is to be checked against the text.
 
-The roles are those the adopted standards name. A role is a set of duties, not a person.
-
-- **Project manager**: holds every duty the NPR assigns with "the project manager shall". The
-  duties "may be further delegated within the organization" (NPR 7150.2D §2.2.3). The project
-  manager is the authority that authorizes changes (§5.1.5, SWE-082, item b), and by this plan's
-  selection also authorizes releases and changes to this plan. The authority to authorize an
-  automated dependency update is delegated to the automation that proposes it, on the condition
-  that the update passes every required check of its repository.
-- **Software developer**: produces a work product.
-- **Software assurance**: performs the NASA-STD-8739.8B Table 1 tasks. Software assurance is
-  separate from development: its tasks are done "when software assurance personnel make certain
-  that others have performed the specified software assurance, management, and engineering
-  activities" (NASA-STD-8739.8B §3, *assure*).
-- **Peer reviewer**: reviews a work product. By this plan's selection, a peer reviewer took no
-  part in producing the work product reviewed.
-
-## Process requirements
-
-Each table lists the adopted requirements for one area. *Selection* states what the organization
-has chosen where the requirement leaves a choice to the project; a blank means the requirement
-applies as its source words it.
-
-### Planning and management
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 3.1.2 | 033 | Assess options for acquisition versus development | Recorded in the change that adds a developed component |
-| 3.1.3 | 013 | Develop, maintain and execute software plans, security plans included | This plan, and each repository's test plan |
-| 3.1.4 | 024 | Track results against the plans; corrective actions managed to closure; changes to commitments recorded | |
-| 3.1.5 | 034 | Define and document acceptance criteria | [Acceptance criteria](#acceptance-criteria) |
-| 3.1.6 | 036 | Establish and maintain the processes, documentation plans, product list and task list | |
-| 3.1.7 | 037 | Define the milestones at which progress is reviewed and audited | Every change; every release; every change to this plan |
-| 3.1.8 | 039 | The developer reports status and gives insight into development and test | |
-| 3.1.9 | 040 | The developer provides products, traceability, change records and non-conformances in electronic form, development and management metrics included | |
-| 3.1.10 | 042 | Electronic access to the source code in modifiable form | |
-| 3.1.11 | 139 | Comply with the requirements marked for the class | |
-| 3.1.12 | 121 | Document each tailored requirement in the plans | [Reading the NPR outside NASA](#reading-the-npr-outside-nasa) |
-| 3.1.13 | 125 | Maintain a requirements mapping matrix | [The matrix](REQUIREMENTS-MAPPING-MATRIX.md) |
-| 3.1.14 | 027 | Conditions (a) to (f) on each off-the-shelf, open source or reused component | |
-| 3.2.1 | 015 | A software cost estimate model | |
-| 3.2.2 | 151 | Conditions on the cost estimate | |
-| 3.3.1 | 016 | A software schedule that reflects dependencies | |
-| 3.3.3 | 046 | The developer provides a schedule | |
-| 3.5.1 | 020 | Classify the software | [Software classification](#software-classification) |
-| 3.5.2 | 176 | Keep records of classification and of the mapping matrix | |
-| 3.6.1 | 022 | Plan and implement software assurance per NASA-STD-8739.8 | [Software assurance](#software-assurance) |
-| 3.7.1 | 205 | Determine whether each component is safety-critical | [Software classification](#software-classification) |
-| 3.8.2 | 206 | Access to the models and data used as inputs to generated code | |
-| 3.10.1 | 147 | Specify reusability requirements | |
-
-### Security
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 3.11.2 | 156 | A cybersecurity assessment of the software, reused components included | Against the OSPS Baseline requirements listed below |
-| 3.11.3 | 154 | Identify cybersecurity risks and their mitigations, and plan the mitigations | A threat model for each product that accepts external input, communicates, holds a credential or runs with privilege |
-| 3.11.4 | 157 | Protect software with communications capabilities against unauthorized access | As the product's threat model states |
-| 3.11.5 | 159 | Test each cybersecurity mitigation and record the results | |
-| 3.11.6 | 207 | Identify, record and implement secure coding practices | [Coding standard](#coding-standard) |
-| 3.11.7 | 185 | Verify by static analysis that the code meets the secure coding standard | |
-
-The OSPS Baseline Maturity Level 1 requirements:
-
-| Requirement | In brief |
+| Source | Read |
 |---|---|
-| OSPS-AC-01.01 | Multi-factor authentication to read or modify a sensitive resource |
-| OSPS-AC-02.01 | A new collaborator gets the lowest available privileges by default |
-| OSPS-AC-03.01 | A direct commit to the primary branch is prevented |
-| OSPS-AC-03.02 | Deleting the primary branch is prevented or needs explicit confirmation |
-| OSPS-BR-01.01 | A CI pipeline sanitizes and validates untrusted metadata before using it |
-| OSPS-BR-01.03 | A CI pipeline running untrusted code has no access to privileged credentials |
-| OSPS-BR-03.01 | Every official project channel is delivered over an encrypted channel |
-| OSPS-BR-03.02 | Every official distribution channel is cryptographically authenticated |
-| OSPS-BR-07.01 | Unintentional storage of an unencrypted secret in version control is prevented |
-| OSPS-DO-01.01 | A released project documents its basic functionality for users |
-| OSPS-DO-02.01 | A released project documents how to report a defect |
-| OSPS-GV-02.01 | A public mechanism for discussing proposed changes and obstacles |
-| OSPS-GV-03.01 | The contribution process is explained |
-| OSPS-LE-02.01 | The source license is an open source license |
-| OSPS-LE-02.02 | The license of released assets is an open source license |
-| OSPS-LE-03.01 | The source license is in a license file in the repository |
-| OSPS-LE-03.02 | The license ships with the released assets |
-| OSPS-QA-01.01 | The source repository is publicly readable at a static URL |
-| OSPS-QA-01.02 | A public record of every change, who made it and when |
-| OSPS-QA-02.01 | A dependency list accounting for direct dependencies |
-| OSPS-QA-04.01 | A project with several repositories documents the list of its codebases |
-| OSPS-QA-05.01 | No generated executable in version control |
-| OSPS-QA-05.02 | No unreviewable binary in version control |
-| OSPS-VM-02.01 | The documentation contains security contacts |
-
-### Requirements
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 3.12.1 | 052 | Bi-directional traceability | The Class D traces of §3.12.1 Table 1: software requirements to their verification, and to their non-conformances |
-| 4.1.2 | 050 | Establish, record, approve and maintain software requirements | [Requirements standard](#requirements-standard) |
-| 4.1.5 | 053 | Track and manage changes to the requirements | |
-| 4.1.6 | 054 | Identify and correct inconsistencies among requirements, plans and products | |
-| 4.1.7 | 055 | Validate the requirements, so the software performs as intended in the customer's environment | [Verification standard](#verification-standard) |
-
-### Implementation and test
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 4.4.3 | 061 | Select, define and adhere to coding methods, standards and criteria | [Coding standard](#coding-standard) |
-| 4.4.4 | 135 | Static analysis to detect defects, security, coverage and complexity | [Coding standard](#coding-standard) |
-| 4.4.5 | 062 | Unit test the code | |
-| 4.4.6 | 186 | Unit test results are repeatable | |
-| 4.4.7 | 063 | A software version description for each release | Its Semantic Versioning identifier, what changed, the known defects, and the static analysis results for the released configuration (NASA-STD-8739.8B Table 1, SWE-063 task 2) |
-| 4.5.2 | 065 | Establish and maintain test plans, test procedures, tests and test reports | [Verification standard](#verification-standard) |
-| 4.5.3 | 066 | Test the software against its requirements | [Verification standard](#verification-standard) |
-| 4.5.5 | 068 | Evaluate test results and record the evaluation | |
-| 4.5.7 | 071 | Keep test plans and procedures consistent with the requirements | |
-| 4.5.9 | 189 | Select, implement, track, record and report code coverage measurements | [Verification standard](#verification-standard) |
-
-### Operation, maintenance and delivery
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 4.6.2 | 075 | Plan and implement operations, maintenance and retirement | |
-| 4.6.3 | 077 | Deliver the product with its records, as-built records included | |
-| 4.6.4 | 194 | Before delivery, verify that requirements are met or dispositioned, approved changes implemented and designated defects resolved | |
-| 4.6.5 | 195 | Maintain the software to the standards of its class | |
-| 4.6.6 | 196 | Identify the records and tools to archive, where, and how they are reached | |
-
-### Configuration management
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 5.1.2 | 079 | A software configuration management plan | This section, with [`PROCESS.md`](PROCESS.md) |
-| 5.1.3 | 080 | Track and evaluate changes | [`PROCESS.md`](PROCESS.md) |
-| 5.1.4 | 081 | Identify the configuration items and their versions | Everything needed to build, check, review and release a product, with each tool and dependency at an exact version |
-| 5.1.5 | 082 | Designate the levels of control, who authorizes changes and who makes them at each level | Levels: working branch, default branch, release. The project manager authorizes a change to the default branch, or the delegate the plan's roles name |
-| 5.1.6 | 083 | Records of configuration status | |
-| 5.1.7 | 084 | Configuration audits | Before each release |
-| 5.1.8 | 085 | Procedures for storage, handling, delivery, release and maintenance of deliverables | |
-| 5.5.1 | 201 | Track and maintain software non-conformances | |
-
-### Peer review
-
-Appendix C does not invoke these for Class D. The organization adopts them.
-
-| NPR | SWE | Requirement | Selection |
-|---|---|---|---|
-| 5.3.2 | 087 | Peer review of requirements, plans, design items, code and test procedures | Every change to a default branch, except an automated dependency update authorized under the delegation |
-| 5.3.3 | 088 | Each review uses a checklist, readiness and completion criteria, tracks its actions to resolution and identifies its participants | [Software assurance](#software-assurance), ASR-5 and ASR-6 |
-
-## Development standards
-
-The standards every repository's requirements, tests and code are written to. They are the
-selections the process requirements leave to the project.
-
-### Requirements standard
-
-How a software requirement is written (NPR 7150.2D §4.1.2, SWE-050). The source is NASA/SP-2016-6105
-Rev 2 Appendix C, cited by its section.
-
-- **REQ-1, form.** A requirement reads "product ABC shall XYZ": the product, *shall*, an active
-  verb, and what is to be done (C.2).
-- **REQ-2, terms.** *Shall* states a requirement, *will* a fact or declaration of purpose,
-  *should* a goal (C.1).
-- **REQ-3, one thought.** A requirement statement has one subject and one predicate. It is "a
-  stand-alone statement as opposed to multiple requirements in a single statement, or a paragraph
-  that contains both requirements and rationale" (C.4, Clarity).
-- **REQ-4, what, not how.** A requirement is free of implementation: it states "WHAT is needed,
-  NOT HOW to provide it" (C.2). It is also free of descriptions of operations and of personnel or
-  task assignments (C.4, Compliance).
-- **REQ-5, measurable.** A qualitative or performance value is "complete with tolerances" (C.2).
-- **REQ-6, positive.** A requirement is stated positively, "as opposed to negatively, i.e., 'shall
-  not'" (C.3).
-- **REQ-7, unambiguous.** A requirement is free of indefinite pronouns, of ambiguous terms ("as
-  appropriate", "etc.", "and/or", "but not limited to") and of the unverifiable terms C.4 lists
-  under Verifiability (*flexible*, *easy*, *sufficient*, *adequate*, *user-friendly*, *fast*,
-  *robust*, *quickly* and the rest) (C.4, Clarity and Verifiability/Testability).
-- **REQ-8, consistent terms.** A requirement uses the same term for the product and its parts
-  throughout, and the terms of the project's glossary (C.2; C.4, Consistency).
-- **REQ-9, rationale.** A requirement is "accompanied by an intelligible rationale, including any
-  assumptions", kept apart from the statement (C.3; C.4, Clarity).
-- **REQ-10, unsettled values.** A value not yet settled is marked To Be Resolved with a best
-  estimate, its rationale, what will resolve it, who is responsible for resolving it and by when
-  (C.3).
-- **REQ-11, identified.** Each requirement is uniquely numbered so that it can be referenced
-  (C.4, Traceability).
-- **REQ-12, necessary and traced.** Each requirement is necessary to meet its parent, and traces
-  to a higher-level requirement or to a stated need: "If it is not necessary, it is not a
-  requirement" (C.4, Traceability).
-- **REQ-13, verifiable at its level.** A means exists to measure the requirement and verify
-  compliance, its criteria for verification can be stated, and this can be done "at the level of
-  the system at which the requirement is stated" (C.4, Verifiability/Testability). The means is a
-  test ([Verification standard](#verification-standard)).
-- **REQ-14, the set.** Read together, the requirements do not contradict one another, none is
-  missing, and error detection, handling and recovery are specified (C.4, Consistency,
-  Completeness and Reliability).
-
-### Verification standard
-
-How software is tested against its software requirements (NPR 7150.2D §4.5.2, SWE-065; §4.5.3,
-SWE-066). It governs the verification of a product's requirements. How the requirements of this
-plan are assured is [Software assurance](#software-assurance).
-
-- **VER-1, method.** Every software requirement is verified by test: "The use of an end product
-  to obtain detailed data needed to verify performance" (NASA/SP-2016-6105 Rev 2 §5.3.1.2.1).
-  Analysis, inspection and demonstration are not used to verify a software requirement. A
-  static check of source is analysis, not a test. A requirement no test can verify does not meet
-  REQ-13 and is rewritten.
-- **VER-2, requirements-based.** Every test is derived from a requirement and traces to it, and
-  every requirement has tests (SWE-066; NASA-STD-8739.8B Table 1, SWE-066 task 1; SWE-052).
-- **VER-3, level.** A requirement is verified by a test at the level at which it is stated. A
-  test of a part does not verify a requirement on the product (NASA/SP-2016-6105 Rev 2
-  Appendix C, C.4, Verifiability/Testability).
-- **VER-4, conditions.** The tests of a requirement include its operational conditions and its
-  off-nominal conditions, boundary conditions among them (NASA-STD-8739.8B Table 1, SWE-065b
-  task 2, item c).
-- **VER-5, pass and fail.** Every test states its acceptance or pass and fail criteria (SWE-065b
-  task 2, item b). A numeric expected result has "values with tolerances for acceptance or
-  rejection" (NASA/SP-2016-6105 Rev 2 Table 5.3-1).
-- **VER-6, levels.** Verification is performed "at several layers in the product hierarchy"
-  (NASA/SP-2016-6105 Rev 2 §5.3.1.2.2): the unit (NPR 7150.2D §4.4.5, SWE-062), the integrated
-  components across their interfaces, and the built product.
-- **VER-7, validation.** Tests of the built product in its intended environment show that it
-  performs as intended there (NPR 7150.2D §4.1.7, SWE-055): "Test as you fly, and fly as you
-  test" (NASA/SP-2016-6105 Rev 2 §5.3.1.2.1).
-- **VER-8, test plan.** Each repository has a test plan. It states the test levels, what each
-  proves, the environment each runs in, and the "identification of test configuration and any
-  differences from flight operational configuration" (SWE-065, item a; NASA/SP-2016-6105 Rev 2
-  Table 5.3-1).
-- **VER-9, procedures.** A test procedure is a configuration item like the code it tests
-  (SWE-065, items b and c; NASA-STD-8739.8B Table 1, SWE-065c task 1). By this plan's selection
-  it is automated.
-- **VER-10, repeatable.** The same configuration gives the same result on every run. Every test
-  runs in the environment its test plan assigns it; none is skipped there. The
-  procedures, scripts, results and data needed to repeat a test are kept (NPR 7150.2D §4.4.6,
-  SWE-186; NASA-STD-8739.8B Table 1, SWE-186 task 1).
-- **VER-11, coverage.** Line and branch coverage of the tests is measured. Code no test reaches
-  is one of four things, and no other resolution is accepted: a missing requirement is written; a missing test
-  is added; extraneous or dead code is removed; deactivated code is identified with the
-  configuration that executes it (NPR 7150.2D §4.5.9, SWE-189, note).
-- **VER-12, results.** Every test result is evaluated against its criteria and recorded. A
-  failure is a non-conformance, recorded and tracked to closure (NPR 7150.2D §4.5.5, SWE-068;
-  §5.5.1, SWE-201).
-- **VER-13, report.** A test report holds the as-run test data, the results and the approvals
-  required for the release (SWE-065, item d; NASA-STD-8739.8B Table 1, SWE-065d task 2).
-- **VER-14, consistency.** A change to a requirement changes its tests with it (NPR 7150.2D
-  §4.5.7, SWE-071).
-- **VER-15, security.** Each cybersecurity mitigation is tested and its result recorded (NPR
-  7150.2D §3.11.5, SWE-159).
-
-### Coding standard
-
-How code is written and checked (NPR 7150.2D §4.4.3, SWE-061; §4.4.4, SWE-135).
-
-- **COD-1, standard.** Each programming language a repository writes has a published coding
-  standard and a published secure coding rule set, each named in the repository (SWE-061;
-  §3.11.6, SWE-207). Where none is published for a language, the repository records that.
-- **COD-2, analysis.** Static analysis checks the code against both on every change (SWE-135;
-  §3.11.7, SWE-185). A rule no analyser can check is checked in peer review (NASA-STD-8739.8B
-  Table 1, SWE-061 task 2).
-- **COD-3, thresholds.** No defect finding and no security finding is open (NASA-STD-8739.8B
-  Table 1, SWE-135 task 7). A finding is fixed, or dispositioned where it occurs with its reason.
-- **COD-4, complexity.** Cyclomatic complexity is measured for every function. A function above
-  15 is a finding, fixed or dispositioned as COD-3 states. The NPR requires no maximum for
-  software that is not safety-critical (§4.4.4, note); 15 is the value it sets for safety-critical
-  components (§3.7.5, SWE-220), taken here as the threshold for attention.
-- **COD-5, dispositions.** Every disposition of a static analysis finding or of a reported
-  vulnerability, and every identification of deactivated code (VER-11), is judged in peer review
-  for whether its reason is true (NASA-STD-8739.8B Table 1, SWE-135 task 3; SWE-201 task 2).
-
-## Software assurance
-
-- **ASR-1, tasks.** Software assurance performs, for each adopted NPR requirement, the tasks
-  NASA-STD-8739.8B Table 1 states for it (NPR 7150.2D §3.6.1, SWE-022). The matrix assigns each
-  task.
-- **ASR-2, meaning.** A task is performed to the meaning of its verb in NASA-STD-8739.8B §3. To
-  *confirm* is to "check to see that activities specified in the software engineering requirements
-  are adequately done and evidence of the activities exists as proof". To *assess* is to "judge
-  results against plans or work product requirements".
-- **ASR-3, evidence.** Evidence is objective and recorded. It identifies the exact configuration
-  it was obtained on, and it is kept for the life of the project with the change or the release it
-  supports (NPR 7150.2D §3.5.2, SWE-176; §5.1.6, SWE-083).
-- **ASR-4, automation.** By this plan's selection, where a task can be decided by an automated check, an automated check
-  decides it. An automated check is relied on only after it has been shown to detect the defect it
-  exists to detect and to pass a conforming input, with the record of that kept.
-- **ASR-5, checklists.** A peer review uses a checklist (NPR 7150.2D §5.3.3, SWE-088, item a).
-  For a requirement it is NASA/SP-2016-6105 Rev 2 Appendix C in full. For a test it is the
-  [Verification standard](#verification-standard). For code it is the
-  [Coding standard](#coding-standard). For every work product it also includes the Table 1 tasks
-  the matrix assigns to peer review.
-- **ASR-6, readiness and completion.** A peer review is ready when the change's verification
-  passes. It is complete when every finding is fixed, shown with evidence not to be a defect, or
-  accepted by the project manager with a recorded rationale (SWE-088, items b and c; §5.5.1,
-  SWE-201).
-- **ASR-7, audit.** Processes and practices are audited against this plan when the plan changes,
-  before each release, and "at least once every two years" (NASA-STD-8739.8B Table 1, SWE-039
-  task 5). An audit is performed by software assurance that took no part in the practice audited.
-
-## Acceptance criteria
-
-The criteria apply to the whole configuration that is accepted, not only to what the change
-touches. A non-conformance that was recorded before the change, and that the change does not
-worsen, does not prevent acceptance of the change. It prevents acceptance of a release until it is
-resolved or dispositioned (NPR 7150.2D §4.6.4, SWE-194).
-
-A change is accepted when:
-
-- **ACC-C1.** It was proposed and evaluated under the change control procedure (SWE-080, SWE-082).
-- **ACC-C2.** Every behaviour it adds or alters is stated by an approved requirement (SWE-050,
-  SWE-053).
-- **ACC-C3.** Every requirement it adds or alters is verified by a passing test that traces to it
-  (SWE-052, SWE-066, SWE-071).
-- **ACC-C4.** Every test passes, and the results repeat (SWE-062, SWE-186, SWE-068).
-- **ACC-C5.** Code coverage is measured, and all code no test reaches is resolved (SWE-189).
-- **ACC-C6.** Static analysis reports no open finding, and no secret is stored (SWE-061, SWE-135,
-  SWE-185, OSPS-BR-07.01).
-- **ACC-C7.** Every component it adds meets the conditions for a reused component (SWE-027).
-- **ACC-C8.** No inconsistency it introduces among requirements, plans and products remains
-  (SWE-054).
-- **ACC-C9.** It has been peer reviewed and the review is complete (SWE-087, SWE-088). An
-  automated dependency update is exempt.
-- **ACC-C10.** The evidence for ACC-C3 to ACC-C6 was obtained on the configuration that is
-  accepted.
-- **ACC-C11.** The project manager, or the delegate for an automated dependency update,
-  authorized it (SWE-082).
-
-A release is accepted when:
-
-- **ACC-R1.** Every requirement identified for it is met or dispositioned, every approved change
-  is implemented, and every defect designated for it is resolved (SWE-194).
-- **ACC-R2.** A configuration audit shows that the released items are the correct versions and
-  conform to the records that define them (SWE-084, SWE-077).
-- **ACC-R3.** It carries its version description (SWE-063), its test report (SWE-065) and its
-  coverage measurement (SWE-189).
-- **ACC-R4.** It carries its license (OSPS-LE-03.02).
-- **ACC-R5.** Software assurance signed off the delivered products (NASA-STD-8739.8B Table 1,
-  SWE-194 task 6).
-- **ACC-R6.** The project manager authorized it.
-
-## Compliance and non-conformance
-
-- The [requirements mapping matrix](REQUIREMENTS-MAPPING-MATRIX.md) records, for every adopted
-  requirement, how the organization implements it, who performs each assurance task, and whether
-  it is met (NPR 7150.2D §3.1.13, SWE-125). It states no process rule of its own.
-- A requirement the organization does not meet is recorded there as a non-conformance, with its
-  reason. The requirement is not reworded to fit.
-- A repository applies every requirement of this plan. A requirement it does not apply is
-  tailored: recorded in the repository's own documentation with its justification and the risk
-  accepted, and approved by the project manager (NPR 7150.2D §3.1.12, SWE-121; Appendix C, C.3).
-- A repository records in its own documentation the selections this plan leaves to it: its
-  classification, the coding
-  standard and secure coding rule set of each language (COD-1), its test plan (VER-8), the
-  licenses it accepts in a component (SWE-027, item c), and its threat model where SWE-154 calls
-  for one.
-- A non-conformance in a repository is an issue in that repository, tracked to closure (NPR 7150.2D §5.5.1, SWE-201; §3.1.4,
-  SWE-024, item a).
-- This plan changes only under the change control procedure, with the project manager's
-  authorization.
-- NPR 7150.2D carries an expiration date of 2027-03-08. When an adopted document is replaced or
-  expires, it is read again and this plan revised.
-
-## References
-
-Each entry says how far the source was read for this plan.
-
-- NASA, *NASA Software Engineering Requirements*, NPR 7150.2D (effective 2022-03-08, expires
-  2027-03-08). Read: the full text of every adopted requirement with its sub-items and notes,
-  §2.2, Appendix C's Class D column, and Appendix D.
-  <https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main>
-- NASA, *Software Assurance and Software Safety Standard*, NASA-STD-8739.8B (2022). Read: the
-  Table 1 tasks for every adopted requirement, and the §3 definitions cited.
-  <https://standards.nasa.gov/standard/NASA/NASA-STD-87398>
-- OpenSSF, *Open Source Project Security Baseline*, version 2026.08.28. Read: the text of every
-  Maturity Level 1 requirement. <https://baseline.openssf.org/>
-- NASA, *NASA Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2 (2016). Read: Appendix C in
-  full, the definition of *test* in §5.3.1.2.1, and the passages of §5.3.1.2.2 and Table 5.3-1
-  quoted. Not read again for this plan: §6.8.
-  <https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf>
-- *Semantic Versioning 2.0.0*. <https://semver.org/spec/v2.0.0.html>
+| NASA NPR 7150.2D, *NASA Software Engineering Requirements* | The cited requirements, in full |
+| NASA-STD-8739.8B, *Software Assurance and Software Safety Standard* | The cited task |
+| NASA/SP-2016-6105 Rev 2, *NASA Systems Engineering Handbook* | Appendix C in full; §6.8 not read |
+| OpenSSF *Open Source Project Security Baseline*, version 2026.08.28 | Every requirement, in its source |
+| ISO/IEC/IEEE 29148:2018, *Requirements engineering* | Not read |
+| INCOSE *Guide to Writing Requirements* | Not read |
+| RTCA DO-178C, *Software Considerations in Airborne Systems and Equipment Certification* | Not read |
+| ISO/IEC/IEEE 29119-4, *Test techniques* | Not read |
+| ISO/IEC/IEEE 15288:2023 and 15289:2019 | Not read |
+| IEEE 1028-2008, *Software Reviews and Audits* | Not read |
+| Beck, *Test-Driven Development: By Example* (2002) | Not read |
+| Semantic Versioning 2.0.0 | Read |
