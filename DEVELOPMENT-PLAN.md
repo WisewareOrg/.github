@@ -6,19 +6,22 @@ does it. It is a set of guardrails, so it claims conformance to no standard; it 
 it cites. One generic plan may cover several similar small projects (NASA Software Engineering
 Handbook, NASA-HDBK-2203, topic 5.08); this is that plan.
 
-Cite a rule by its standard and clause, as given here. A rule with no published standard behind it
-is marked *organization policy*. The owner is the organization's owner, who holds every decision.
+Each rule is stated once in this repository. [`PROCESS.md`](PROCESS.md) holds the requirements on
+issues, branches, pull requests and repository settings; [`CONTRIBUTING.md`](CONTRIBUTING.md) how to
+take part; the [ADR template](ADR-TEMPLATE.md) how decisions are made and recorded. This plan holds
+the rest, and does not restate theirs. Cite a rule by its standard and clause, as given here. A rule
+with no published standard behind it is marked *organization policy*. The owner is the
+organization's owner, who holds every decision.
 
 ## Standards adopted
 
 From the NASA *Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2: § 4.2 and Appendix C
-(requirements), § 5.3 (verification, tailored below) and § 6.8 (decision analysis). Nothing else in
-the handbook is adopted. Each rule below cites the further standard it applies.
+(requirements), § 5.3 (verification, tailored below) and § 6.8 (decision analysis, which the ADR
+template applies). Nothing else in the handbook is adopted. Each rule below cites the further
+standard it applies.
 
 ## Life cycle
 
-- Every change starts from an issue and reaches the default branch by pull request
-  ([`PROCESS.md`](PROCESS.md); organization policy).
 - Rigor scales with the change (NASA-HDBK-2203 topic 5.08, tailoring for small projects). A change
   that alters how parts fit together is designed, and the owner approves the design, before it is
   built (organization policy; the architecture it defines is ISO/IEC/IEEE 15288:2023 § 6.4.4).
@@ -39,12 +42,6 @@ Where a repository keeps a requirements tree:
   requirement to the verification that discharges it (§ 6.5, verification traceability; § 6.4.4.1,
   requirements-based test coverage).
 
-## Design and decisions
-
-A decision that earns a record is analysed and recorded to the [ADR template](ADR-TEMPLATE.md)
-(SP-2016-6105 § 6.8; ISO/IEC/IEEE 15288:2023 § 6.3.3), before the code that carries it out
-(organization policy).
-
 ## Verification
 
 - Every verification is by test. SP-2016-6105 § 5.3 is tailored to exclude analysis, inspection and
@@ -55,26 +52,22 @@ A decision that earns a record is analysed and recorded to the [ADR template](AD
 - A verification item is a test case: inputs, conditions and expected result (RTCA DO-178C
   Annex B, glossary entry "test case").
 - A test is seen failing before it is trusted (the red step of test-driven development: K. Beck,
-  *Test-Driven Development: By Example*, 2002, Preface). A check that replaces a human review is
-  shown able to fail before it is relied on (the reason tool qualification exists: RTCA DO-178C
-  § 12.2.1; RTCA DO-330).
+  *Test-Driven Development: By Example*, 2002, Preface).
 - A fix is verified by re-running the reproduction of what it fixes (organization policy).
 
 ## Review and merge
 
 - Every change is reviewed by a reviewer that had no part in writing it (RTCA DO-178C Annex B,
   glossary entry "independence": verification performed by other than the developer of the item).
-- Its checks pass before it merges, and merging is the owner's decision (organization policy).
+- Merging is the owner's decision (organization policy). The checks a merge needs are the
+  repository floor's ([PROC-011](PROCESS.md#proc-011--repository-floor)).
 
 ## Configuration
 
 - Every change is identified, recorded and traceable to its issue (ISO/IEC/IEEE 15288:2023
-  § 6.3.5, configuration management). Commit and pull-request subjects follow Conventional Commits
-  1.0.0 ([PROC-009](PROCESS.md#proc-009--pull-request-title)).
+  § 6.3.5, configuration management).
 - Toolchains and dependencies are pinned and updated by automated pull requests (organization
   policy).
-- Every repository is public and holds no identifier of a real device, network or site
-  ([`CONTRIBUTING.md`](CONTRIBUTING.md) § Public repositories; organization policy).
 
 ## What a repository states
 
