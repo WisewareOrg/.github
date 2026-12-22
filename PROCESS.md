@@ -205,11 +205,13 @@ decision: one standard per language, held by the organization.
 
 ## Checks
 
-- **CHK-1.** A check is relied on only after it has been seen to fail on what it exists to catch
+- **CHK-1.** A rule of this plan is enforced by an automated check wherever a check can decide
+  it, as the process requirements under Change control are.
+- **CHK-2.** A check is relied on only after it has been seen to fail on what it exists to catch
   and to pass on a valid input.
 
 Source: NPR 7150.2D §4.4.8 (SWE-136) and ECSS-Q-ST-80C Rev.1 §5.6.1, on validating the tools that
-are relied on.
+are relied on. Organization decision: CHK-1.
 
 ## Review
 
@@ -411,9 +413,14 @@ Organization decision: the names and locations.
 
 - **PLN-1.** What a repository does not meet of this plan is a defect in that repository. It is
   fixed before any new work proceeds.
-- **PLN-2.** The plan is a baseline. It changes, by the same process as any other change, when
+- **PLN-2.** Each repository is audited against this plan when the plan changes, and when a
+  serious defect calls for a review of the process (DEF-3). Each gap the audit finds is a defect.
+- **PLN-3.** The plan is a baseline. It changes, by the same process as any other change, when
   practice shows a rule to be wrong, missing or not worth its cost. A rule keeps its identifier for
   as long as it exists.
+
+Source: NASA-STD-8739.8B Table 1, SWE-039 task 5 (audits of processes and practices); NPR 7150.2D
+§5.5.4 (SWE-204). Organization decisions: PLN-1, and when an audit runs.
 
 ## Sources
 
