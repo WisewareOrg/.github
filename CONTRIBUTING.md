@@ -1,48 +1,48 @@
 # Contributing to WisewareOrg
 
-This is the contributing guide for every repository in WisewareOrg
-([§14.1 The document set](DEVELOPMENT-PLAN.md#141-the-document-set)). It says how to carry out the
-[development plan](DEVELOPMENT-PLAN.md), which states every rule the work is held to; this guide
-adds none. What a repository is, how to set up a clone and how to run its checks are in that
-repository's README.
+This is the contributing guide for every repository in WisewareOrg. No repository carries one of its
+own ([PROC-020](PROCESS.md#proc-020--organization-contributing-guide)). What a repository is, how to
+set up a clone and how to run its checks are in that repository's README.
 
 ## Start from an issue
 
-Open an issue in the repository and name your branch from it, as
-[§11.4 Change control](DEVELOPMENT-PLAN.md#114-change-control) says. The gates check the branch,
-its issue and its pull request against [`PROCESS.md`](PROCESS.md) on every pull request.
+Open an issue in the repository before you branch: the branch is named from it. The requirements a
+branch, its issue and its pull request must meet are in [`PROCESS.md`](PROCESS.md) § "Branches,
+tickets and pull requests", and the gates check them on every pull request.
 
 A closing keyword such as `Closes #N` records the issue in the pull request's Development field only
 when the pull request targets the default branch. A pull request into any other branch has its issue
-linked by hand ([PROC-006](PROCESS.md#proc-006--development-link)).
+linked by hand
+([PROC-006](PROCESS.md#proc-006--development-link)).
 
 ## Getting a change merged
 
-- Size the change as [§4.1 Model](DEVELOPMENT-PLAN.md#41-model) says, and split a larger one into
-  sub-issues as [§4.2 Stages and transition
-  criteria](DEVELOPMENT-PLAN.md#42-stages-and-transition-criteria) says.
-- State the change's reach in the pull request's description
-  ([§3.2 Reach of a change](DEVELOPMENT-PLAN.md#32-reach-of-a-change)).
-- Write the reasoning for the change in the branch's commit messages: the pull request lands as one
-  squash commit whose body they become
-  ([§11.4 Change control](DEVELOPMENT-PLAN.md#114-change-control)).
-- A reviewer judges the pull request against
-  [§10.3 What a review judges against](DEVELOPMENT-PLAN.md#103-what-a-review-judges-against); read
-  it before asking for review.
+Size a change by what a reviewer can read in one sitting, and keep the diff to the files the change
+intends.
+
+A pull request lands as one squash commit: its subject is the pull request's title, and its body is
+the branch's commit messages. Put the reasoning for a change in its commit messages.
+
+Reviewers judge a pull request against the
+[reviewer mandates](https://github.com/tjwise99/dotfiles/tree/main/claude/reviews); read them before
+asking for review.
 
 ## Decisions and documentation
 
-- When a decision is made, [§6.5 Decision records](DEVELOPMENT-PLAN.md#65-decision-records) says
-  whether it earns a decision record, and [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) gives the form.
-- Before writing a piece of your own, look for a maintained tool
-  ([§6.4 Design principles](DEVELOPMENT-PLAN.md#64-design-principles), *Reuse before writing*).
-- Before trusting a check you add or change, prove it and keep the record as
-  [§8.10 Mocks, test code and test
-  environments](DEVELOPMENT-PLAN.md#810-mocks-test-code-and-test-environments) says.
-- Cite issues, pull requests, requirements, sections and decision records as
-  [§14.2 Rules](DEVELOPMENT-PLAN.md#142-rules) says.
+When a decision is made, read the [ADR template](ADR-TEMPLATE.md): it says whether the decision
+earns a decision record, what one holds, and how one is revised and cited. A maintained tool is
+preferred to code of our own; a piece built instead says why no tool fits.
+
+A check is trusted only after it has been seen to fail: seed the defect it exists to catch, confirm
+the seed landed, and confirm a valid input spelled differently still passes.
+
+Cite an issue, pull request or requirement by its number and its name, and a decision record as
+the ADR template says. Cite a section by its heading, never by line number, with a link that
+resolves.
 
 ## Public repositories
 
-Every WisewareOrg repository is public. Before committing a file, a fixture or a test, check it
-against [§13.3 Secrets and identifiers](DEVELOPMENT-PLAN.md#133-secrets-and-identifiers).
+Every WisewareOrg repository is public. No tracked file — document, test fixture or comment — holds
+an identifier of a real device, network or site: an address, hostname, SSID, MAC, serial number,
+machine-id, or key material or its hash. Real values stay in gitignored files, and a test that needs
+an address uses a documentation address.
