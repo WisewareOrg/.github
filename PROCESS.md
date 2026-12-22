@@ -390,9 +390,10 @@ decisions: the process requirements themselves.
   the review REV-1 requires, and by REV-4 for an automated dependency update. A contributor's
   assertion of the right to contribute on every commit (OSPS-LE-01.01) is not required, because
   the organization's contributors commit their own work. The controls that ask only for a written
-  policy or statement are not required: OSPS-BR-07.02, OSPS-DO-04.01, OSPS-DO-05.01,
-  OSPS-DO-06.01, OSPS-GV-01.01 and OSPS-GV-01.02. A control that governs something a
-  repository does not have, such as a release, does not apply to it.
+  policy or statement for outside readers are not required: OSPS-BR-07.02, OSPS-DO-03.01,
+  OSPS-DO-03.02, OSPS-DO-04.01, OSPS-DO-05.01, OSPS-DO-06.01, OSPS-GV-01.01, OSPS-GV-01.02,
+  OSPS-GV-04.01 and OSPS-VM-01.01. A control that governs something a repository does not have,
+  such as a release, does not apply to it.
 - **SEC-2.** A dependency with a known vulnerability, and a security finding from static
   analysis, each fail the change until fixed, or recorded where it occurs with the reason it
   cannot be exploited. This is the policy OSPS-VM-05.02 and OSPS-VM-06.01 ask for, and
