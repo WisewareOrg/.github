@@ -25,10 +25,10 @@ can say whether it does it.
 | 8. Release | What was built, from what, and what changed | Delivery | Everything above |
 
 - **ORD-1.** A step does not start until the record of the step before it exists and has been
-  reviewed.
-- **ORD-2.** Anything observable about the product that no requirement states becomes a requirement
-  before it is built: an interface, a payload, a configuration key, a failure behaviour, a
-  threshold.
+  reviewed. Each review is recorded with the change before the work of the next step is added.
+- **ORD-2.** Any behaviour of the product that a user or another system can observe, and that no
+  requirement states, becomes a requirement before it is built: what an interface accepts and
+  returns, how it fails, a limit it holds.
 - **ORD-3.** A change to behaviour changes the requirement first, then the verification design,
   then the tests, then the code, all within the one change.
 - **ORD-4.** Existing software that predates its requirements gets them when it is next changed:
@@ -121,8 +121,8 @@ Table 1, SWE-065b task 2.
   that fails the moment the two diverge.
 - **VER-11.** A requirement on the product is verified on the built product in the environment it
   is used in. A test of a part does not verify a requirement on the whole.
-- **VER-12.** Every test in the repository is run on every change. A test no runner reaches is a
-  defect.
+- **VER-12.** Every test in the repository is run by automation, when its tier states. A test no
+  runner reaches is a defect.
 
 ### What makes a test worth having
 
@@ -157,6 +157,16 @@ published standard states them in this form.
   shaped, to move the number.
 
 Source: NPR 7150.2D §4.5.9 (SWE-189), note; DO-178C §6.4.4 and Table A-7.
+
+### How a test is written
+
+- **VER-22.** A test has three parts, in order: it arranges its conditions, acts once, and asserts
+  the result. It proves one behaviour and is named for that behaviour.
+- **VER-23.** Cases that differ only in their data are one test over a table of cases, with one row
+  for each class of input and each boundary.
+
+Source: Meszaros, *xUnit Test Patterns* (four-phase test, parameterized test); ISO/IEC/IEEE
+29119-4 (equivalence partitioning).
 
 ## Design and decisions
 
@@ -214,17 +224,16 @@ Source: NPR 7150.2D §5.3.2 (SWE-087) and §5.3.3 (SWE-088); IEEE 1028 (reviews)
 
 ## Change control
 
-[`PROCESS.md`](PROCESS.md) states it: every change has an issue, a branch and a pull request, and
-reaches the default branch only through one. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take
-part.
+[`PROCESS.md`](PROCESS.md) states how a change is proposed, named and brought to the default
+branch. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take part.
 
 Source: NPR 7150.2D §5.1 (configuration management).
 
 ## Security and supply chain
 
 - **SEC-1.** Every repository meets the OpenSSF Open Source Project Security Baseline at all three
-  maturity levels, with one exception: review by a second person (OSPS-QA-07.01) is met as REV-1
-  states.
+  maturity levels, with one exception: approval by a second person (OSPS-QA-07.01) is replaced
+  by the independent review REV-1 requires.
 - **SEC-2.** A product that accepts outside input, communicates, holds a credential or runs with
   privilege has a threat model: its assets, its trust boundaries, each threat and its mitigation.
   Each mitigation is a requirement.
@@ -257,10 +266,25 @@ cite it and do not restate it.
 | Standards | The coding standard and secure coding rule set of each language |
 | Security | The security contact, and the threat model where SEC-2 calls for one |
 
-- **DOC-1.** A repository that does not apply a rule of this plan says so in its own documentation,
-  with the reason. Nothing about one repository is written in this one.
+- **DOC-1.** A rule of this plan that cannot apply to a repository, because the repository has
+  nothing the rule governs, is recorded as not applicable in that repository's documentation, with
+  the reason. A rule that applies and is not yet met is an open issue there, never an exemption.
+  Nothing about one repository is written in this one.
 
 Source: ISO/IEC/IEEE 15289:2019 (information items), as guidance.
+
+## Applying and changing this plan
+
+- **PLN-1.** The plan applies to every change made after it is adopted. What a repository does not
+  meet on that day is recorded as issues in that repository, and does not block a change that
+  neither touches it nor makes it worse.
+- **PLN-2.** A defect found after a change was accepted is traced to the record that was missing
+  or wrong. Where a rule or a check would have caught it, the rule or check is added.
+- **PLN-3.** The plan is a baseline. It changes, by the same process as any other change, when
+  practice shows a rule to be wrong, missing or not worth its cost. A rule keeps its identifier
+  for as long as it exists.
+
+Source: NPR 7150.2D §5.5.4 (SWE-204), on process assessment after a high-severity defect.
 
 ## Definition of done
 
@@ -279,7 +303,7 @@ A change is done when all of these hold:
 8. Static analysis reports no open finding (COD-3).
 9. The design and decision records agree with what was built (DES-1, DES-3).
 10. Every check it adds was seen to fail (CHK-2).
-11. It has been reviewed, and the review is complete (REV-1, REV-4).
+11. It has been reviewed, and the review is complete (REV-1, REV-4), unless REV-5 applies.
 
 ## Sources
 
@@ -299,4 +323,5 @@ organization's existing documents cite it, and is to be checked against the text
 | ISO/IEC/IEEE 15288:2023 and 15289:2019 | Not read |
 | IEEE 1028-2008, *Software Reviews and Audits* | Not read |
 | Beck, *Test-Driven Development: By Example* (2002) | Not read |
+| Meszaros, *xUnit Test Patterns* (2007) | Not read |
 | Semantic Versioning 2.0.0 | Read |
