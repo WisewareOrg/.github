@@ -286,25 +286,6 @@ Source: ISO/IEC/IEEE 15289:2019 (information items), as guidance.
 
 Source: NPR 7150.2D §5.5.4 (SWE-204), on process assessment after a high-severity defect.
 
-## Definition of done
-
-A change is done when all of these hold:
-
-1. Every behaviour it adds or alters is stated by an accepted requirement, written before the code
-   (ORD-2, ORD-3, REQ-12).
-2. Every requirement it touches meets the rules for writing one (REQ-4 to REQ-11).
-3. Every requirement it touches has verification items covering its normal range, boundaries and
-   off-nominal conditions (VER-4), and each traces to a test that runs (TRC-1).
-4. Every item traced from one it changed has been read again (TRC-2).
-5. Every test it adds was seen to fail first, and would fail for a wrong implementation (VER-13,
-   VER-14).
-6. Every test passes, repeatably, and none was loosened or skipped (VER-16, VER-17).
-7. Coverage was measured, and all code no test reaches is resolved (VER-21).
-8. Static analysis reports no open finding (COD-3).
-9. The design and decision records agree with what was built (DES-1, DES-3).
-10. Every check it adds was seen to fail (CHK-2).
-11. It has been reviewed, and the review is complete (REV-1, REV-4), unless REV-5 applies.
-
 ## Sources
 
 How far each source was read for this plan. Where the text was not read, the clause is cited as the
