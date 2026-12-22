@@ -28,9 +28,9 @@ Each language standard applies these and does not restate them.
 - **LANG-3, toolchain.** A repository pins one exact version of the language's toolchain, and the
   automated dependency update keeps it at the latest stable release.
 - **LANG-4, pins.** Every tool a standard names is pinned to an exact version (the plan's COD-4).
-- **LANG-5, coverage.** Coverage counts the tests of every tier, including tests that run the
-  built product (the plan's TST-14). Code no test reaches fails, with no percentage to meet
-  (TST-15, TST-16). A comment that excludes code from coverage is not used, and the tool's support
+- **LANG-5, coverage.** Coverage counts the unit, integration and contract tests; the system
+  tier tests the product as built for release and is not measured (the plan's TST-14). Code no
+  measured test reaches fails, with no percentage to meet (TST-15, TST-16). A comment that excludes code from coverage is not used, and the tool's support
   for one is turned off where it can be.
 - **LANG-6, complexity.** The cyclomatic complexity of a function is at most 15, except where a
   language standard says otherwise.

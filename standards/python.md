@@ -55,14 +55,13 @@ PY-6; and the choice of each tool below.
 | LANG-6 | ruff, linter | `lint.select` holds `C901`; `lint.mccabe.max-complexity = 15` |
 | PY-6 | uv | A committed `uv.lock`; runs use `--locked` |
 | PY-7 | pytest | The test runner |
-| PY-7, LANG-5 | coverage.py | `[run] branch = true`, `source` naming the repository's own packages, `patch = ["subprocess"]`, `parallel = true`; `coverage combine` over every tier; `[report] fail_under = 100` and `exclude_lines = []` |
+| PY-7, LANG-5 | coverage.py | `[run] branch = true`, `source` naming the repository's own packages, `[report] fail_under = 100` and `exclude_lines = []` |
 
 - **PY-8.** `S101` is ignored because tests are written with `assert`. `S603` is ignored because it
   fires on every subprocess call and cannot tell a safe one from an unsafe one; the rules for
   running a shell and for building a command from input stay, and CodeQL traces whether input
   reaches a command.
-- **PY-9.** `source` makes a file no test imports count as unreached. `patch` and `combine` count
-  code a test reaches only by running the program. `fail_under = 100` is how the tool fails on any
+- **PY-9.** `source` makes a file no test imports count as unreached. `fail_under = 100` is how the tool fails on any
   unreached line or branch. `exclude_lines = []` removes the default `# pragma: no cover`.
 
 Source: the documentation of each tool; the ruff documentation for which published standard each

@@ -61,7 +61,6 @@ exported name; the scope of TS-6; TS-7; TS-9; and the choice of each tool below.
 | LANG-6 | ESLint | `complexity` with `max: 15` |
 | TS-7 | npm | A committed `package-lock.json`; installs use `npm ci`; `save-exact=true` |
 | TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; `coverage.include` naming the repository's own source; `coverage.thresholds: { 100: true }` |
-| TS-8, LANG-5 | vite-plugin-istanbul | Instruments the build a browser test runs; its coverage is merged with Vitest's before the thresholds apply |
 
 - **TS-10.** No tool decides these, and review holds them: the parts of the guide no lint rule
   covers; the `@component` comment; a line longer than 120 characters, since Prettier wraps toward

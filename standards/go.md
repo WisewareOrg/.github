@@ -50,7 +50,7 @@ GO-5; GO-7; and the choice of each tool below.
 | LANG-6 | gocyclo | A function of 15 passes and one of 16 fails: `gocyclo -over 15` |
 | GO-6 | `go test` | `-race ./...` |
 | GO-7 | `go` | `GOFLAGS=-mod=readonly` |
-| GO-8, LANG-5 | `go test`, `go build`, `go tool covdata` | `go test -covermode=atomic -coverpkg=./...`; a binary a test runs is built with `go build -cover` and writes to `GOCOVERDIR`; the profiles are merged, and a statement with a count of zero fails |
+| GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./... ./...`; a statement with a count of zero fails |
 
 - **GO-9.** *Go Code Review Comments* is a list of common mistakes, and no linter checks all of
   it. What the linters above do not decide, review holds.

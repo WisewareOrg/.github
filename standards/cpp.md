@@ -47,7 +47,7 @@ choice of each tool below.
 | CXX-5 | Doxygen | `EXTRACT_ALL = NO`, `WARN_IF_UNDOCUMENTED = YES`, `WARN_AS_ERROR = YES` |
 | CXX-1, CXX-6 | CodeQL | The queries for AV 162, AV 180, AV 202, AV 203, INT33-C and FLP32-C, and for each F´ rule that has a query |
 | CXX-7 | CodeQL | The JSF AV Rule 3 query, at its limit of 20 |
-| CXX-8, LANG-5 | gcov with gcovr | Every tier builds with `--coverage`; `gcovr --no-markers --fail-under-line 100 --fail-under-branch 100` |
+| CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage`; `gcovr --no-markers --fail-under-line 100 --fail-under-branch 100` |
 
 - **CXX-9.** No tool decides these, and review holds them: the F´ rules that have no query; JPL
   D-60411 and *The Power of Ten* beyond what the compiler warnings catch; a line longer than 120
