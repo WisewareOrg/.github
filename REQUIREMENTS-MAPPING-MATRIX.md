@@ -1,9 +1,10 @@
 # Requirements mapping matrix
 
-How WisewareOrg implements each requirement of the [development plan](DEVELOPMENT-PLAN.md), what
-evidence shows it, and where the organization does not meet a requirement (NPR 7150.2D §3.1.13,
-SWE-125). The plan states the requirements; this record never changes one. It changes whenever the
-implementation or the compliance position changes.
+How WisewareOrg implements each requirement of the [development plan](DEVELOPMENT-PLAN.md), who
+performs each assurance task, and where the organization does not meet a requirement (NPR 7150.2D
+§3.1.13, SWE-125). It is also the mapping of the NASA-STD-8739.8B Table 1 tasks (Table 1, SWE-125
+task 2 and SWE-121 task 2). The plan states the requirements and every process rule. This record
+states none, and changes whenever the implementation or the compliance position changes.
 
 ## How the roles are filled
 
@@ -12,190 +13,212 @@ implementation or the compliance position changes.
 - **Software assurance** and **peer reviewer**: automated checks, and AI agents working in a
   context separate from the one that produced the work.
 
-The organization is one person. Three consequences follow, and each is a nonconformance against
-the plan as written, recorded here and not corrected by rewording the plan:
+## Performers
 
-- **NC-1, authority.** The project manager is also every approving authority. No second person
-  concurs with a classification, a tailoring or an acceptance (NPR 7150.2D §2.2.5, §2.2.7).
-- **NC-2, assurance independence.** No assurance organization exists apart from the project
-  manager. A reviewing agent is independent of the author by working context only: it judges the
-  work product from the work product and the documents that govern it, without the author's
-  account. It is not managerially or financially independent.
-- **NC-3, cost and schedule.** No cost estimate and no dated schedule are kept (SWE-015, SWE-151,
-  SWE-016, SWE-046).
+The *Assurance* column assigns each Table 1 task of a requirement, by its task number, to one of
+four performers. A row with one performer assigns it every task.
 
-## Who performs an assurance task
-
-The strongest performer that can decide a task performs it.
-
-| Performer | Used when | Evidence |
+| Performer | Performs | Evidence |
 |---|---|---|
-| **Gate** | A machine can decide the task. A gate is a required status check: a pull request cannot merge, and a release cannot publish, while it fails | The check run on the revision that merged or was released |
-| **Review** | The task takes judgement on one change | The findings and how each was resolved, on the pull request |
-| **Audit** | The task takes judgement across a repository or over time | An issue stating the audit's scope, with each shortfall filed as its own issue |
-| **PM** | The task is an approval by the project manager | The merge, the release, or a comment on the issue or pull request |
+| **Gate** | A task a machine can decide. A gate is a required status check: a pull request cannot merge, and a release cannot publish, while it fails | The check run on the revision that merged or was released |
+| **Review** | A task that takes judgement on one change: the peer review of the pull request | The findings and how each was resolved, on the pull request |
+| **Audit** | A task that takes judgement across a repository or over time | An issue stating the audit's scope, with each shortfall filed as its own issue |
+| **PM** | An approval by the project manager | The merge, the release, or a comment on the issue or pull request |
 
-- A task a gate could decide and no gate decides is a nonconformance of the repository, even
-  where a review covers it meanwhile.
-- A gate is trusted only after it has been seen to fail: the change that adds or alters it records
-  a run in which the defect it exists to catch was seeded and the gate failed, and a run in which
-  a valid input passed.
-- A review's checklist is the list of NASA-STD-8739.8B Table 1 tasks this matrix assigns to Review.
-  The instructions a reviewing agent works from implement that checklist.
+Tasks on hazards and safety-critical software (SWE-052 task 2; SWE-066 tasks 2 and 3; SWE-068
+task 3; SWE-081 task 2; SWE-087 task 4; SWE-135 tasks 5 and 6) have no performer while no software
+is safety-critical.
 
-## The gates
+## Gates
 
-What each gate must decide. Which tool does it is the repository's choice, recorded in its
-documentation.
+What each gate decides. Which tool does it is the repository's choice. *Organization check* names
+the shared check in WisewareOrg/wise-ci that does part of it today; "none" means each repository
+has its own or has none.
 
-| Gate | Fails when |
-|---|---|
-| **Change control** | The change has no open issue, or its branch, pull request or title breaks [`PROCESS.md`](PROCESS.md); or the default branch's protection is weaker than [`repository-floor.yml`](repository-floor.yml) |
-| **Coding standard** | Code breaks a rule of the coding standard selected for its language, with no suppression that states its reason at the line |
-| **Security analysis** | A security analyser of the language reports a finding, with no suppression that states its reason at the line |
-| **Complexity** | Cyclomatic complexity is not measured and reported for every function the change touches |
-| **Secret scan** | The change or its history holds a credential |
-| **Tests** | An automated test fails, is skipped without a recorded reason, or gives a different result on a second run of the same revision |
-| **Coverage** | A line or branch no test reaches carries no recorded resolution |
-| **Requirements** | A requirement is unreviewed, a trace link does not resolve, an approved requirement has no verification by test, a test traces to no requirement, or a `bug` issue names no requirement |
-| **Dependencies** | A dependency is not pinned in a lock, has a reported vulnerability with no recorded disposition, or carries a license not on the repository's accepted list |
-| **Workflow audit** | A CI workflow expands a value an outsider controls into a shell, runs outside code with access to a secret, uses an action not pinned to a commit, or grants a permission it does not use |
-| **Repository content** | The repository has no license file, no test plan, no security contacts, or tracks a generated executable or an unreviewable binary |
-| **Release** | A release acceptance criterion of the plan does not hold for the commit being released |
-| **Organization settings** | The organization does not require multi-factor authentication of its members, or grants a new member more than read access by default |
+| Gate | Fails when | Organization check |
+|---|---|---|
+| **Change control** | The change, its issue, its branch, its pull request or the repository breaks a requirement of [`PROCESS.md`](PROCESS.md) | `check-branch`, `pr-title`, `repo-floor` |
+| **Coding standard** | Code breaks a rule of the coding standard selected for its language, or a function's cyclomatic complexity is above 15, with no disposition at the line | `check-python`, for Python |
+| **Security analysis** | A security analyser of the language reports a finding with no disposition at the line | none |
+| **Secret scan** | The change or its history holds a credential. Push protection refuses the push that carries one | none |
+| **Tests** | An automated test fails, is skipped without a disposition, or gives a different result on a second run of the same revision | none |
+| **Coverage** | A line or branch no test reaches carries no disposition | none |
+| **Requirements** | A requirement is unreviewed, a trace link does not resolve, an approved requirement has no test, a test traces to no requirement, or a `bug` issue names no requirement | `check-reqs`, for review status and links |
+| **Dependencies** | A dependency is not pinned in a lock, has a reported vulnerability with no disposition, or carries a license not on the repository's accepted list | none |
+| **Workflow audit** | A CI workflow expands a value an outsider controls into a shell, runs outside code with access to a secret, uses an action not pinned to a commit, or grants a permission it does not use | none |
+| **Repository content** | The repository has no license file, a license that is not OSI-approved, no test plan, no security contacts, a README of a released product that does not say how to report a defect, or a tracked generated executable or unreviewable binary | none |
+| **Dispositions** | Never fails. It lists every disposition the change adds, for the peer review to judge | none |
+| **Release** | A release acceptance criterion of the plan does not hold for the commit being released | none |
+| **Organization settings** | The organization does not require multi-factor authentication, grants a new member more than the lowest permission, or has a repository that is private or has issues disabled | none |
+
+## Non-conformances
+
+Requirements the organization does not meet, as of 2026-12-22. The first three follow from the
+organization being one person.
+
+| | Requirement | What is not met |
+|---|---|---|
+| NC-1 | NPR 7150.2D §2.2.5, §2.2.7; SWE-020, SWE-121, SWE-082 | The project manager is every approving authority. No second party concurs with a classification, a tailoring or an acceptance |
+| NC-2 | SWE-022; the plan's roles; ACC-R5 | No assurance organization exists apart from the project manager. A reviewing agent is separate from the author by working context only: it judges the work product from the work product and the documents that govern it. The assurance sign-off of a release is an audit by such an agent |
+| NC-3 | SWE-015, SWE-151, SWE-016, SWE-046 | No cost estimate and no dated schedule are kept. No assurance schedule is kept (SWE-016 task 2) |
+| NC-4 | SWE-205 | No hazard analysis has been performed. The safety-critical determinations in the plan rest on each system's stated use |
+| NC-5 | OSPS-AC-01.01 | The organization does not require two-factor authentication of its members |
+| NC-6 | OSPS-AC-02.01 | The organization's base permission is read. The lowest available is none |
+| NC-7 | OSPS-AC-03.01, OSPS-AC-03.02, SWE-082 | WisewareOrg/.github and WiseOS have no rulesets: their default branches accept a direct commit and can be deleted. The plan and this matrix are held in the first |
+| NC-8 | OSPS-BR-07.01 | Push protection is off in WisewareOrg/.github, WiseBenchManager and WiseOS |
+| NC-9 | OSPS-LE-03.01, OSPS-LE-02.01 | WisewareOrg/.github, WiseOS, wise-renovate and meta-wisekiosk have no license |
+| NC-10 | OSPS-VM-02.01 | The organization has no `SECURITY.md` |
+| NC-11 | OSPS-QA-04.01 | No document lists the organization's codebases |
+| NC-12 | The plan's ASR-3; SWE-176, SWE-083 | Gate evidence is a check run, which the hosting platform keeps for a limited period and not for the life of the project |
+| NC-13 | The plan's ACC-C10 | [`repository-floor.yml`](repository-floor.yml) does not require a pull request's checks to have run against the current default branch, and no check runs on the commit a merge creates |
+| NC-14 | SWE-081 | The instructions reviewing agents work from are kept outside the organization's repositories, at no pinned version |
+| NC-15 | The plan's ASR-4; SWE-088 | A gate could decide that every review finding is resolved, and none does |
+| NC-16 | SWE-040 | No development or management metrics are collected beyond coverage and complexity |
+| NC-17 | SWE-027 | (c) No intellectual property counsel is consulted. (f) A dependency's reported vulnerabilities are checked; its other reported defects are not |
+| NC-18 | The plan's ASR-4 | Most gates have no organization check, and no repository runs all of them |
+| NC-19 | SWE-139 | Follows from the rows above |
 
 ## The matrix
 
-*Status* is the organization's position on the requirement:
+*Status* is the organization's position:
 
-- **Plan**: met by a document in WisewareOrg/.github.
-- **Repo**: met or not in each repository; an audit decides, and each shortfall is an issue there.
-- **NC**: not met as the requirement is worded, for the reason given.
+- **Met**: met for the organization by a document in WisewareOrg/.github.
+- **Repo**: met or not in each repository. An audit decides, and each shortfall is an issue there.
+  No repository has been audited against this matrix.
+- **NC**: not met, as the non-conformance named states.
 
 ### Planning and management
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 033 | The pull request that adds a developed component records the existing components considered and why none was taken | Review | Repo |
-| 013 | The development plan; each repository's test plan | Audit | Plan; Repo for the test plan |
+| 013 | The development plan; each repository's test plan | Audit | Met; Repo for the test plan |
 | 024 | A shortfall against the plan is an issue, closed by its fix. A change to the plan is a merged pull request | Audit | Repo |
-| 034 | The plan's acceptance criteria | Audit | Plan |
+| 034 | The plan's acceptance criteria | Audit | Met |
 | 036 | The plan and [`PROCESS.md`](PROCESS.md) are the processes. A repository's documentation index lists its documents and products. Its open issues are the task list | Audit | Repo |
-| 037 | Review at every pull request; audit at every release and every change to the plan | Audit | Plan |
-| 039 | Every work product, verification result and review is on the pull request, open to the project manager and to assurance | Audit | Repo |
-| 040 | The same records, kept by the hosting platform | Audit | Repo |
-| 042 | Every repository is public | Gate: organization settings | Repo |
-| 139 | This matrix | Audit | Plan |
-| 121 | The plan's section on reading the NPR outside NASA | Audit | NC-1: the project manager alone approves it |
-| 125 | This matrix | Audit | Plan |
-| 027 | (a), (d) The pull request that adds a direct dependency records what it is needed for and that it is maintained. (b) It has usage documentation. (c) Its license is on the repository's accepted list. (e) The product's tests exercise every use the product makes of it. (f) Every dependency is checked against reported vulnerabilities on every change and on a schedule | Gate: dependencies (c, f); tests and coverage (e). Review (a, b, d) | Repo. NC for (c): no intellectual property counsel is consulted |
-| 015 | None | | NC-3 |
-| 151 | None | | NC-3 |
-| 016 | Every issue carries a milestone, milestones are ordered, and an issue that depends on another links it. No dates | Gate: change control | NC-3 |
-| 046 | None | | NC-3 |
-| 020 | The plan's classification | Audit | Plan. NC-1: no second party concurs |
-| 176 | The version history of the plan and of this matrix | Audit | Plan |
-| 022 | The *Assurance by* column of this matrix | Audit | NC-2 |
-| 205 | The plan's classification | Audit | Plan. NC-1 |
+| 037 | Review at every pull request; audit at every release and every change to the plan | Audit | Met |
+| 039 | Every work product, verification result and review is on the pull request | 1, 5 to 8 Audit. 2 to 4 Review | Repo |
+| 040 | The same records, kept by the hosting platform | Audit | Repo. NC-16 |
+| 042 | Every repository is public | Gate: organization settings | Met |
+| 139 | This matrix | Audit | NC-19 |
+| 121 | The plan's section on reading the NPR outside NASA, and [Not adopted](#not-adopted) below | Audit | NC-1 |
+| 125 | This matrix | Audit | Met |
+| 027 | (a), (d) The pull request that adds a direct dependency records what it is needed for and that it is maintained. (b) It has usage documentation. (c) Its license is on the repository's accepted list. (e) The product's tests exercise every use the product makes of it. (f) Every dependency is checked against reported vulnerabilities on every change and on a schedule | Gate: dependencies (c, f); tests and coverage (e). Review (a, b, d) | Repo. NC-17 |
+| 015 | None | None | NC-3 |
+| 151 | None | None | NC-3 |
+| 016 | Every issue carries a milestone. No dates | Gate: change control, for the milestone | NC-3 |
+| 046 | None | None | NC-3 |
+| 020 | The plan's classification | Audit | Met. NC-1 |
+| 176 | The version history of the plan and of this matrix | Audit | Met. NC-12 |
+| 022 | The *Assurance* column of this matrix | Audit | NC-2 |
+| 205 | The plan's classification | Audit | NC-4 |
 | 206 | A generator's input is tracked beside its output, and CI reproduces the output from it | Gate: tests | Repo |
 | 147 | A component another repository consumes states its interface and its version | Review | Repo |
 
 ### Security
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 156 | The OSPS Baseline rows below; the dependencies gate for reused components | Gate, as the Baseline rows assign | Repo |
-| 154 | The threat model is kept in the repository's `SECURITY.md` or architecture document: assets, trust boundaries, each threat and its mitigation | Review. Audit | Repo |
-| 159 | Each mitigation in the threat model is a requirement with a test | Gate: requirements, tests | Repo |
-| 207 | The secure coding rule set is the security analysis gate's configuration | Gate: security analysis | Repo |
+| 156 | The OSPS Baseline rows below; the dependencies gate for reused components | As the Baseline rows assign | Repo |
+| 154 | The threat model is kept in the repository's `SECURITY.md` or architecture document: assets, trust boundaries, each threat and its mitigation | Review, of a change to it. Audit | Repo |
+| 157 | The threat model of a product with communications capabilities states how unauthorized access is prevented; each protection is a requirement with a test | Review. Audit | Repo |
+| 159 | Each mitigation in the threat model is a requirement with a test | 1 Gate: requirements, tests. 2 Review | Repo |
+| 207 | The secure coding rule set is the security analysis gate's configuration | Audit | Repo |
 | 185 | The security analysis gate | Gate: security analysis | Repo |
 
-| OSPS | Implementation | Assurance by | Status |
+| OSPS | Implementation | Assurance | Status |
 |---|---|---|---|
-| AC-01.01 | The organization requires two-factor authentication of its members | Gate: organization settings | Repo |
-| AC-02.01 | The organization's base permission is read | Gate: organization settings | Repo |
-| AC-03.01 | PROC-012 | Gate: change control | Repo |
-| AC-03.02 | PROC-013 | Gate: change control | Repo |
+| AC-01.01 | The organization's two-factor authentication requirement | Gate: organization settings | NC-5 |
+| AC-02.01 | The organization's base permission | Gate: organization settings | NC-6 |
+| AC-03.01 | PROC-012, default-branch pull requests | Gate: change control | Repo. NC-7 |
+| AC-03.02 | PROC-013, default-branch deletion | Gate: change control | Repo. NC-7 |
 | BR-01.01 | No value an outsider controls is expanded into a shell | Gate: workflow audit | Repo |
 | BR-01.03 | No job runs an outside contribution's code with access to a secret | Gate: workflow audit | Repo |
 | BR-03.01 | Every project channel is on the hosting platform, served over HTTPS | Audit | Repo |
 | BR-03.02 | Releases and images are served by the hosting platform over HTTPS | Audit | Repo |
-| BR-07.01 | The secret scan | Gate: secret scan | Repo |
+| BR-07.01 | Push protection refuses a push that carries a credential; the secret scan checks the change and its history | Gate: secret scan | Repo. NC-8 |
 | DO-01.01 | The README of a released product says how to install and use it | Review | Repo |
-| DO-02.01 | Issues are enabled, and the README points to them | Gate: repository content | Repo |
-| GV-02.01 | Issues are enabled | Gate: organization settings | Repo |
-| GV-03.01 | [`CONTRIBUTING.md`](CONTRIBUTING.md), served to every repository (PROC-020) | Gate: change control | Repo |
-| LE-02.01 | The repository's license is OSI-approved | Gate: repository content | Repo |
+| DO-02.01 | The README of a released product says how to report a defect | Gate: repository content | Repo |
+| GV-02.01 | Issues are enabled in every repository | Gate: organization settings | Met |
+| GV-03.01 | [`CONTRIBUTING.md`](CONTRIBUTING.md), served to every repository (PROC-020, organization contributing guide) | Gate: change control | Met |
+| LE-02.01 | The repository's license is OSI-approved | Gate: repository content | Repo. NC-9 |
 | LE-02.02 | The same license covers released assets | Gate: release | Repo |
-| LE-03.01 | `LICENSE` at the repository root | Gate: repository content | Repo |
+| LE-03.01 | `LICENSE` at the repository root | Gate: repository content | Repo. NC-9 |
 | LE-03.02 | The release carries the license | Gate: release | Repo |
-| QA-01.01 | Every repository is public | Gate: organization settings | Repo |
-| QA-01.02 | Version history, never rewritten on the default branch (PROC-014) | Gate: change control | Repo |
+| QA-01.01 | Every repository is public | Gate: organization settings | Met |
+| QA-01.02 | Version history, never rewritten on the default branch (PROC-014, default-branch force-push) | Gate: change control | Repo. NC-7 |
 | QA-02.01 | The package manager's manifest and lock | Gate: dependencies | Repo |
-| QA-04.01 | The organization's profile lists its repositories | Gate: repository content | Repo |
+| QA-04.01 | None | Audit | NC-11 |
 | QA-05.01 | No generated executable is tracked | Gate: repository content | Repo |
 | QA-05.02 | No unreviewable binary is tracked | Gate: repository content | Repo |
-| VM-02.01 | The organization's `SECURITY.md` names the security contact | Gate: repository content | Repo |
+| VM-02.01 | None for the organization; a repository's own `SECURITY.md` | Gate: repository content | Repo. NC-10 |
 
 ### Requirements
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
 | 052 | Every requirement links to the tests that verify it, and every test to its requirement. Every `bug` issue names the requirement it breaks | Gate: requirements | Repo |
-| 050 | Requirements are tracked, identified items in the repository. The project manager's merge approves them | Gate: requirements. Review, of each item against Appendix C. PM | Repo |
+| 050 | Requirements are tracked, identified items in the repository. The project manager's merge approves them | Gate: requirements. Review, of each item against the requirements standard. PM | Repo |
 | 053 | A requirement changes only by pull request. A change to one puts every item that traces to it back under review in the same pull request | Gate: requirements | Repo |
 | 054 | An inconsistency is fixed in the pull request that finds it, or filed as an issue | Review. Audit | Repo |
-| 055 | Each stakeholder need has tests that run the built product in its intended environment, or the closest one CI can run, as the test plan states | Gate: tests | Repo |
+| 055 | Each stakeholder need has tests that run the built product in its intended environment, as the test plan states | Gate: tests. Review, that the environment is the intended one | Repo |
 
 ### Implementation and test
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 061 | The coding standard for each language is named in the repository and enforced by an analyser | Gate: coding standard. Audit, that one is selected | Repo |
-| 135 | The coding standard, security analysis, coverage and complexity gates on every pull request | Gate: coding standard, security analysis, coverage, complexity | Repo |
+| 061 | The coding standard for each language is named in the repository and checked by an analyser | 1 Audit. 2 Gate: coding standard; Review, for a rule no analyser checks | Repo |
+| 135 | The coding standard, security analysis and coverage gates on every pull request | 1, 2, 4 Gate: coding standard, security analysis, coverage. 3 Review, of each disposition the dispositions gate lists. 7 Audit | Repo |
 | 062 | Every unit has tests | Gate: tests, coverage | Repo |
 | 186 | The test environment is defined in the repository and pinned. A test that passes only sometimes is a defect | Gate: tests | Repo |
 | 063 | Generated by the release workflow from the tag | Gate: release | Repo |
-| 065 | (a) A test plan in the repository. (b), (c) A test's procedure is its automated code. (d) The test report is the recorded result of the run, kept with each release | Gate: repository content (a); tests (b, c); release (d). Review (b, task 2): the tests cover the requirement, state pass and fail criteria, and include off-nominal and boundary conditions | Repo |
-| 066 | Every requirement has a test | Gate: requirements, tests | Repo |
-| 068 | Each test asserts its expected result, so the run's verdict is the evaluation. A failure is fixed or filed as a `bug` issue | Gate: tests | Repo |
-| 071 | A change to a requirement changes its tests in the same pull request | Gate: requirements | Repo |
-| 189 | Line and branch coverage of the whole suite on every pull request and with each release. Deactivated code is marked at the line with the configuration that runs it | Gate: coverage. Review, of each deactivated-code mark | Repo |
+| 065 | (a) A test plan in the repository. (b), (c) A test's procedure is its automated code. (d) The test report is the recorded result of the run and the release's authorization, kept with each release | a: Gate: repository content; Review, of its content. b: 1 Gate: requirements; 2 Review. c: Gate: tests; Audit. d: Gate: release | Repo |
+| 066 | Every requirement has a test at the level it is stated | 1 Gate: requirements, tests; Review, of the level | Repo |
+| 068 | Each test asserts its expected result, so the run's verdict is the evaluation. A failure is fixed or filed as a `bug` issue | 1 Gate: tests. 2 Audit | Repo |
+| 071 | A change to a requirement changes its tests in the same pull request | Gate: requirements, that the tests changed. Review, that they cover the requirement | Repo |
+| 189 | Line and branch coverage of the whole suite on every pull request and with each release | Gate: coverage, release. Review, of each disposition | Repo |
 
 ### Operation, maintenance and delivery
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 075 | A released product's README says how it is installed, operated and updated, and which releases are maintained. A retired repository is archived read-only, and its README says what replaces it | Review. Audit | Repo |
-| 077 | The release: tag, artifacts built by CI from the tag, their digests and build provenance, version description, test report | Gate: release | Repo |
-| 194 | The release gate checks the milestone's issues and the gates' results on the tagged commit. The project manager authorizes the release | Gate: release. PM | Repo |
-| 195 | A fix is a change like any other | Gate: all. Audit | Repo |
-| 196 | The repository and its releases on the hosting platform, never deleted | Audit | Repo |
+| 075 | A released product's README says how it is installed, operated and updated, and which releases are maintained. A retired repository is archived read-only, and its README says what replaces it | 1 Review. 2 Audit | Repo |
+| 077 | The release: tag, artifacts built by CI from the tag, their digests and build provenance, version description, test report | 1 Gate: release. 2 Audit | Repo |
+| 194 | The release gate checks the milestone's issues and the gates' results on the tagged commit. An audit signs the release off. The project manager authorizes it | 1 to 5 Gate: release. 6 Audit. PM | Repo. NC-2 |
+| 195 | A fix is a change like any other | Audit | Repo |
+| 196 | The repository and its releases on the hosting platform, never deleted | Audit | Repo. NC-12 |
 
 ### Configuration management
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 079 | The plan's configuration management requirements, with [`PROCESS.md`](PROCESS.md) | Audit | Plan |
-| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | Gate: change control | Repo |
-| 081 | Source, tests and their data, requirements, documents and CI configuration are tracked; every tool and dependency is pinned in a lock. A version is a commit | Gate: dependencies. Audit | Repo |
-| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges. A release tag is created once and never moved | Gate: change control. PM. Audit | Repo. NC-1 |
-| 083 | Version history, issues, pull requests, check runs and releases; none rewritten or deleted | Gate: change control | Repo |
+| 079 | The plan's configuration management requirements, with [`PROCESS.md`](PROCESS.md) | Audit | Met |
+| 080 | Issue, branch and pull request, as [`PROCESS.md`](PROCESS.md) states | 1 Review. 2, 3 Gate: change control, tests | Repo |
+| 081 | Source, tests and their data, requirements, documents and CI configuration are tracked; every tool and dependency is pinned in a lock. A version is a commit | Gate: dependencies. Audit | Repo. NC-14 |
+| 082 | An author changes a working branch freely. The default branch changes only by a pull request that passes every gate and that the project manager merges. A release tag is created once and never moved | 1 Review, of every change. 2 Audit. PM | Repo. NC-1, NC-7 |
+| 083 | Version history, issues, pull requests, check runs and releases | Audit | Repo. NC-12 |
 | 084 | The release gate: the artifacts are built from the tagged commit, and their digests and provenance match | Gate: release | Repo |
-| 085 | Releases are made only by the release workflow, from a tag | Gate: release. Audit | Repo |
-| 201 | Every defect is a `bug` issue, open until its fix merges. One accepted without a fix is closed with the project manager's stated reason | Gate: requirements. Audit | Repo |
+| 085 | Releases are made only by the release workflow, from a tag | 1 Gate: release. 2 Audit | Repo |
+| 201 | Every defect is a `bug` issue, open until its fix merges. One accepted without a fix is closed with the project manager's stated reason | 1 Audit. 2 Review, of each disposition; Audit | Repo |
 
 ### Peer review
 
-| SWE | Implementation | Assurance by | Status |
+| SWE | Implementation | Assurance | Status |
 |---|---|---|---|
-| 087 | Every pull request is reviewed by an agent in a context separate from its author's | Review. Audit | Repo. NC-2 |
-| 088 | The checklist and criteria above. The review's record names the reviewer and the inputs it was given | Review. Audit | Repo. NC-2 |
+| 087 | Every pull request is reviewed by an agent in a context separate from its author's | 1, 2 Audit. 3 Review, of a change to the plan | Repo. NC-2 |
+| 088 | The plan's checklists and criteria. The review's record names the reviewer and the inputs it was given | 1, 2 Review. 3 Audit | Repo. NC-2, NC-14, NC-15 |
 
-## Audits
+## Not adopted
 
-- An audit is performed by an agent that took no part in the practice audited, when the plan
-  changes, before each release, and at least once every two years in every repository.
-- It reads each row's evidence in the repository. Each shortfall is an issue there, labelled
-  `process` for a missing gate, document or record, and `bug` for a defect in a product.
-- A shortfall does not block a change that neither touches it nor worsens it.
+Requirements NPR 7150.2D Appendix C marks for Class D that the plan does not apply, with the
+justification (Appendix C, C.3).
+
+| SWE | Requirement | Justification | Risk accepted |
+|---|---|---|---|
+| 174 | Submit planning parameters to a Center measurement repository | No such repository exists outside NASA | None: the requirement serves NASA's own estimation |
+| 148 | Contribute reuse candidates to the NASA software catalog | The catalog is NASA's. Every repository is public instead | None |
+| 023 | Safety-critical software requirements of NASA-STD-8739.8 | No software is safety-critical | NC-4: the determination has no hazard analysis behind it |
+| 134 | Safety-critical design conditions (a) to (l) | As SWE-023 | As SWE-023 |
+| 219 | Full code coverage of safety-critical components | As SWE-023 | As SWE-023 |
+| 220 | Cyclomatic complexity of 15 or lower for safety-critical components | As SWE-023. The plan's COD-4 uses the value as a threshold for attention | As SWE-023 |
+| 192 | Test the requirements that trace to a hazard | No hazard is identified | As SWE-023 |
