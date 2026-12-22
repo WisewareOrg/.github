@@ -27,7 +27,7 @@ record. That record is the input to the next step and the thing the result is ch
 | Tier | A level at which tests run |
 | Kind of test | What a test looks for, such as function, load or security |
 | Check | Anything automation runs against a change and that passes or fails: a test, or an analysis of the code or the repository |
-| Defect | Behaviour of the product that contradicts an accepted requirement, or that is wrong and that no requirement covers |
+| Defect | Behaviour of the product that contradicts an accepted requirement, or that is wrong and that no requirement covers; or a repository's shortfall against this plan |
 
 ## The order of work
 
@@ -123,7 +123,7 @@ Architecture Decisions"; NASA/SP-2016-6105 Rev 2 §6.8. Organization decisions: 
 
 - **TST-1.** Every requirement is verified by test. Analysis, inspection and demonstration are not
   used, because a test runs unattended on every change and the others do not.
-- **TST-2.** A test is fixed to what it verifies. When a system test and its requirement disagree,
+- **TST-2.** A test is fixed to what it verifies. When a test and the requirement it verifies disagree,
   the test is wrong, or the requirement is changed first under ORD-3.
 
 ### Tiers
@@ -171,7 +171,7 @@ Every repository uses these four tiers, by these names.
 - **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
   it was checked. It is measured by line, and by branch where the language's tools measure
   branches.
-- **TST-15.** Code that no test reaches fails the change. It means one of two things. Something
+- **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of two things. Something
   was overbuilt, and the code is removed. Or something was underspecified, and the missing case is
   added to the requirement or the test cases before the code stays. Code that runs in only one
   configuration is reached by running the tests in that configuration.
@@ -224,10 +224,11 @@ Organization decision: REV-4.
 ## Defects
 
 - **DEF-1.** A defect is recorded as a `bug` issue that says which it is: the product contradicts
-  an accepted requirement, or the product is wrong and no requirement covers it.
+  an accepted requirement, the product is wrong and no requirement covers it, or the repository
+  falls short of this plan.
 - **DEF-2.** The fix adds the test case and the test that would have caught the defect, at the
-  lowest tier that shows it. Where the requirement was
-  missing, the fix writes the requirement first.
+  lowest tier that shows it, where a test can show it. Where the requirement was missing, the fix
+  writes the requirement first.
 - **DEF-3.** There are no severity levels. Where a defect is serious enough, the process that let
   it through is reviewed and this plan is changed.
 
@@ -236,8 +237,8 @@ levels, where §5.5.2 (SWE-202) asks for them.
 
 ## Change control
 
-How a change is proposed, named and brought to the default branch. Each requirement names the
-check that enforces it. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take part.
+How a change is proposed, named and brought to the default branch. Each process requirement names
+the check that enforces it. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to take part.
 
 ### Branches, tickets and pull requests
 
