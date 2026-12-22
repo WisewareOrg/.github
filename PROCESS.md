@@ -143,9 +143,11 @@ Every repository uses these four tiers, by these names.
 - **TST-4.** Each fact is proven once, at the lowest tier that can show it.
 - **TST-5.** There is no acceptance tier. Acceptance is the product in use by the person it was
   built for. It has no test cases and no trace.
-- **TST-6.** `docs/TESTING.md` says what each tier covers in that repository.
-- **TST-7.** Every check, including every test of every tier, is run by automation on the revision
-  to be accepted, and a change is accepted only when all of them pass.
+- **TST-6.** `docs/TESTING.md` says what each tier covers in that repository, and when each of
+  its tests runs: on a change, when the change is merged, or before a release.
+- **TST-7.** Every check is run by automation. A change is merged only when every check due by
+  then has passed on it. A release is cut only from a revision on which every check, including
+  every test of every tier, has passed.
 
 ### Test cases
 
@@ -186,7 +188,7 @@ ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b ta
 Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
 Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
 TST-1's exclusion of the other three methods, the four tier names and what each is verified
-against, TST-5, TST-7's requirement that every tier pass, TST-15 as a gate, and TST-16.
+against, TST-5, TST-7, TST-15 as a gate, and TST-16.
 
 ## Code
 
@@ -376,7 +378,7 @@ projects with more maintainers and users.
 ## Release
 
 - **REL-1.** A release is built by automation from a tagged revision of the default branch on
-  which every test passed.
+  which every check passed (TST-7).
 - **REL-2.** A release has a Semantic Versioning identifier and a description of what changed and
   what defects are known.
 
