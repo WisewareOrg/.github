@@ -20,10 +20,10 @@ record. That record is the input to the next step and the thing the result is ch
 | Need | What a user wants of the product, and why |
 | Requirement | One thing the product shall do so that a need is met |
 | Process requirement | One thing a repository or a change shall meet. The PROC items under Change control are process requirements, and a check enforces each |
-| Verification item | One test case that shows a requirement is met |
+| Verification item | A test case that shows a requirement is met |
 | Requirements tree | The needs, requirements and verification items of a product, with the trace between them |
 | Design | The parts of a product, what each is responsible for, and how they connect |
-| Test case | The inputs, the conditions and the expected result of one test |
+| Test case | For one objective: the conditions, the inputs and the expected results. It says what is shown, not how the test is carried out |
 | Tier | A level at which tests run |
 | Kind of test | What a test looks for, such as function, load or security |
 | Check | Anything automation runs against a change and that passes or fails: a test, or an analysis of the code or the repository |
@@ -43,7 +43,8 @@ record. That record is the input to the next step and the thing the result is ch
 
 - **ORD-1.** A step starts from the record of the step before it.
 - **ORD-2.** The needs and requirements a change adds or alters are reviewed and accepted before
-  design or code proceeds against them.
+  design or code proceeds against them. An item is accepted when its status in the tree says so
+  and it carries the record of its review.
 - **ORD-3.** A change to behaviour a requirement states changes the requirement first, then the
   test cases, then the tests, then the code.
 - **ORD-4.** Code is written only to make a failing test pass, and only as much as that takes.
@@ -151,8 +152,9 @@ Every repository uses these four tiers, by these names.
 
 ### Test cases
 
-- **TST-8.** A verification item is a test case: the inputs, the conditions and the expected
-  result.
+- **TST-8.** A verification item is a test case, written as what is given, what is applied and
+  what is observed, over classes of input. A requirement has one or more. Each item points at the
+  tests that carry it out, and how they do so is the tests' own.
 - **TST-9.** The test cases for a requirement are derived from the requirement and written before
   the code. They cover its normal range, both sides of each boundary of every quantity it states, and
   its off-nominal conditions: invalid input and the failure of what it depends on. The test cases
