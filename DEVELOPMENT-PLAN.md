@@ -458,9 +458,10 @@ requirements" (§3.1.23).
 ### 5.4 Characteristics of an item
 
 - Each requirement is necessary, appropriate, unambiguous, complete, singular, feasible, verifiable,
-  correct and conforming (ISO/IEC/IEEE 29148:2018 §5.2.5, *Characteristics of individual
-  requirements*, title only). It answers the six validation questions
-  of NASA/SP-2016-6105 Rev 2 §4.2.1.2.4 and passes the checklist of its Appendix C.
+  correct and conforming (organization policy, after ISO/IEC/IEEE 29148:2018 §5.2.5,
+  *Characteristics of individual requirements*, title only; NASA/SP-2016-6105 Rev 2 Appendix C).
+  It answers the six validation questions of NASA/SP-2016-6105 Rev 2 §4.2.1.2.4 and passes the
+  checklist of its Appendix C.
 - It is one *shall* statement and one obligation, in a complete sentence with one subject and one
   predicate. It is not a list of obligations joined by "and", and its header does not list them
   (NASA/SP-2016-6105 Rev 2 §4.2.1.2.3: "a single 'shall' per statement"; Appendix C.4, Clarity).
@@ -487,8 +488,8 @@ requirements" (§3.1.23).
 ### 5.5 Characteristics of the set
 
 - The items of each tier, read together, are complete, consistent, feasible, comprehensible and
-  able to be validated (ISO/IEC/IEEE 29148:2018 §5.2.6, *Characteristics of a set of requirements*,
-  title only; NASA/SP-2016-6105 Rev 2 Appendix C.4).
+  able to be validated (organization policy, after ISO/IEC/IEEE 29148:2018 §5.2.6,
+  *Characteristics of a set of requirements*, title only; NASA/SP-2016-6105 Rev 2 Appendix C.4).
 - The decomposition has no holes. Every clause of a parent is discharged by a child, including the
   parent's failure paths, its boundaries and every figure it states. Every child discharges a
   clause that can be pointed to in its parent's text, not merely its topic (NASA/SP-2016-6105 Rev 2
@@ -1268,14 +1269,15 @@ Test environments:
 ### 8.11 Verification record and completion
 
 - The record of verification is the result of the automated test run against an identified commit,
-  kept with the change. A passing check on that commit, with the test code at that commit, shows
-  which tests ran and that each passed; a result that only a CI log holds (a skipped test, a run on
-  a cadence, the seeded run of [section 8.10](#810-mocks-test-code-and-test-environments)) is copied
-  into the pull request or the issue, because a CI log is not kept (organization policy). It shows
-  which tests ran, against which version of the product and of its requirements, and whether each
-  passed or failed (NASA/SP-2016-6105 Rev 2 §5.3.1.2.3, contents of the verification report;
-  NASA-HDBK-2203 topic 5.08 §1 item 9.4). Where it is kept is [section
-  11.5](#115-status-accounting)'s. No other record of verification is written (organization policy).
+  kept with the change. A passing check on that commit, with the test code and the check's
+  configuration at that commit, shows which tests ran and that each passed; a result that only a CI
+  log holds (a skipped test, a run on a cadence, the seeded run of [section
+  8.10](#810-mocks-test-code-and-test-environments)) is copied into the pull request or the issue,
+  because a CI log is not kept (organization policy). It shows which tests ran, against which
+  version of the product and of its requirements, and whether each passed or failed
+  (NASA/SP-2016-6105 Rev 2 §5.3.1.2.3, contents of the verification report; NASA-HDBK-2203 topic
+  5.08 §1 item 9.4). Where it is kept is [section 11.5](#115-status-accounting)'s. No other record
+  of verification is written (organization policy).
 - Verification of a change is complete when three things hold: every requirement it adds or alters
   has passing test cases that trace to it, every structural coverage gap it introduces is resolved
   ([section 8.7](#87-coverage)), and no discrepancy remains open (NASA/SP-2016-6105 Rev 2 §5.3.1.3,
@@ -1848,11 +1850,12 @@ NASA-HDBK-2203 topic 5.08 §3.18, §3.22). Every document is written by a contri
 - **Review.** The independent review ([section 10](#10-reviews)) judges the change against the rules
   that apply at its reach, citing the clause behind each finding, and each finding's resolution is
   recorded on the pull request ([section 10.4](#104-findings-and-their-resolution)).
-- **Approvals.** Each owner approval this plan requires before a step (a design, a need, a
-  release, an act that cannot be undone, an accepted discrepancy or an escalated finding) is
-  recorded by the owner on the issue or pull request it approves, before the step it allows; an
-  approval given anywhere else is not evidence. The merge of a pull request records the owner's
-  approval of that merge only (NASA-STD-8739.8B §3, definition of *Approve*; organization policy).
+- **Approvals.** Each owner approval this plan requires before a step (a design, a need, a release,
+  an act that cannot be undone, an accepted discrepancy or an escalated finding) is recorded by the
+  owner on the issue or pull request it approves, before the step it allows; an approval given
+  anywhere else is not evidence. The merge of a pull request records the owner's approval of the
+  change it merges, and of no step taken before it (NASA-STD-8739.8B §3, definition of *Approve*;
+  organization policy).
 - **Independence.** A review's record names the inputs its reviewer was given, and a change's
   record names the contributor that wrote its code and the one that wrote its tests, so that the
   independence [section 2.4](#24-independence) requires can be read from the record (organization
@@ -1995,6 +1998,9 @@ From NASA-HDBK-2203 topic 5.08's content:
 - §3.5, work breakdown, budgets, staffing, software size and schedules, and §3.14, scheduling,
   earned value and cost reporting: one owner and no budget; work is tracked as issues and milestones
   ([section 4.3](#43-milestones-and-tracking)).
+- §3.6, management of quality characteristics as a separate process: each quality a product needs is
+  a requirement with its measurable criterion ([section 5.3](#53-what-is-and-is-not-a-requirement)),
+  verified by test ([section 8](#8-verification)); no quality is tracked outside the requirements.
 - §3.8, subcontractor management, and §3.9, project involvement in work done elsewhere: no work is
   contracted out. Third-party components are sections [7](#7-implementation) and
   [13.2](#132-dependencies-and-supply-chain).
@@ -2006,9 +2012,6 @@ From NASA-HDBK-2203 topic 5.08's content:
   13.4](#134-vulnerability-reporting-and-handling)).
 - §3.15, training and training records: a contributor is given the governing documents, and
   competence is shown by work that passes its checks and review.
-- §3.6, management of quality characteristics as a separate process: each quality a product needs is
-  a requirement with its measurable criterion ([section 5.3](#53-what-is-and-is-not-a-requirement)),
-  verified by test ([section 8](#8-verification)); no quality is tracked outside the requirements.
 - §3.21, a measurement programme: checks report what they measure ([section 8](#8-verification)); no
   metrics are collected for their own sake.
 
