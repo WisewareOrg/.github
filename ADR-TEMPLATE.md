@@ -121,7 +121,7 @@ subject another document states (the development plan, a requirement, a README) 
 - An ADR written to an earlier template is moved into this shape in one rev, whose *Revisions* line
   says the decision is unchanged. It is the one rev that is not a re-decision.
 - Where a repository runs wise-ci's
-  [`adrs`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/adrs), it holds the file
+  [`adrs`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/adrs) check, it holds the file
   names, the index, the rev pins and the one-rev-per-release rule. The rest of this document is the
   author's and the reviewer's to hold.
 

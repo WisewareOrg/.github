@@ -11,6 +11,14 @@ rulesets:
           - "~DEFAULT_BRANCH"
         exclude: []
     bypass_actors: []
+    rules:
+      - type: required_status_checks
+        parameters:
+          required_status_checks:
+            # wise-ci: PROC-001, PROC-003, PROC-004, PROC-005, PROC-006, PROC-007, PROC-008,
+            # PROC-009, PROC-010, PROC-011
+            - context: wise-ci
+              integration_id: 15368
 
   - name: pull-request
     target: branch

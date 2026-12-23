@@ -274,7 +274,7 @@ underscores.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-003 — Open issue
 
@@ -282,7 +282,7 @@ A branch's number shall name an open issue — not a pull request — in the sam
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-004 — Type label
 
@@ -291,7 +291,7 @@ the branch's type. Labels outside the ticket types are permitted.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-005 — Milestone
 
@@ -299,7 +299,7 @@ The branch's issue shall carry an open milestone.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-006 — Development link
 
@@ -308,7 +308,7 @@ field. Other linked issues are permitted.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-007 — Default-branch parent
 
@@ -317,7 +317,7 @@ issue.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-008 — Integration-branch parent
 
@@ -327,7 +327,7 @@ branch's issue.
 A pull request whose head branch is the default branch or begins with `renovate/` or
 `dependabot/` is exempt.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 #### PROC-009 — Pull-request title
 
@@ -335,13 +335,13 @@ A pull-request title shall be a Conventional Commits subject (`type: subject` or
 subject`, per `@commitlint/config-conventional`), and shall not be a `fixup!`, `squash!` or merge
 subject. A pull request whose head branch begins with `dependabot/` is exempt.
 
-Enforced by: [pr_title](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/pr_title)
+Enforced by: wise-ci's [`pr_title`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/pr_title) check
 
 #### PROC-010 — Ticket types
 
 The ticket types are `task`, `bug`, `design` and `process`.
 
-Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch)
+Enforced by: wise-ci's [`branch`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/branch) check
 
 ### Repository settings
 
@@ -350,25 +350,25 @@ Enforced by: [branch](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/b
 Each repository's settings shall meet at least those stated in
 [`repository-floor.yml`](repository-floor.yml).
 
-Enforced by: [repo_floor](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor)
+Enforced by: wise-ci's [`repo_floor`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor) check
 
 #### PROC-012 — Default-branch pull requests
 
 Changes shall reach the default branch only by pull request.
 
-Enforced by: [repo_floor](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor)
+Enforced by: wise-ci's [`repo_floor`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor) check
 
 #### PROC-013 — Default-branch deletion
 
 The default branch shall not be deleted.
 
-Enforced by: [repo_floor](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor)
+Enforced by: wise-ci's [`repo_floor`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor) check
 
 #### PROC-014 — Default-branch force-push
 
 The default branch shall not be force-pushed.
 
-Enforced by: [repo_floor](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor)
+Enforced by: wise-ci's [`repo_floor`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor) check
 
 ### Repository contents
 
@@ -378,7 +378,7 @@ A repository other than WisewareOrg/.github shall carry no contributing guide of
 named `CONTRIBUTING`, with any extension and in any letter case, at its root or in `docs/` or
 `.github/`. GitHub then serves [`CONTRIBUTING.md`](CONTRIBUTING.md) from this repository to it.
 
-Enforced by: [repo_floor](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor)
+Enforced by: wise-ci's [`repo_floor`](https://github.com/WisewareOrg/wise-ci/tree/main/wise_ci/repo_floor) check
 
 Source: NPR 7150.2D §5.1 (configuration management); Conventional Commits 1.0.0. Organization
 decisions: the process requirements themselves.
