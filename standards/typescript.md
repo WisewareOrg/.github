@@ -104,6 +104,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
     { selector: ['classMethod', 'classProperty', 'accessor'], modifiers: ['override'], format: null, custom: ascii },
     { selector: 'classProperty', modifiers: ['static', 'readonly'], format: ['strictCamelCase', 'UPPER_CASE'], custom: ascii },
     { selector: 'enumMember', format: ['UPPER_CASE'], custom: ascii },
+    { selector: ['objectLiteralProperty', 'typeProperty'], format: ['strictCamelCase', 'snake_case'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
     { selector: ['class', 'typeAlias', 'enum'], format: ['StrictPascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
     { selector: 'typeParameter', format: ['PascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
     { selector: 'interface', format: ['StrictPascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid',
@@ -118,6 +119,13 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
   identifier type, acronyms as whole words, ASCII only, no `_` affix but on an unused parameter,
   `CONSTANT_CASE` only for module-level constants, static readonly fields and enum values, no `I`
   prefix on an interface, and an alias, an override or a quoted name keeping the name it was given.
+  A property key of an object literal or a type may also be `snake_case`: the guide has casing apply
+  at a member's original declaration, "unless an external contract requires otherwise", and a key
+  of a configuration schema the backend serves is such a contract. The guide does not state this
+  for a key written out in a literal or a type of one's own, and no option can tell a key that
+  names a schema field from any other property without a per-repository list, so this is a
+  departure from the guide: every object-literal and type property key may be `snake_case`, and
+  `strictCamelCase` still applies to every other name.
 - **TS-10.** No tool decides these parts of the guide, and review holds them: names that carry
   meaning (descriptive, unabbreviated, `$` only by a framework's convention); a value created more
   than once at runtime named in `lowerCamelCase`; a test's name, which is a string; namespace
