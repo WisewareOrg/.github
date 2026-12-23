@@ -57,7 +57,7 @@ leaves annotation optional; PY-6; PY-7's postfix; PY-10; the `env` form of the s
 | PY-4 | ty | `ty check`, default rules; `[terminal] error-on-warning = true`; `[analysis] respect-type-ignore-comments = false`; `[rules]` `unused-ignore-comment` and `blanket-ignore-comment` at `error`. A record is `# ty: ignore[<rule>]` |
 | PY-5 | ruff, linter | `lint.select` holds `S`; `lint.ignore = ["E501", "S101", "S603", "S607"]` |
 | PY-5 | CodeQL | The Python analysis, in every repository that holds Python |
-| PY-5 | pip-audit | Run against every tracked `uv.lock`; any vulnerability fails |
+| PY-5 | pip-audit | Run against every tracked `uv.lock`, with PyPI's advisory service (`-s pypi`); any vulnerability fails |
 | LANG-6 | ruff, linter | `lint.select` holds `C901`; `lint.mccabe.max-complexity = 15` |
 | COD-3 | ruff, linter | `lint.select` holds `PGH004`, so a `# noqa` names its rule, and `RUF100`, so a `# noqa` that suppresses nothing fails |
 | PY-6 | uv | Each project's `uv.lock` is committed at its workspace root and current with its `pyproject.toml` (`uv lock --check`); a tracked `uv.lock` that belongs to no project fails. No tracked recipe, workflow step, Dockerfile `RUN` line or script changes the lock: `uv lock` without `--check`, `uv add`, `uv remove`, and any uv command with `--upgrade`, `-U`, `--upgrade-package` or `-P` fail |

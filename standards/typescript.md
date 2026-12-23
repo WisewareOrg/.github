@@ -25,7 +25,8 @@ from the published rule sets of the tools.
   leaves off: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`,
   `noFallthroughCasesInSwitch`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
   `noUnusedLocals` and `noUnusedParameters`, with `allowUnreachableCode` and `allowUnusedLabels`
-  set to `false`.
+  set to `false`, and the type annotations the guide's "Exported API" and "Return types" require of
+  an exported declaration, which the compiler checks with `declaration` and `isolatedDeclarations`.
 - **TS-4, lint.** Code passes the lint rule sets named above, which use type information.
 - **TS-5, doc comments.** Every exported name in a TypeScript file has a JSDoc comment. The
   comment gives no types: the signature holds them. A Svelte component has a `@component` comment.
@@ -33,12 +34,17 @@ from the published rule sets of the tools.
   with a known vulnerability fails (the plan's SEC-2).
 - **TS-7, dependencies.** Every dependency is an exact version in a committed lock file, and every
   install uses the lock as committed.
-- **TS-8, tests.** Tests are run by Vitest, and coverage is measured by line and by branch.
+- **TS-8, tests.** Tests are run by Vitest, and coverage is measured by line and by branch. A test
+  file is named `*.test.ts` or `*.spec.ts` (LANG-9).
 - **TS-9, compiler versions.** Types are checked with the latest stable TypeScript. The linter and
   the Svelte checker run on the latest TypeScript they support. Both versions are pinned.
 
 Source: the Google TypeScript Style Guide, which says that type annotations in JSDoc are redundant
-in TypeScript source, and, under "Exports", "Do not use default exports"; the TypeScript
+in TypeScript source; under "Exports", "Do not use default exports"; under "Export visibility",
+"A type that appears in the exported API counts as used outside of the module and should itself be
+exported"; and under "Exported API", that a module's exported API "must have the explicit type
+annotations that TypeScript's `isolatedDeclarations` compiler option requires, whether or not the
+option is enabled"; the TypeScript
 configuration reference, which says `strict` is on by default since TypeScript 6.0 and lists the
 checks in TS-3 as off by default; typescript-eslint, which says its rule sets enable no formatting
 rules. Organization decisions: a line of 120 characters, where the guide's column limit is 80;
@@ -57,15 +63,16 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-1, TS-4 | ESLint with typescript-eslint | `recommended`, `strict-type-checked` and `stylistic-type-checked`; `@typescript-eslint/array-type` set to `array-simple`, as the guide writes arrays; `--max-warnings 0` |
 | TS-1, TS-4 | eslint-plugin-svelte | `recommended` |
 | TS-1 | ESLint | `no-restricted-exports` with `restrictDefaultExports` all `true` on `*.ts`, `*.mts` and `*.cts`, except `*.config.ts`, `*.config.mts` and `*.config.cts` |
-| TS-1 | ESLint | `no-restricted-syntax` failing a mutable export (`export let`, `export var`), a `#private` member and a `const enum`; `no-var`, `prefer-const`, `one-var: never`, `no-object-constructor`, `guard-for-in`, `func-style: declaration` with arrow functions allowed, `no-invalid-this`, `prefer-rest-params`, `prefer-spread`, `no-multi-str`, `no-implicit-coercion`, `eqeqeq`, `default-case`, `default-case-last`, `no-fallthrough`, `no-empty`, `no-new-wrappers`, `no-debugger`, `no-eval`, `no-new-func`, `no-with`, `no-extend-native`, `camelcase`, `curly: multi-line`, `radix`, `prefer-arrow-callback` |
-| TS-1 | typescript-eslint | `no-array-constructor`, `only-throw-error`, `explicit-member-accessibility` with `no-public`, `parameter-properties` with `class-property`, `no-extraneous-class`, `no-namespace`, `no-useless-constructor`, `consistent-type-definitions: interface`, `no-inferrable-types`, `no-explicit-any`, `consistent-type-assertions` with object-literal assertions `never`, `ban-ts-comment` for `@ts-ignore`, `@ts-expect-error` and `@ts-nocheck`, `no-unnecessary-type-parameters` |
+| TS-1 | ESLint | `no-restricted-syntax` failing a mutable export (`export let`, `export var`), a `#private` member and a `const enum`; `no-var`, `prefer-const`, `one-var: never`, `no-object-constructor`, `guard-for-in`, `func-style: declaration` with arrow functions allowed, `no-invalid-this`, `prefer-rest-params`, `prefer-spread`, `no-multi-str`, `no-implicit-coercion`, `eqeqeq`, `default-case`, `default-case-last`, `no-fallthrough`, `no-empty`, `no-new-wrappers`, `no-debugger`, `no-eval`, `no-new-func`, `no-with`, `no-extend-native`, `curly: multi-line`, `radix`, `prefer-arrow-callback` |
+| TS-1 | typescript-eslint | `naming-convention` with the options below; `no-array-constructor`, `only-throw-error`, `explicit-member-accessibility` with `no-public`, `parameter-properties` with `class-property`, `no-extraneous-class`, `no-namespace`, `no-useless-constructor`, `consistent-type-definitions: interface`, `no-inferrable-types`, `no-explicit-any`, `consistent-type-assertions` with object-literal assertions `never`, `ban-ts-comment` for `@ts-ignore`, `@ts-expect-error` and `@ts-nocheck`, `no-unnecessary-type-parameters` |
 | TS-1 | eslint-plugin-unicorn | `no-array-callback-reference`, `number-literal-case` |
-| TS-1 | eslint-plugin-jsdoc | `check-tag-names` with `@implements`, `@enum`, `@private`, `@protected`, `@public` and `@override` refused |
-| TS-1 | knip | An export that nothing outside its module imports fails; each repository's entry points come from its framework's knip plugin |
+| TS-1 | eslint-plugin-jsdoc | `check-tag-names` with `@implements`, `@enum`, `@private`, `@protected`, `@public` and `@override` refused; `no-restricted-syntax` failing a `@public`, `@beta` or `@alias` tag, which knip never reports |
+| TS-1 | A rule of wise-ci's own, in ESLint | A type named in an exported declaration's signature, declared in the same file and not exported, fails (the guide's "Export visibility") |
+| TS-1 | knip | `--include exports,nsExports,types,nsTypes`, with no configuration of its own, so its framework plugins read each project's entry points; an export or type in a tracked file that no other module uses fails |
 | TS-4 | svelte-check | `--fail-on-warnings` |
 | TS-2 | Prettier with prettier-plugin-svelte | `prettier --check`; `printWidth: 120`, `singleQuote: true`, `semi: true`, `useTabs: false`, `tabWidth: 2`, `endOfLine: 'lf'`; no `.editorconfig` or ignore file read |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
-| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names and each member of `strict` set |
+| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names, each member of `strict` set, `declaration` and `isolatedDeclarations`; a TS9037 finding in a `*.config.ts`, `*.config.mts` or `*.config.cts` file is discarded, as TS-1 excepts that file's default export. svelte-check reads the same options |
 | TS-5 | eslint-plugin-jsdoc | `jsdoc/require-jsdoc` with `publicOnly: true`, `require` for function declarations, arrow functions, function expressions and classes, and `contexts` for interfaces, type aliases, enums, exported variables and `declare function`; `jsdoc/no-types`. A name exported only through an export list (`export { v }`) is held by wise-ci's own ESLint rule |
 | TS-5 | ESLint | `no-restricted-syntax` on `*.svelte`: a component without a `<!-- @component` comment fails |
 | TS-6 | eslint-plugin-no-unsanitized | `no-unsanitized/method` and `no-unsanitized/property` |
@@ -78,15 +85,47 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; every tier but the system tier in one run, over the repository's own tracked source; a line or branch no measured test reaches fails, read from the run's report, with no threshold |
 | LANG-5 | ESLint | `no-warning-comments` with the terms `istanbul ignore`, `v8 ignore` and `c8 ignore` at the comment's start: a coverage-ignore comment fails, since istanbul has no switch to turn its markers off |
 
+- **TS-1's naming options.** `@typescript-eslint/naming-convention`, as shipped:
+
+  ```js
+  const ascii = { regex: '^[A-Za-z0-9_$]*$', match: true };
+
+  '@typescript-eslint/naming-convention': [
+    'error',
+    { selector: 'default', format: ['strictCamelCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
+    { selector: 'variable', modifiers: ['const', 'global'], format: ['strictCamelCase', 'UPPER_CASE'], custom: ascii },
+    { selector: 'variable', modifiers: ['destructured'], format: null, custom: ascii },
+    { selector: 'variable', modifiers: ['destructured', 'const', 'global'], format: null, custom: ascii },
+    { selector: 'parameter', modifiers: ['unused'], format: ['strictCamelCase'], leadingUnderscore: 'allow', custom: ascii },
+    { selector: 'parameter', modifiers: ['destructured'], format: null, custom: ascii },
+    { selector: ['property', 'method', 'accessor'], modifiers: ['requiresQuotes'], format: null },
+    { selector: ['classMethod', 'classProperty', 'accessor'], modifiers: ['override'], format: null, custom: ascii },
+    { selector: 'classProperty', modifiers: ['static', 'readonly'], format: ['strictCamelCase', 'UPPER_CASE'], custom: ascii },
+    { selector: 'enumMember', format: ['UPPER_CASE'], custom: ascii },
+    { selector: ['class', 'typeAlias', 'enum'], format: ['StrictPascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
+    { selector: 'typeParameter', format: ['PascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
+    { selector: 'interface', format: ['StrictPascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid',
+      custom: { regex: '^I[A-Z][a-z0-9]|[^A-Za-z0-9_$]', match: false } },
+    { selector: 'import', format: null, custom: ascii },
+    { selector: 'import', modifiers: ['namespace'], format: ['strictCamelCase'], custom: ascii,
+      filter: { regex: '^(\\$|THREE)$', match: false } },
+  ]
+  ```
+
+  Each row follows a rule under the guide's "Naming": `lowerCamelCase` and `UpperCamelCase` by
+  identifier type, acronyms as whole words, ASCII only, no `_` affix but on an unused parameter,
+  `CONSTANT_CASE` only for module-level constants, static readonly fields and enum values, no `I`
+  prefix on an interface, and an alias, an override or a quoted name keeping the name it was given.
 - **TS-10.** No tool decides these parts of the guide, and review holds them: names that carry
-  meaning (descriptive, unabbreviated, `$` only by a framework's convention); namespace against
-  named imports, when to rename an import, and how far a relative import climbs; destructuring,
-  spread and computed property styles; arrow functions as properties and event-handler idioms;
-  parameter initializers free of side effects; focused `try` blocks; which decorators are
-  allowed; tuples, mapped and conditional types, and index signatures against `Map` and `Set`;
-  `nullable` type aliases; JSDoc against `//` for implementation notes, Markdown in JSDoc, and
-  whether a comment adds information; parameter-name comments. They are judgements, or rest on a
-  value the guide does not give. Looked for: every rule of typescript-eslint 8.77.0, ESLint 10
-  core, eslint-plugin-unicorn 81.0.2 and eslint-plugin-jsdoc 65.9.3.
+  meaning (descriptive, unabbreviated, `$` only by a framework's convention); a value created more
+  than once at runtime named in `lowerCamelCase`; a test's name, which is a string; namespace
+  against named imports, when to rename an import, and how far a relative import climbs;
+  destructuring, spread and computed property styles; arrow functions as properties and
+  event-handler idioms; parameter initializers free of side effects; focused `try` blocks; which
+  decorators are allowed; tuples, mapped and conditional types, and index signatures against `Map`
+  and `Set`; `nullable` type aliases; JSDoc against `//` for implementation notes, Markdown in
+  JSDoc, and whether a comment adds information; parameter-name comments. They are judgements, or
+  rest on a value the guide does not give. Looked for: every rule of typescript-eslint 8.77.0,
+  ESLint 10 core, eslint-plugin-unicorn 81.0.2 and eslint-plugin-jsdoc 65.9.3.
 
 Source: the documentation of each tool.

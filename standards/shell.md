@@ -53,7 +53,11 @@ for executables", "Executables must start with `#!/bin/bash` and minimal flags" 
 set shell options"; §1.2, "If you are writing a script that is more than 100 lines long, or that
 uses non-straightforward control flow logic, you should rewrite it in a more structured language
 *now*" and "Shell should only be used for small utilities or simple wrapper scripts"; §2.1,
-"Libraries must have a .sh extension and should not be executable"; §5.1, "Indent 2 spaces. No
+"Libraries must have a .sh extension and should not be executable"; §4.4, "TODOs should include
+the string TODO in all caps"; §8.3, "Constants and anything exported to the environment should be
+capitalized, separated with underscores, and declared at the top of the file"; §8.6, "Put all
+functions together in the file just below constants. Don't hide executable code between
+functions"; §5.1, "Indent 2 spaces. No
 tabs."; §5.7, "Always quote strings containing variables, command substitutions, spaces or shell
 meta characters"; §6.6, "`eval` should be avoided". The Bash Reference Manual and the POSIX Shell
 Command Language, for what `-e`, `-u` and `pipefail` do. Organization decisions: POSIX `sh` in
@@ -61,7 +65,14 @@ SH-2, where the guide permits bash only; a line of 120 characters, where the gui
 as a requirement, where the guide says "should"; SH-5, which the guide does not require, and its
 place as the first command, since a command before it runs without the options; SH-7; SH-9;
 SH-11, which departs from §1.1's `#!/bin/bash` so that the pinned bash, and not the host's, runs a
-script a test starts; and the choice of each tool below.
+script a test starts; for §8.6, an `if`, `case`, `&&` or `||` command before the first function is
+not examined, because the guide's own §8.3 example needs one; for §8.3, a constant set at runtime
+is made readonly anywhere at the top level, where the guide says immediately; for §4.4, the
+identifier after `TODO` is any non-empty token, a username or a tracker reference, where the guide
+names the person with the best context, since no file carries an owner's name; a bats `@test` is a
+declaration, not executable code; a lowercase name another program reads from the environment is
+a recorded finding; §8.3's preference for `readonly` or `export` over `declare` is not held; and
+the choice of each tool below.
 
 ## Tools
 
@@ -70,10 +81,10 @@ script a test starts; and the choice of each tool below.
 | LANG-3 | mise | `bash` at one exact `X.Y.Z` in the root mise file; a `.tool-versions` or second mise file naming bash fails. LANG-3 reaches bash only: no route pins a POSIX `sh`, and a script SH-8 runs under `sh` is in its verdict run, not its measured run. The pin governs the shell the checks and the tests run under, and SH-11 makes it the bash a test's script runs under; a POSIX `sh` script runs the host's `sh` |
 | SH-4 | shfmt | `shfmt -d -i 2 -ci -bn`, which its manual says closely resembles the Google style; the root `.editorconfig` states the same for every shell file, so an editor's shfmt writes that format |
 | SH-1, SH-6 | ShellCheck | `shellcheck -x`, every default check, and the optional `require-double-brackets` (SC2292, bash only), `check-extra-masked-returns` (SC2312) and `check-set-e-suppressed` (SC2310, SC2311), over every tracked script. A disable is `# shellcheck disable=<code> # <reason>`; `disable=all` fails |
-| SH-1 | The check's own predicates, over shfmt's syntax tree | Each of these fails: a function name outside `^[a-z][a-z0-9_]*(::[a-z][a-z0-9_]*)*$` (§8.1); a script that defines a function other than `main` and does not define `main` last and call it as `main "$@"` on its last line that is not a comment (§8.7); a call of `eval` (§6.6) or `alias` (§7); a file with no comment before its first command (§4.1); a shell file whose name does not end in `.sh`, unless it is executable and has no extension (§2.1) |
+| SH-1 | The check's own predicates, over shfmt's syntax tree | Each of these fails: a function name outside `^[a-z][a-z0-9_]*(::[a-z][a-z0-9_]*)*$` (§8.1); a script that defines a function other than `main` and does not define `main` last and call it as `main "$@"` on its last line that is not a comment (§8.7); a call of `eval` (§6.6) or `alias` (§7); a file with no comment before its first command (§4.1); a shell file whose name does not end in `.sh`, unless it is executable and has no extension (§2.1); a constant (`readonly`, `declare -r`) or an exported variable (`export`, `declare -x`) whose name does not match `^[A-Z][A-Z0-9_]*$`, and a constant declared below the first function (§8.3); an uppercase variable assigned outside a function and never made `readonly` or exported (§8.3); a statement between two functions, and, before the first function, a simple command other than an assignment, `set`, `source`, `.`, `shopt`, `readonly`, `export` or `unset`, or a `for`, `while` or `until` loop (§8.6); a comment that holds `TODO` and not `TODO(<identifier>):`, or `todo` in any other case followed by `(` or `:` (§4.4) |
 | SH-6 | actionlint | Runs ShellCheck over workflow steps |
 | SH-2 | The check's own predicate | A script whose first line names an interpreter other than `bash` or `sh` fails |
-| SH-11 | The check's own predicate | An executable bash script whose first line is not `#!/usr/bin/env bash` fails |
+| SH-11 | The check's own predicate | A tracked file git records as executable (`100755`) whose interpreter is bash and whose first line is not `#!/usr/bin/env bash` fails |
 | SH-3 | A line count | A script of more than 100 lines fails, every line counted: code, comments and blank lines |
 | SH-5 | The check's own predicates | A script whose first command, read from shfmt's syntax tree, is not its `set` line fails, a library excepted; a workflow step that runs shell under anything but `shell: bash` fails |
 | SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&`, or a second command fails |

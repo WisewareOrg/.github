@@ -49,8 +49,8 @@ Each language standard applies these and does not restate them.
   item is at most 120 characters.
 - **LANG-8, proof.** A setting stated in a standard is relied on once the check that applies it
   has been seen to fail and to pass (the plan's CHK-2).
-- **LANG-9, where tests are.** A test file is named with its language's test postfix, which the
-  language standard names, and a unit test sits beside the unit it tests. A repository states
+- **LANG-9, where tests are.** A test file is named with a test postfix its language's standard
+  names, and a unit test sits beside the unit it tests. A repository states
   where its system tests are, in its `wise-ci.toml`; no rule sets any other location.
 - **LANG-10, encoding.** Every tracked file in an accepted language is UTF-8.
 - **LANG-11, records.** A finding is recorded in one of these forms, each naming the one finding
@@ -58,9 +58,9 @@ Each language standard applies these and does not restate them.
   - inline, on the line of the finding: the tool's own documented form where it has one
     (`#nosec <rule> -- <reason>`, `// eslint-disable-next-line <rule> -- <reason>`,
     `# shellcheck disable=<code> # <reason>`), and otherwise the record followed by
-    ` -- <reason>` (`# noqa: <code> -- <reason>`, `# zizmor: ignore[<audit>] -- <reason>`,
-    `# gitleaks:allow -- <reason>`). A `.gitleaksignore` entry has its reason on a `#` line
-    directly above it;
+    ` -- <reason>` (`# noqa: <code> -- <reason>`, `// NOLINT(<check>) -- <reason>`,
+    `# zizmor: ignore[<audit>] -- <reason>`, `# gitleaks:allow -- <reason>`). A
+    `.gitleaksignore` entry has its reason on a `#` line directly above it;
   - for a CodeQL alert, its dismissal with a comment giving the reason. A security alert is
     dismissed as a false positive, used in tests or mitigated, with the reason it cannot be
     exploited, and never as won't fix;
