@@ -59,8 +59,10 @@ Each language standard applies these and does not restate them.
 - **LANG-16, stale dependency records.** A repository's `wise-ci.toml` holds no dependency entry
   that matches no finding.
 - **LANG-17, test code.** Test code is the test files, a file its language's standard names as
-  its test framework's, and the mocks, each told by its name; all other code is product code,
-  whatever imports or includes it. A mock is named a mock.
+  its test framework's, and a file whose path names it test code, a mock, a test helper or a
+  fixture; all other code is product code, whatever imports or includes it. A mock is named a mock.
+  A repository states which of its files are product code whatever their name, such as a fixture
+  that is the product.
 
 | Tool | Record | What holds its form and reason |
 |---|---|---|
@@ -103,17 +105,18 @@ and the list of accepted languages.
 | LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails, and an empty list (`system = []`) states that it has none; a stated location that holds no tracked file fails; a test under a stated location is not measured |
 | LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails |
 | LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails |
-| LANG-17 | Each language's coverage check, and cpp.md's CXX-1 row | A file is a mock when `mock` or `mocks`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp` |
+| LANG-17 | Each language's coverage check, and cpp.md's CXX-1 row | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`. A file the repository states as product code is product code whatever its path |
 
 No tool decides these, and review holds them, since each is a judgement of what code or text
 means: whether a record's reason is true, and whether a security dismissal's comment shows why the
 flaw cannot be exploited (a check decides that the reason is there); that a unit test sits beside
 its own unit (LANG-13), since an integration test has no single unit and no test runner records a
 test's tier; which tier a test belongs to (the plan's TST-3), and so whether every system test is
-under a stated location (LANG-14); and that a mock is named a mock, and a file named one is a mock
-(LANG-17). Looked for: a marker or convention of a test's tier in the tree (none), the test
-runners' selection options (they say what runs, not its tier), and import heuristics (unsound,
-since the lower tiers start the product as a child process).
+under a stated location (LANG-14); and that a mock is named a mock, that a file whose path names
+it test code is test code, and that the repository states each product file so named (LANG-17).
+Looked for: a marker or convention of a test's tier in the tree (none), the test runners'
+selection options (they say what runs, not its tier), and import heuristics (unsound, since the
+lower tiers start the product as a child process).
 
 That no install command, `PATH` change or wrapper selects a second toolchain (LANG-3) is held by
 review, since those forms are open; each language standard's LANG-3 row names every form a check
