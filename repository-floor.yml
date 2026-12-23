@@ -15,14 +15,9 @@ rulesets:
       - type: required_status_checks
         parameters:
           required_status_checks:
-            # check-branch: PROC-001, PROC-003, PROC-004, PROC-005, PROC-006, PROC-007, PROC-008, PROC-010
-            - context: check-branch
-              integration_id: 15368
-            # pr-title: PROC-009
-            - context: pr-title
-              integration_id: 15368
-            # repo-floor: PROC-011
-            - context: repo-floor
+            # wise-ci: PROC-001, PROC-003, PROC-004, PROC-005, PROC-006, PROC-007, PROC-008,
+            # PROC-009, PROC-010, PROC-011
+            - context: wise-ci
               integration_id: 15368
 
   - name: pull-request
