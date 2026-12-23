@@ -14,7 +14,7 @@ from the published rule sets of the tools.
 |---|---|
 | Style | The Google TypeScript Style Guide |
 | Types | The TypeScript configuration reference, for what each compiler check does |
-| Lint rules | typescript-eslint's `strict-type-checked` and `stylistic-type-checked` rule sets; eslint-plugin-svelte's `recommended` rule set |
+| Lint rules | ESLint's `recommended`; typescript-eslint's `strict-type-checked` and `stylistic-type-checked` rule sets; eslint-plugin-svelte's `recommended` rule set |
 
 ## Rules
 
@@ -38,32 +38,55 @@ from the published rule sets of the tools.
   the Svelte checker run on the latest TypeScript they support. Both versions are pinned.
 
 Source: the Google TypeScript Style Guide, which says that type annotations in JSDoc are redundant
-in TypeScript source; the TypeScript configuration reference, which says `strict` is on by default
-since TypeScript 6.0 and lists the checks in TS-3 as off by default; typescript-eslint, which says
-its rule sets enable no formatting rules. Organization decisions: a line of 120 characters, where
-the guide's column limit is 80; the checks in TS-3 beyond `strict`; TS-5's requirement on every
-exported name; the scope of TS-6; TS-7; TS-9; and the choice of each tool below.
+in TypeScript source, and, under "Exports", "Do not use default exports"; the TypeScript
+configuration reference, which says `strict` is on by default since TypeScript 6.0 and lists the
+checks in TS-3 as off by default; typescript-eslint, which says its rule sets enable no formatting
+rules. Organization decisions: a line of 120 characters, where the guide's column limit is 80;
+the checks in TS-3 beyond `strict`; TS-5's requirement on every exported name; the scope of TS-6;
+TS-7; TS-9; the default export of a tool's configuration file, which the tool loads by that
+export; and the choice of each tool below.
 
 ## Tools
 
+LANG-3's toolchain is Node, which runs the compiler, the bundler, the tests and every tool; the
+compiler is not the toolchain, because TS-9 sets two versions of it.
+
 | Rule | Tool | Setting |
 |---|---|---|
-| TS-1, TS-4 | ESLint with typescript-eslint | `strict-type-checked` and `stylistic-type-checked`; `@typescript-eslint/array-type` set to `array-simple`, as the guide writes arrays |
+| LANG-3 | mise | `node` at one exact `X.Y.Z` in the root mise file. A second pin fails: a `.nvmrc`; a `.node-version`; a `.tool-versions` or second mise file naming node; a `FROM node:` line; a `setup-node` `node-version` or `node-version-file` in any tracked GitHub Actions file. `package.json`'s `engines` and `devEngines` constrain and do not select, and pass |
+| TS-1, TS-4 | ESLint with typescript-eslint | `recommended`, `strict-type-checked` and `stylistic-type-checked`; `@typescript-eslint/array-type` set to `array-simple`, as the guide writes arrays; `--max-warnings 0` |
 | TS-1, TS-4 | eslint-plugin-svelte | `recommended` |
-| TS-4 | svelte-check | Defaults |
-| TS-2, LANG-7 | Prettier with prettier-plugin-svelte | `prettier --check`; `printWidth: 120`, `singleQuote: true`, `semi: true` |
-| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names |
-| TS-5 | eslint-plugin-jsdoc | `jsdoc/require-jsdoc` with `publicOnly: true`; `jsdoc/no-types` |
+| TS-1 | ESLint | `no-restricted-exports` with `restrictDefaultExports` all `true` on `*.ts`, `*.mts` and `*.cts`, except `*.config.ts`, `*.config.mts` and `*.config.cts` |
+| TS-1 | ESLint | `no-restricted-syntax` failing a mutable export (`export let`, `export var`), a `#private` member and a `const enum`; `no-var`, `prefer-const`, `one-var: never`, `no-object-constructor`, `guard-for-in`, `func-style: declaration` with arrow functions allowed, `no-invalid-this`, `prefer-rest-params`, `prefer-spread`, `no-multi-str`, `no-implicit-coercion`, `eqeqeq`, `default-case`, `default-case-last`, `no-fallthrough`, `no-empty`, `no-new-wrappers`, `no-debugger`, `no-eval`, `no-new-func`, `no-with`, `no-extend-native`, `camelcase`, `curly: multi-line`, `radix`, `prefer-arrow-callback` |
+| TS-1 | typescript-eslint | `no-array-constructor`, `only-throw-error`, `explicit-member-accessibility` with `no-public`, `parameter-properties` with `class-property`, `no-extraneous-class`, `no-namespace`, `no-useless-constructor`, `consistent-type-definitions: interface`, `no-inferrable-types`, `no-explicit-any`, `consistent-type-assertions` with object-literal assertions `never`, `ban-ts-comment` for `@ts-ignore`, `@ts-expect-error` and `@ts-nocheck`, `no-unnecessary-type-parameters` |
+| TS-1 | eslint-plugin-unicorn | `no-array-callback-reference`, `number-literal-case` |
+| TS-1 | eslint-plugin-jsdoc | `check-tag-names` with `@implements`, `@enum`, `@private`, `@protected`, `@public` and `@override` refused |
+| TS-1 | knip | An export that nothing outside its module imports fails; each repository's entry points come from its framework's knip plugin |
+| TS-4 | svelte-check | `--fail-on-warnings` |
+| TS-2 | Prettier with prettier-plugin-svelte | `prettier --check`; `printWidth: 120`, `singleQuote: true`, `semi: true`, `useTabs: false`, `tabWidth: 2`, `endOfLine: 'lf'`; no `.editorconfig` or ignore file read |
+| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
+| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names and each member of `strict` set |
+| TS-5 | eslint-plugin-jsdoc | `jsdoc/require-jsdoc` with `publicOnly: true`, `require` for function declarations, arrow functions, function expressions and classes, and `contexts` for interfaces, type aliases, enums, exported variables and `declare function`; `jsdoc/no-types`. A name exported only through an export list (`export { v }`) is held by wise-ci's own ESLint rule |
+| TS-5 | ESLint | `no-restricted-syntax` on `*.svelte`: a component without a `<!-- @component` comment fails |
 | TS-6 | eslint-plugin-no-unsanitized | `no-unsanitized/method` and `no-unsanitized/property` |
 | TS-6 | eslint-plugin-svelte | `svelte/no-at-html-tags` |
 | TS-6 | CodeQL | The JavaScript and TypeScript analysis, in every repository that holds either |
 | TS-6 | `npm audit` | Any vulnerability fails |
+| COD-3 | @eslint-community/eslint-plugin-eslint-comments | `require-description` and `no-unlimited-disable`: a disable names its rule and carries `-- <reason>` |
 | LANG-6 | ESLint | `complexity` with `max: 15` |
-| TS-7 | npm | A committed `package-lock.json`; installs use `npm ci`; `save-exact=true` |
-| TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; `coverage.include` naming the repository's own source; `coverage.thresholds: { 100: true }` |
+| TS-7 | npm | A committed `package-lock.json` at each npm workspace root, current with its `package.json` files; no other package manager's lock. No tracked recipe, workflow step, Dockerfile `RUN` line or script installs by any command but `npm ci` (`npm install`, `npm i`, `npm add`, and every `yarn`, `pnpm` or `bun` install fail) |
+| TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; every tier but the system tier in one run, over the repository's own tracked source; a line or branch no measured test reaches fails, read from the run's report, with no threshold |
+| LANG-5 | ESLint | `no-warning-comments` with the terms `istanbul ignore`, `v8 ignore` and `c8 ignore` at the comment's start: a coverage-ignore comment fails, since istanbul has no switch to turn its markers off |
 
-- **TS-10.** No tool decides these, and review holds them: the parts of the guide no lint rule
-  covers; the `@component` comment; a line longer than 120 characters, since Prettier wraps toward
-  its width and fails nothing; and that no coverage-ignore comment is used.
+- **TS-10.** No tool decides these parts of the guide, and review holds them: names that carry
+  meaning (descriptive, unabbreviated, `$` only by a framework's convention); namespace against
+  named imports, when to rename an import, and how far a relative import climbs; destructuring,
+  spread and computed property styles; arrow functions as properties and event-handler idioms;
+  parameter initializers free of side effects; focused `try` blocks; which decorators are
+  allowed; tuples, mapped and conditional types, and index signatures against `Map` and `Set`;
+  `nullable` type aliases; JSDoc against `//` for implementation notes, Markdown in JSDoc, and
+  whether a comment adds information; parameter-name comments. They are judgements, or rest on a
+  value the guide does not give. Looked for: every rule of typescript-eslint 8.77.0, ESLint 10
+  core, eslint-plugin-unicorn 81.0.2 and eslint-plugin-jsdoc 65.9.3.
 
 Source: the documentation of each tool.

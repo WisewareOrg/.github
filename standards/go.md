@@ -23,11 +23,12 @@ No Go source sets a line length, and this standard sets none.
   test file has a doc comment that is a complete sentence beginning with the name.
 - **GO-4, static analysis.** Code passes `go vet` and the static analysis below.
 - **GO-5, security.** Code passes the security linter with every rule on, and a dependency or
-  standard-library vulnerability the code calls fails (the plan's SEC-2).
+  standard-library vulnerability fails (the plan's SEC-2).
 - **GO-6, races.** The tests pass under the race detector.
 - **GO-7, dependencies.** `go.mod` and `go.sum` are committed, and builds use them as committed.
 - **GO-8, tests.** Tests are run by `go test`, and coverage is measured by statement, which is
-  what the Go toolchain measures.
+  what the Go toolchain measures. A test file is named `*_test.go`, the toolchain's own form
+  (LANG-9).
 
 Source: *Go Code Review Comments*, "Run gofmt on your code to automatically fix the majority of
 mechanical style issues" and "All top-level, exported names should have doc comments"; *Go Doc
@@ -35,24 +36,36 @@ Comments*, "Every package should have a package comment" and "Every exported (ca
 should have a doc comment"; *Security Best Practices for Go Developers*, on scanning with
 govulncheck, `go vet`, the race detector and fuzzing. Organization decisions: GO-3's exclusion of
 test files, which the doc-comment linter's own documentation advises; every security rule on in
-GO-5; GO-7; and the choice of each tool below.
+GO-5; GO-5's failing of every vulnerability govulncheck reports, called or not, which keeps one
+policy with the other languages, so that "not called" is a reason written in the record; GO-7;
+and the choice of each tool below.
 
 ## Tools
 
 | Rule | Tool | Setting |
 |---|---|---|
-| GO-1, GO-4 | golangci-lint | `linters.default: standard` (errcheck, govet, ineffassign, staticcheck, unused); `run.tests: true` |
+| LANG-3 | mise | `go` at one exact `X.Y.Z` in the root mise file. A second pin fails: a `toolchain` line in any `go.mod` or `go.work`; a `.go-version`; a `.tool-versions` or second mise file naming go; a `FROM golang:` line; a `setup-go` `go-version` or `go-version-file` in any tracked GitHub Actions file. The `go` line in `go.mod` is the module's language version and minimum, and passes. Every Go command runs with `GOTOOLCHAIN=local`, so no `go` line downloads another toolchain |
+| GO-1, GO-4 | golangci-lint | `linters.default: standard` (errcheck, govet, ineffassign, staticcheck, unused); `run.tests: true`; generated files judged (`exclusions.generated: disable`); no issue cap (`max-issues-per-linter: 0`, `max-same-issues: 0`, `uniq-by-line: false`) |
+| GO-1 | golangci-lint | `godot`; `containedctx`; `recvcheck`; `errcheck.check-blank: true`; staticcheck `ST1003` and `ST1016` added to its defaults; revive with only `context-as-argument`, `blank-imports`, `indent-error-flow`, `var-naming` and `exported`; the `gci` formatter, default sections |
 | GO-2 | golangci-lint | `formatters.enable: [gofmt]` |
-| GO-3 | godoc-lint | `pkg-doc`, `start-with-name`, `require-pkg-doc`, and `require-doc` for exported names; test files left out, which is its default |
-| GO-5 | gosec | Every rule, test files included; a suppression is `#nosec <rule> -- <reason>` |
-| GO-5 | govulncheck | Any vulnerability the code calls fails |
+| GO-3 | godoclint, in golangci-lint | `pkg-doc`, `start-with-name`, `require-pkg-doc`, and `require-doc` for exported names; test files left out |
+| GO-5 | gosec, in golangci-lint | Every rule, test files included; a suppression is `#nosec <rule> -- <reason>` (`nosec-require-rules`, `nosec-require-justification`) |
+| GO-5 | govulncheck | `-scan symbol`; any vulnerability it reports fails, at module, package or symbol level |
 | GO-5 | CodeQL | The Go analysis, in every repository that holds Go |
-| LANG-6 | gocyclo | A function of 15 passes and one of 16 fails: `gocyclo -over 15` |
+| COD-3 | nolintlint, in golangci-lint | `require-explanation: true`, `require-specific: true`, `allow-unused: false`: a `//nolint:<linter> // <reason>` names its linter, gives its reason and suppresses a finding |
+| LANG-6 | gocyclo, in golangci-lint | A function of 15 passes and one of 16 fails: `min-complexity: 15` |
 | GO-6 | `go test` | `-race ./...` |
-| GO-7 | `go` | `GOFLAGS=-mod=readonly` |
+| GO-7 | `go` | `GOFLAGS=-mod=readonly`; a module that requires anything has a committed `go.sum`, and `go mod tidy -diff` shows no change |
 | GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./... ./...`; a statement with a count of zero fails |
 
-- **GO-9.** *Go Code Review Comments* is a list of common mistakes, and no linter checks all of
-  it. What the linters above do not decide, review holds.
+- **GO-9.** No tool decides these sections of *Go Code Review Comments*, and review holds them:
+  copying, declaring empty slices, examples, goroutine lifetimes, in-band errors, interfaces,
+  pass values, synchronous functions, useful test failures, a custom Context type, meaningless
+  package names, when to rename an import, when to name result parameters, a receiver's type by
+  size, and short names for narrow scope; also "don't panic", which `forbidigo` decides only by
+  forbidding every `panic`, and naked returns, which are fine "in short functions" for a length
+  the text does not give. Looked for: golangci-lint 2.16.0 with every linter on and every revive,
+  gocritic, staticcheck and govet rule enabled. The Go toolchain does not measure `_test.go`
+  files, so LANG-5's count does not reach Go test code.
 
 Source: the documentation of each tool.
