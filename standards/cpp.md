@@ -69,7 +69,7 @@ tool below.
 | LANG-9 | GoogleTest's XML report | A test case whose source file is tracked and is not named `*_test.c`, `*_test.cc`, `*_test.cpp` or `*_test.cxx` fails |
 | CXX-5 | Doxygen | One pass: `EXTRACT_ALL = YES`, `EXTRACT_PRIVATE = YES`, `GENERATE_XML = YES`, `WARN_AS_ERROR = FAIL_ON_WARNINGS`; a declaration in a tracked header whose brief and detailed descriptions are both empty fails |
 | CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries` | The JSF queries for AV 162, AV 180 and AV 202 |
-| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. `cpp/jpl-c/heap-memory` (JPL Rule 5) holds CPP-1 for the `malloc` family, with initialization read from a function's name. The refinements hold CPP-3 for integer types other than a system typedef such as `size_t`, which `basic-int-types` exempts, CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run, since over all code they fail code CXX-1 permits |
+| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. `cpp/jpl-c/heap-memory` (JPL Rule 5) holds CPP-1 for the `malloc` family, with initialization read from a function's name. The refinements hold CPP-3 for integer types other than a system typedef such as `size_t`, which `basic-int-types` exempts, CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). With the warnings and the CERT queries below they hold CPP-27, which adopts the JPL standard. *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run, since over all code they fail code CXX-1 permits |
 | CXX-1, CXX-6 | CodeQL, `codeql/cert-c-coding-standards` | INT33-C and FLP32-C; INT32-C and INT30-C, for AV 203's integer expressions |
 | CXX-7 | CodeQL | The JSF AV Rule 3 query, at its limit of 20 |
 | CXX-6, CXX-7 | CodeQL | The analysis reads the tree as the repository's prepare leaves it, so code typed through fetched headers is analysed; an open alert, at any severity, located in a tracked file fails |
@@ -81,7 +81,7 @@ tool below.
 | LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
 
 - **CXX-9.** No tool decides these, and review holds them: the F´ rules CPP-2, 4, 7, 11, 13, 17, 21
-  to 24, 27, 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive
+  to 24, 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive
   and not only one at file scope; CPP-25's ban on the standard library; CPP-30, which asks whether
   an earlier named constant exists; JPL Rules 6 and 8, on task ownership, and Rule 10, which is a
   property of the platform's configuration; FLP32-C on an unconstrained `sqrt`, `log` or `pow`,
@@ -94,15 +94,20 @@ tool below.
   and ESBMC's documented checks, gcovr 8.9's options, and CTest's JUnit fields and the compile
   database.
 - **Held by no check.** A tool decides each of these in part or in whole, and no check named
-  here runs it: AV 203 for floating-point expressions, whose overflow CBMC 6.11.0's
-  `--float-overflow-check` decides for a harness and is unmeasured on Eigen code, where ESBMC 8.9.0
-  fails to parse, and whose underflow no static tool decides; what JPL Rule 1's undefined behaviour
-  leaves after the queries and warnings above, which ASan and UBSan in the measured test build
-  decide on every executed path, unmeasured; CPP-1's `new` and `delete` after initialization,
-  which a call-graph query decides once initialization is defined; CPP-3 for a system typedef such
-  as `size_t` away from an external interface; and the F´ style guide's `this->` for an instance
-  member, its class-name access to a static member from inside the class, its Pascal case for FPP
-  names, and its module directory layout, each decidable over the compiler's or FPP's own reading
-  of the code.
+  here runs it:
+  - AV 203 for floating-point expressions, whose overflow CBMC 6.11.0's `--float-overflow-check`
+    decides for a harness and is unmeasured on Eigen code, where ESBMC 8.9.0 fails to parse, and
+    whose underflow no static tool decides: WisewareOrg/wise-ci issue 173 "Find a check for
+    floating-point overflow in C and C++ (AV 203)";
+  - what JPL Rule 1's undefined behaviour leaves after the queries and warnings above, which ASan
+    and UBSan in the measured test build decide on every executed path, unmeasured:
+    WisewareOrg/wise-ci issue 174 "Find a check for the undefined behaviour JPL Rule 1 forbids and
+    no check reports";
+  - CPP-1's `new` and `delete` after initialization, which a call-graph query decides once
+    initialization is defined; CPP-3 for a system typedef such as `size_t` away from an external
+    interface; and the F´ style guide's `this->` for an instance member, its class-name access to a
+    static member from inside the class, its Pascal case for FPP names, and its module directory
+    layout, each decidable over the compiler's or FPP's own reading of the code: WisewareOrg/wise-ci
+    issue 175 "Give a check to each decidable rule the standards list as held by no check".
 
 Source: the documentation of each tool.

@@ -115,7 +115,9 @@ below.
   and not grammar.
 - **Held by no check.** An install of the project by `pip install` or `uv pip install` in a tracked
   Dockerfile, recipe or step, which bypasses the lock (PY-6) and can install development
-  dependencies (PY-10): a check over the commands' first words decides it, and none runs it.
+  dependencies (PY-10): a check over the commands' first words decides it, and none runs it:
+  WisewareOrg/wise-ci issue 175 "Give a check to each decidable rule the standards list as held by
+  no check".
 
 Source: the documentation of each tool; `ruff format` holds PEP 8's indentation, whitespace,
 blank-line and trailing-comma parts, since ruff's `E1`, `E2` and `E3` rules are preview and not

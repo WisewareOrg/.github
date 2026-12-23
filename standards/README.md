@@ -31,11 +31,11 @@ Each language standard applies these and does not restate them.
   is what compiles or runs the language's code; a tool that checks, formats, tests or installs
   code is pinned under LANG-4.
 - **LANG-4, pins.** Every tool a standard names is pinned to an exact version (the plan's COD-4).
-- **LANG-5, coverage.** Coverage counts the unit, integration and contract tests; the system
-  tier tests the product as built for release and is not measured (the plan's TST-14). Every
-  other line of code, tests included, that no measured test reaches fails, with no percentage to
-  meet (TST-15, TST-16). A comment that excludes code from coverage is not used, and the tool's
-  support for one is turned off where it can be.
+- **LANG-5, coverage.** Coverage counts the unit, integration and contract tests; the system tier
+  tests the product as built for release and is not measured (the plan's TST-14). Every other line
+  of code, tests included, that no measured test reaches fails, with no percentage to meet (TST-15,
+  TST-16), except where a language standard states a departure. A comment that excludes code from
+  coverage is not used, and the tool's support for one is turned off where it can be.
 - **LANG-6, complexity.** The cyclomatic complexity of a function is at most 15, except where a
   language standard says otherwise.
 - **LANG-7, line length.** A line is at most 120 characters, counted as Unicode code points
@@ -92,10 +92,10 @@ language; LANG-11's forms; LANG-15; LANG-16; and the list of accepted languages.
 | Rule | Tool | Setting |
 |---|---|---|
 | LANG-3 | Each language's toolchain check | The pin and the forms that fail are each language standard's LANG-3 row |
-| LANG-12 | Renovate, with the organization's shared preset | Proposes each stable release of a pinned toolchain as an update |
+| LANG-12 | Renovate, with the organization's shared preset | Opens a pull request for each stable release of a pinned toolchain; the pin is current once that pull request merges, and no check fails a pin whose update is left unmerged |
 | LANG-9 | Each language's test runner | Each language standard's LANG-9 row |
 | LANG-10 | A UTF-8 decode, in each language's static check | A tracked file of the language that does not decode as UTF-8 fails |
-| LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails; a stated location that holds no tracked file fails; a test under a stated location is not measured |
+| LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails, and an empty list (`system = []`) states that it has none; a stated location that holds no tracked file fails; a test under a stated location is not measured |
 | LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails |
 | LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails |
 
