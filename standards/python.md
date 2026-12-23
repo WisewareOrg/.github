@@ -29,7 +29,8 @@ Python*, v1.0.0, is the published reference for writing secure Python.
 - **PY-6, dependencies.** Dependencies are locked in a committed lock file, and every run uses the
   lock as committed.
 - **PY-7, tests.** Tests are run by pytest, and coverage is measured by line and by branch. A test
-  file is named `*_test.py`.
+  file is named `*_test.py`. A `conftest.py`, which pytest loads for tests alone, is the test
+  framework's file (LANG-17).
 - **PY-10, container images.** A container build that installs the project installs it without
   its development dependencies.
 - **PY-12, interpreter line.** A Python file's interpreter line, where it has one, starts the
@@ -46,10 +47,10 @@ so a summary line is descriptive and not imperative, no blank line follows a cla
 summary line ends in a period, question mark or exclamation mark; PY-2, since PEP 8 names no
 formatter; PY-3's extension to private and test functions, where PEP 257 covers public ones; PY-4's
 requirement to annotate, where PEP 484 leaves annotation optional, and `ANN401`, under which an
-argument annotated `Any` fails; PY-6; PY-7's postfix; PY-10; PY-12, which takes the `env` form of
-the two §3.7 allows, so a script a test starts runs the interpreter the run resolves, and which
-allows `#!/usr/bin/env -S uv run --script`, a form §3.7 does not give; and the choice of each tool
-below.
+argument annotated `Any` fails; PY-6; PY-7's postfix; PY-9's two patterns; PY-10; PY-12, which
+takes the `env` form of the two §3.7 allows, so a script a test starts runs the interpreter the run
+resolves, and which allows `#!/usr/bin/env -S uv run --script`, a form §3.7 does not give; and the
+choice of each tool below.
 
 ## Tools
 
@@ -75,7 +76,7 @@ below.
 | PY-12 | The check's own predicate | A tracked Python file whose first line is an interpreter line that does not start `#!/usr/bin/env ` fails |
 | PY-7 | pytest | The test runner |
 | LANG-9 | pytest | `python_files = *_test.py`: a test file named otherwise is not collected, so the code it tests reads unreached |
-| PY-7, LANG-5 | coverage.py | `[run] branch = true`, `patch = ["subprocess"]`; `[report] exclude_lines = []`, `partial_branches = []`, `fail_under = 100`; reported over every tracked Python file outside the stated system-test locations, test files included |
+| PY-7, LANG-5 | coverage.py | `[run] branch = true`, `patch = ["subprocess"]`; `[report] exclude_lines` with PY-9's two patterns and no other, `partial_branches = []`, `fail_under = 100`; reported over every tracked Python file of product code outside the stated system-test locations |
 
 - **LANG-3 for Python.** The toolchain is the interpreter; uv, which selects and installs it, is
   a tool under LANG-4. Each of these, tracked anywhere, is a second pin and fails: a mise
@@ -96,7 +97,11 @@ below.
   checks run with the pinned tools first on the `PATH`, so the name resolves to the pinned tool.
 - **PY-9.** No `source` or `omit` is set: the files to report are handed to coverage.py, so a file
   no test imports counts as unreached. `fail_under = 100` is how the tool fails any unreached line
-  or branch. `exclude_lines = []` excludes no line, so `# pragma: no cover` counts its line, and
+  or branch. `exclude_lines` holds two patterns, matched by their text, as a departure from LANG-5:
+  an `if TYPE_CHECKING:` or `if typing.TYPE_CHECKING:` line, which excludes the block only a type
+  checker reads; and a stub body `...` on the line that ends its signature, which excludes a body
+  that never runs. A `...` on a line of its own is not excluded, so it cannot hide an untaken
+  branch. No comment pattern is held, so `# pragma: no cover` counts its line, and
   `partial_branches = []` does the same for `# pragma: no branch`.
 - **PY-11.** No tool decides this, and review holds it: Raises lists the errors relevant to the
   interface (Google §3.8): those the function raises or lets propagate that a caller can act on;

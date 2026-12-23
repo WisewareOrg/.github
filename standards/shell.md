@@ -39,8 +39,7 @@ published guide, and the rules a check decides come from the linter's published 
   not one. A `just` recipe with a shebang line is a script, and fails. A step whose `shell` is not
   a shell is outside this rule.
 - **SH-8, tests.** Scripts are tested with bats-core. A script is tested under the shell it runs
-  in. Coverage is measured by line, under bash, which is what the coverage tool traces. A test
-  file is a `.bats` file.
+  in. A test file is a `.bats` file.
 - **SH-9, test files.** A bats test file follows the framework's form. SH-3 and SH-5 do not apply
   to it; the framework sets `-e` for every test.
 - **SH-11, interpreter line.** An executable bash script's first line is `#!/usr/bin/env bash`.
@@ -65,7 +64,7 @@ the guide says "should"; SH-5, which the guide does not require, and its place a
 since a command before it runs without the options; SH-7; SH-9; SH-11, which departs from §1.1's
 `#!/bin/bash` so that the bash first on the `PATH`, and not the host's, runs a script a test starts;
 SH-12, under which a step runs with `-e` and `pipefail`; LANG-3's reach, bash only, since no route
-pins a POSIX `sh`; LANG-5 for shell, which departs from LANG-5's "tests included" as stated below;
+pins a POSIX `sh`; LANG-5 for shell, a departure stated below;
 LANG-6's count, which is McCabe's, applied to shell's constructs, since no standard defines how to
 count shell's complexity; for §8.6, an `if`, `case`, `&&` or `||` command before the first function
 is not examined, because the guide's own §8.3 example needs one; for §8.3, a constant set at runtime
@@ -93,10 +92,8 @@ choice of each tool below.
 | SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&`, or a second command fails |
 | LANG-6 | The check's own count, over shfmt's syntax tree | Per function: 1, plus each `if` and `elif`, `for`, `while` and `until`, each `case` item, and each `&&` and `||`; 15 passes and 16 fails |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
-| SH-8 | bats-core | The test runner; each test runs once as written, under the shell its script names |
-| LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs, and the code it tests reads unreached |
-| SH-8, LANG-5 | bashcov 4.0.3 | The tests run a second time under bashcov, with every script they start, POSIX `sh` ones included, run under the pinned bash; a line of a tracked shell file outside the stated system-test locations that no test reaches fails |
-| LANG-5 | A text search | A comment holding `:nocov:`, the exclusion marker of SimpleCov, through which bashcov reports, fails |
+| SH-8 | bats-core | The test runner; each test runs under the shell its script names |
+| LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs |
 
 - **SH-10.** No tool decides these, and review holds them: that an error message goes to STDERR
   (§3.1); whether a comment says enough; whether a name is descriptive; an external command used
@@ -106,8 +103,6 @@ choice of each tool below.
   and that a non-executable `.sh` file is not run by anything outside the tracked files (SH-5).
   Looked for: ShellCheck 0.12.0 with every default and all twelve optional checks, shfmt 3.15.0,
   bashate 2.1.1 and lizard 1.26.2.
-- **LANG-5 for shell.** A `.bats` file is not in the measured population: bats runs a translated
-  copy of each test file, so the coverage tool sees the copy and not the file. This departs from
-  LANG-5's "tests included".
+- **LANG-5 for shell.** Shell code is not measured for coverage, a departure from LANG-5.
 
 Source: the documentation of each tool.

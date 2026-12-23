@@ -32,10 +32,10 @@ Each language standard applies these and does not restate them.
   code is pinned under LANG-4.
 - **LANG-4, pins.** Every tool a standard names is pinned to an exact version (the plan's COD-4).
 - **LANG-5, coverage.** Coverage counts the unit, integration and contract tests; the system tier
-  tests the product as built for release and is not measured (the plan's TST-14). Every other line
-  of code, tests included, that no measured test reaches fails, with no percentage to meet (TST-15,
-  TST-16), except where a language standard states a departure. A comment that excludes code from
-  coverage is not used, and the tool's support for one is turned off where it can be.
+  tests the product as built for release and is not measured (the plan's TST-14). Product code
+  (LANG-17) that no measured test reaches fails, with no percentage to meet (TST-15, TST-16), except
+  where a language standard states a departure. A comment that excludes code from coverage is not
+  used, and the tool's support for one is turned off where it can be.
 - **LANG-6, complexity.** The cyclomatic complexity of a function is at most 15, except where a
   language standard says otherwise.
 - **LANG-7, line length.** A line is at most 120 characters, counted as Unicode code points
@@ -58,6 +58,9 @@ Each language standard applies these and does not restate them.
   in tests or mitigated, with the reason it cannot be exploited.
 - **LANG-16, stale dependency records.** A repository's `wise-ci.toml` holds no dependency entry
   that matches no finding.
+- **LANG-17, test code.** Test code is the test files, a file its language's standard names as
+  its test framework's, and the mocks, each told by its name; all other code is product code,
+  whatever imports or includes it. A mock is named a mock.
 
 | Tool | Record | What holds its form and reason |
 |---|---|---|
@@ -85,7 +88,9 @@ versions the code supports selects nothing and passes; LANG-12; LANG-6's applica
 figure to all code; LANG-7, whose exception is for an item that cannot be split, such as a URL;
 LANG-9; LANG-13, which sets no other location for a test, and LANG-14, which leaves where a
 repository's system tests are to the repository; LANG-10's application to every accepted
-language; LANG-11's forms; LANG-15; LANG-16; and the list of accepted languages.
+language; LANG-11's forms; LANG-15; LANG-16; LANG-17, under which a file's name, and not what
+imports it, makes it test code, so code between two layers is product code whoever imports it;
+and the list of accepted languages.
 
 ## Tools
 
@@ -98,15 +103,17 @@ language; LANG-11's forms; LANG-15; LANG-16; and the list of accepted languages.
 | LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails, and an empty list (`system = []`) states that it has none; a stated location that holds no tracked file fails; a test under a stated location is not measured |
 | LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails |
 | LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails |
+| LANG-17 | Each language's coverage check, and cpp.md's CXX-1 row | A file is a mock when `mock` or `mocks`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp` |
 
 No tool decides these, and review holds them, since each is a judgement of what code or text
 means: whether a record's reason is true, and whether a security dismissal's comment shows why the
 flaw cannot be exploited (a check decides that the reason is there); that a unit test sits beside
 its own unit (LANG-13), since an integration test has no single unit and no test runner records a
 test's tier; which tier a test belongs to (the plan's TST-3), and so whether every system test is
-under a stated location (LANG-14). Looked for: a marker or convention of a test's tier in the
-tree (none), the test runners' selection options (they say what runs, not its tier), and import
-heuristics (unsound, since the lower tiers start the product as a child process).
+under a stated location (LANG-14); and that a mock is named a mock, and a file named one is a mock
+(LANG-17). Looked for: a marker or convention of a test's tier in the tree (none), the test
+runners' selection options (they say what runs, not its tier), and import heuristics (unsound,
+since the lower tiers start the product as a child process).
 
 That no install command, `PATH` change or wrapper selects a second toolchain (LANG-3) is held by
 review, since those forms are open; each language standard's LANG-3 row names every form a check

@@ -19,9 +19,8 @@ In order of precedence: where two disagree, the earlier one governs.
 
 - **CXX-1, standards.** Code follows the standards above, in that order. The F´ rules govern
   flight code. Flight code is code built on F´, the code that uses F´'s framework, that is neither
-  test code nor a language binding; test code and language bindings built on F´ follow the other
-  three. Test code is the test files and the headers only they include. A language binding is
-  code that makes C or C++ callable from another language.
+  test code (LANG-17) nor a language binding; test code and language bindings built on F´ follow
+  the other three. A language binding is code that makes C or C++ callable from another language.
 - **CXX-2, language version.** Each unit is compiled at a language version its build states, and
   code built on F´ at C++14.
 - **CXX-3, format.** Code is formatted by the formatter, to one format: 4 spaces, wrapped at 120
@@ -60,7 +59,7 @@ tool below.
 | Rule | Tool | Setting |
 |---|---|---|
 | LANG-3 | mise | The compiler distribution at one exact version in the root mise file, one entry whose install provides both the C and the C++ compiler (`conda:gxx`). A second pin fails: a second compiler entry, `conda:gcc` beside `conda:gxx` included; a `FROM gcc:` line; a compiler variable or `toolchainFile` in a `CMakePresets.json` or `CMakeUserPresets.json`; a compiler package in an `environment.yml`; a `*.cmake` file or a `CMakeLists.txt` setting `CMAKE_<LANG>_COMPILER`; `CC`, `CXX` or `CMAKE_<LANG>_COMPILER` set in a mise `[env]`, a workflow `env:`, a Dockerfile `ENV`, or a recipe or step line; `-DCMAKE_<LANG>_COMPILER=`, `-DCMAKE_TOOLCHAIN_FILE=` or `--toolchain` on a recipe, step or `RUN` line; `CC` or `CXX` set in a Makefile or `*.mk`, a Meson file's `[binaries]`, a Conan profile's `compiler`, or a `.bazelrc`; an image named `gcc` or a `devcontainers/cpp` image in a compose `image:`, a workflow `container:` or a devcontainer `image`; an `aminya/setup-cpp` `compiler`, `gcc`, `llvm` or `clang`, or an `egor-tensin/setup-gcc` `version`, in any tracked GitHub Actions file. Every compiler a build's compile commands name reports the pinned version |
-| CXX-1 | The compile commands | A unit is built on F´ when its compile includes, directly or through another header, a header under the directory that holds `cmake/FPrime.cmake` and `Fw/`; it is a language binding when its compile includes `Python.h` or a pybind11 header; a header is test code when at least one test file includes it and no other file does |
+| CXX-1 | The compile commands | A unit is built on F´ when its compile includes, directly or through another header, a header under the directory that holds `cmake/FPrime.cmake` and `Fw/`; it is a language binding when its compile includes `Python.h` or a pybind11 header; a file is test code when it is named a test file (CXX-8) or a mock (LANG-17), and what includes it does not change that |
 | CXX-2 | The compile commands | Each entry names a `-std=`; an entry built on F´ names `c++14` or `gnu++14` as its last |
 | CXX-3 | clang-format | `clang-format --dry-run --Werror`; `BasedOnStyle: Chromium`, `IndentWidth: 4`, `ColumnLimit: 120`, `AccessModifierOffset: -2`, `InsertNewlineAtEOF: true` |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
@@ -77,8 +76,8 @@ tool below.
 | CXX-1 | GCC, over flight code | CPP-9 `-Wold-style-cast`; CPP-15 `-Wsuggest-override`; CPP-20 `-Wnon-virtual-dtor`; CPP-25, and CPP-1 for exception machinery, `-fno-exceptions -fno-rtti` |
 | CXX-1 | The compile commands, with CXX-2 and CXX-4 | CPP-5: a flight entry compiles as C++14 with the pinned compiler and no warning |
 | CXX-6 | osv-scanner | `scan source -r --no-ignore --include-git-root --x-no-default-plugins --x-plugins vcs/gitrepo --x-plugins filesystem/vendored` over the tree as the prepare leaves it: a known vulnerability in a dependency checked out as a git clone, or copied under a directory osv-scanner's vendored list names, fails. A record names the clone's directory as its package, in the `GIT` ecosystem |
-| CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage`; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
-| LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
+| CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage`; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch of product code no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header of product code is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
+| LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file of product code that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
 
 - **CXX-9.** No tool decides these, and review holds them: the F´ rules CPP-2, 4, 7, 11, 13, 17, 21
   to 24, 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive

@@ -38,8 +38,7 @@ govulncheck, `go vet`, the race detector and fuzzing. Organization decisions: GO
 test files, which the doc-comment linter's own documentation advises; every security rule on in
 GO-5; GO-5's failing of every vulnerability govulncheck reports, called or not, which keeps one
 policy with the other languages, so that "not called" is a reason written in the record; GO-7, whose
-"no more than the code requires" is what `go mod tidy` leaves; LANG-5 for Go, which departs from
-LANG-5's "tests included" as stated below; and the choice of each tool below.
+"no more than the code requires" is what `go mod tidy` leaves; and the choice of each tool below.
 
 ## Tools
 
@@ -58,7 +57,7 @@ LANG-5's "tests included" as stated below; and the choice of each tool below.
 | GO-6 | `go test` | `-race ./...` |
 | GO-7 | `go` | `GOFLAGS=-mod=readonly`; a module that requires anything has a committed `go.sum`, and `go mod tidy -diff` shows no change |
 | LANG-9 | `go test` | Runs only `_test.go` files as tests: a test in a file named otherwise never runs, and it and the code it tests read unreached |
-| GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./...` over every package outside the stated system-test locations; a statement with a count of zero fails |
+| GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./...` over every package outside the stated system-test locations; a statement of product code with a count of zero fails |
 
 - **GO-9.** No tool decides these sections of *Go Code Review Comments*, and review holds them:
   copying, declaring empty slices, examples, goroutine lifetimes, in-band errors, interfaces,
@@ -68,9 +67,5 @@ LANG-5's "tests included" as stated below; and the choice of each tool below.
   forbidding every `panic`, and naked returns, which are fine "in short functions" for a length
   the text does not give. Looked for: golangci-lint 2.16.0 with every linter on and every revive,
   gocritic, staticcheck and govet rule enabled.
-- **LANG-5 for Go.** The Go toolchain's coverage instruments no `_test.go` file, so a statement of
-  test code that no test runs is not measured: a departure from LANG-5's "tests included". In test
-  files, `unused`, with `run.tests: true`, fails a declaration nothing references. Looked for: the
-  Go toolchain's `-cover` and `-coverpkg`, which instrument only a package's non-test files.
 
 Source: the documentation of each tool.
