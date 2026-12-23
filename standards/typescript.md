@@ -25,8 +25,7 @@ from the published rule sets of the tools.
   leaves off: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitReturns`,
   `noFallthroughCasesInSwitch`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
   `noUnusedLocals` and `noUnusedParameters`, with `allowUnreachableCode` and `allowUnusedLabels`
-  set to `false`, and the type annotations the guide's "Exported API" and "Return types" require of
-  an exported declaration, which the compiler checks with `declaration` and `isolatedDeclarations`.
+  set to `false`.
 - **TS-4, lint.** Code passes the lint rule sets named above, which use type information.
 - **TS-5, doc comments.** Every exported name in a TypeScript file has a JSDoc comment. The
   comment gives no types: the signature holds them. A Svelte component has a `@component` comment.
@@ -35,22 +34,23 @@ from the published rule sets of the tools.
 - **TS-7, dependencies.** Every dependency is an exact version in a committed lock file, and every
   install uses the lock as committed.
 - **TS-8, tests.** Tests are run by Vitest, and coverage is measured by line and by branch. A test
-  file is named `*.test.ts` or `*.spec.ts` (LANG-9).
+  file is named `*.test.ts`.
 - **TS-9, compiler versions.** Types are checked with the latest stable TypeScript. The linter and
   the Svelte checker run on the latest TypeScript they support. Both versions are pinned.
+- **TS-11, exported types.** An exported declaration carries the explicit type annotations the
+  guide's "Exported API" and "Return types" require.
 
 Source: the Google TypeScript Style Guide, which says that type annotations in JSDoc are redundant
-in TypeScript source; under "Exports", "Do not use default exports"; under "Export visibility",
-"A type that appears in the exported API counts as used outside of the module and should itself be
+in TypeScript source; under "Exports", "Do not use default exports"; under "Export visibility", "A
+type that appears in the exported API counts as used outside of the module and should itself be
 exported"; and under "Exported API", that a module's exported API "must have the explicit type
 annotations that TypeScript's `isolatedDeclarations` compiler option requires, whether or not the
-option is enabled"; the TypeScript
-configuration reference, which says `strict` is on by default since TypeScript 6.0 and lists the
-checks in TS-3 as off by default; typescript-eslint, which says its rule sets enable no formatting
-rules. Organization decisions: a line of 120 characters, where the guide's column limit is 80;
-the checks in TS-3 beyond `strict`; TS-5's requirement on every exported name; the scope of TS-6;
-TS-7; TS-9; the default export of a tool's configuration file, which the tool loads by that
-export; and the choice of each tool below.
+option is enabled"; the TypeScript configuration reference, which says `strict` is on by default
+since TypeScript 6.0 and lists the checks in TS-3 as off by default; typescript-eslint, which says
+its rule sets enable no formatting rules. Organization decisions: a line of 120 characters, where
+the guide's column limit is 80; the checks in TS-3 beyond `strict`; TS-5's requirement on every
+exported name; the scope of TS-6; TS-7; TS-8's one postfix; TS-9; the default export of a tool's
+configuration file, which the tool loads by that export; and the choice of each tool below.
 
 ## Tools
 
@@ -59,7 +59,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 
 | Rule | Tool | Setting |
 |---|---|---|
-| LANG-3 | mise | `node` at one exact `X.Y.Z` in the root mise file. A second pin fails: a `.nvmrc`; a `.node-version`; a `.tool-versions` or second mise file naming node; a `FROM node:` line; a `setup-node` `node-version` or `node-version-file` in any tracked GitHub Actions file. `package.json`'s `engines` and `devEngines` constrain and do not select, and pass |
+| LANG-3 | mise | `node` at one exact `X.Y.Z` in the root mise file. A second pin fails: a `.nvmrc`; a `.node-version`; a `.tool-versions` or second mise file naming node; a `FROM node:` line, or an image named `node` in a `COPY --from=`, a compose `image:`, a workflow `container:` or a devcontainer `image`; a devcontainer `node` feature; a `volta.node` or `volta.extends` in any `package.json`; a `.prototools` naming node; a `setup-node` `node-version` or `node-version-file` in any tracked GitHub Actions file. `package.json`'s `engines` and `devEngines` constrain and do not select, and pass |
 | TS-1, TS-4 | ESLint with typescript-eslint | `recommended`, `strict-type-checked` and `stylistic-type-checked`; `@typescript-eslint/array-type` set to `array-simple`, as the guide writes arrays; `--max-warnings 0` |
 | TS-1, TS-4 | eslint-plugin-svelte | `recommended` |
 | TS-1 | ESLint | `no-restricted-exports` with `restrictDefaultExports` all `true` on `*.ts`, `*.mts` and `*.cts`, except `*.config.ts`, `*.config.mts` and `*.config.cts` |
@@ -72,7 +72,8 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-4 | svelte-check | `--fail-on-warnings` |
 | TS-2 | Prettier with prettier-plugin-svelte | `prettier --check`; `printWidth: 120`, `singleQuote: true`, `semi: true`, `useTabs: false`, `tabWidth: 2`, `endOfLine: 'lf'`; no `.editorconfig` or ignore file read |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
-| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names, each member of `strict` set, `declaration` and `isolatedDeclarations`; a TS9037 finding in a `*.config.ts`, `*.config.mts` or `*.config.cts` file is discarded, as TS-1 excepts that file's default export. svelte-check reads the same options |
+| TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names and each member of `strict` set. svelte-check reads the same options |
+| TS-11 | The TypeScript compiler | `declaration` and `isolatedDeclarations`, in the same run; a TS9037 finding in a `*.config.ts`, `*.config.mts` or `*.config.cts` file is discarded, as TS-1 excepts that file's default export |
 | TS-5 | eslint-plugin-jsdoc | `jsdoc/require-jsdoc` with `publicOnly: true`, `require` for function declarations, arrow functions, function expressions and classes, and `contexts` for interfaces, type aliases, enums, exported variables and `declare function`; `jsdoc/no-types`. A name exported only through an export list (`export { v }`) is held by wise-ci's own ESLint rule |
 | TS-5 | ESLint | `no-restricted-syntax` on `*.svelte`: a component without a `<!-- @component` comment fails |
 | TS-6 | eslint-plugin-no-unsanitized | `no-unsanitized/method` and `no-unsanitized/property` |
@@ -82,7 +83,8 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | COD-3 | @eslint-community/eslint-plugin-eslint-comments | `require-description` and `no-unlimited-disable`: a disable names its rule and carries `-- <reason>` |
 | LANG-6 | ESLint | `complexity` with `max: 15` |
 | TS-7 | npm | A committed `package-lock.json` at each npm workspace root, current with its `package.json` files; no other package manager's lock. No tracked recipe, workflow step, Dockerfile `RUN` line or script installs by any command but `npm ci` (`npm install`, `npm i`, `npm add`, and every `yarn`, `pnpm` or `bun` install fail) |
-| TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; every tier but the system tier in one run, over the repository's own tracked source; a line or branch no measured test reaches fails, read from the run's report, with no threshold |
+| LANG-9 | Vitest | Collects only `*.test.ts` files: a test file named otherwise does not run, and it and the code it tests read unreached |
+| TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; every tier but the system tier in one run, over the repository's own tracked source outside the stated system-test locations, test files included; a line or branch no measured test reaches fails, read from the run's report, with no threshold |
 | LANG-5 | ESLint | `no-warning-comments` with the terms `istanbul ignore`, `v8 ignore` and `c8 ignore` at the comment's start: a coverage-ignore comment fails, since istanbul has no switch to turn its markers off |
 
 - **TS-1's naming options.** `@typescript-eslint/naming-convention`, as shipped:

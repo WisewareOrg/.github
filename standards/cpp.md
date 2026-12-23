@@ -18,78 +18,91 @@ In order of precedence: where two disagree, the earlier one governs.
 ## Rules
 
 - **CXX-1, standards.** Code follows the standards above, in that order. The F´ rules govern
-  flight code. Flight code is code built on F´ that is neither test code nor a language binding;
-  test code and language bindings built on F´ follow the other three. Code is built on F´ when its
-  compile includes, directly or through another header, a header under F´'s framework directory,
-  the one holding `cmake/FPrime.cmake` and `Fw/`. Test code is a file named with the test postfix
-  (CXX-8) and a header that at least one such file includes and no other file includes. A
-  language binding is a unit whose compile includes `Python.h` or a pybind11 header.
-- **CXX-2, language version.** Every compile command names its language version. Code built on F´
-  names C++14, as `c++14` or as `gnu++14`, which F´'s own build sets.
+  flight code. Flight code is code built on F´, the code that uses F´'s framework, that is neither
+  test code nor a language binding; test code and language bindings built on F´ follow the other
+  three. Test code is the test files and the headers only they include. A language binding is
+  code that makes C or C++ callable from another language.
+- **CXX-2, language version.** Each unit is compiled at a language version its build states, and
+  code built on F´ at C++14.
 - **CXX-3, format.** Code is formatted by the formatter, to one format: 4 spaces, wrapped at 120
   characters. It is never formatted by hand.
-- **CXX-4, warnings.** Code compiles with GCC, with the compiler's warnings on and with no warning.
+- **CXX-4, warnings.** Code compiles with the compiler's warnings on and with no warning.
 - **CXX-5, doc comments.** Every declaration in a header has a documentation comment, an
   enumerator included.
 - **CXX-6, analysis.** Code passes static analysis against the standards above (the plan's COD-2,
   COD-3 and SEC-2).
 - **CXX-7, complexity.** The cyclomatic complexity of a function is at most 20.
 - **CXX-8, tests, coverage.** Coverage is measured by line and by branch. A test file is named
-  `*_test` followed by its source extension, as `foo_test.cpp` (LANG-9).
-- **CXX-10, records.** A compiler warning is fixed and never recorded: no tracked C or C++ file
-  holds a `#pragma` or `_Pragma`, `#pragma once` included, and include guards stand in for it. A
-  static-analysis finding may be recorded in a form LANG-11 states: a CodeQL alert by its
-  dismissal, a clang-tidy finding by `// NOLINT(<check>) -- <reason>` or
-  `// NOLINTNEXTLINE(<check>) -- <reason>`.
+  `*_test` followed by its source extension, as `foo_test.cpp`.
+- **CXX-10, pragmas.** No tracked C or C++ file holds a `#pragma` directive or a `_Pragma`
+  operator, `#pragma once` included.
 
 Source: the F´ C++ rules and style guide; JPL D-60411, which requires compiling with all warnings
-enabled and no warning, whose Rule 1 "prohibits the use of #pragma directives" and whose Rule 2
-has code that draws even an erroneous warning rewritten, and *The Power of Ten*, rule 10; JSF AV
-C++ AV 3, "All functions shall have a cyclomatic complexity number of 20 or less"; ISO/IEC 14882
-[dcl.enum], under which an enumerator is declared. Organization decisions: the choice and order of
-the standards, and the selection of AV and CERT rules; the limit of the F´ rules to flight code,
-and its definition; CXX-2's version on every compile command, so every tool that reads the
-compile commands sees it, and `gnu++14` as C++14; CXX-3's format, which is the one F´ publishes,
-applied to all C and C++; CXX-4's one compiler, GCC, whose warning set the row below states;
-CXX-5; CXX-7's figure of 20 in place of LANG-6's 15; CXX-10's departure from JPL Rule 2 for an
-analyser's alert, since a range analysis's false positive on a guard it cannot follow cannot
-always be rewritten away; and the choice of each tool below.
+enabled and no warning, whose Rule 1 "prohibits the use of #pragma directives", so include guards
+take `#pragma once`'s place, and whose Rule 2 gives "minimally" `-Wall -pedantic` and has code that
+draws even an erroneous warning rewritten, and *The Power of Ten*, rule 10; JSF AV C++ AV 3, "All
+functions shall have a cyclomatic complexity number of 20 or less"; ISO/IEC 14882 [dcl.enum], under
+which an enumerator is declared. Organization decisions: the choice and order of the standards, and
+the selection of AV and CERT rules; the F´ style guide made binding on flight code, where the guide
+recommends it to projects; JPL Rule 17 read as covering integer types, as its examples and both
+maintained queries read it; the limit of the F´ rules to flight code, and its definition; CXX-2,
+whose stated version is read from every compile command, so every tool that reads the compile
+commands sees it, with `gnu++14`, which F´'s own build sets, taken as C++14; CXX-3's format, which
+is the one F´ publishes, applied to all C and C++; one compiler, GCC, the LANG-3 pin, whose warning
+set the CXX-4 row states; CXX-5; CXX-7's figure of 20 in place of LANG-6's 15; that a compiler
+warning has no record form (LANG-11), so it is fixed, which JPL Rule 2 requires; the departure from
+JPL Rule 2 under which a CodeQL or clang-tidy finding may be recorded, since a range analysis's
+false positive on a guard it cannot follow cannot always be rewritten away; and the choice of each
+tool below.
 
 ## Tools
 
 | Rule | Tool | Setting |
 |---|---|---|
-| LANG-3 | mise | The compiler distribution at one exact version in the root mise file, one entry whose install provides both the C and the C++ compiler (`conda:gxx`). A second pin fails: a second compiler entry, `conda:gcc` beside `conda:gxx` included; a `FROM gcc:` line; a compiler variable or `toolchainFile` in a `CMakePresets.json` or `CMakeUserPresets.json`; a compiler package in an `environment.yml`; a `*.cmake` file setting `CMAKE_<LANG>_COMPILER`. Every compiler a build's compile commands name reports the pinned version |
+| LANG-3 | mise | The compiler distribution at one exact version in the root mise file, one entry whose install provides both the C and the C++ compiler (`conda:gxx`). A second pin fails: a second compiler entry, `conda:gcc` beside `conda:gxx` included; a `FROM gcc:` line; a compiler variable or `toolchainFile` in a `CMakePresets.json` or `CMakeUserPresets.json`; a compiler package in an `environment.yml`; a `*.cmake` file or a `CMakeLists.txt` setting `CMAKE_<LANG>_COMPILER`; `CC`, `CXX` or `CMAKE_<LANG>_COMPILER` set in a mise `[env]`, a workflow `env:`, a Dockerfile `ENV`, or a recipe or step line; `-DCMAKE_<LANG>_COMPILER=`, `-DCMAKE_TOOLCHAIN_FILE=` or `--toolchain` on a recipe, step or `RUN` line; `CC` or `CXX` set in a Makefile or `*.mk`, a Meson file's `[binaries]`, a Conan profile's `compiler`, or a `.bazelrc`; an image named `gcc` or a `devcontainers/cpp` image in a compose `image:`, a workflow `container:` or a devcontainer `image`; an `aminya/setup-cpp` `compiler`, `gcc`, `llvm` or `clang`, or an `egor-tensin/setup-gcc` `version`, in any tracked GitHub Actions file. Every compiler a build's compile commands name reports the pinned version |
+| CXX-1 | The compile commands | A unit is built on F´ when its compile includes, directly or through another header, a header under the directory that holds `cmake/FPrime.cmake` and `Fw/`; it is a language binding when its compile includes `Python.h` or a pybind11 header; a header is test code when at least one test file includes it and no other file does |
 | CXX-2 | The compile commands | Each entry names a `-std=`; an entry built on F´ names `c++14` or `gnu++14` as its last |
 | CXX-3 | clang-format | `clang-format --dry-run --Werror`; `BasedOnStyle: Chromium`, `IndentWidth: 4`, `ColumnLimit: 120`, `AccessModifierOffset: -2`, `InsertNewlineAtEOF: true` |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
-| CXX-4 | GCC | `-Wall -Wextra -Wconversion -Wfloat-equal -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wvla`, added to each tracked unit's recorded compile command with no `-w` or `-Wno-` that turns one off, and with `-isystem` on a directory of tracked files read as `-I`; a tracked header no unit includes is compiled on its own; a warning located in a tracked file fails |
+| CXX-4 | GCC | `-Wall -Wextra -Wpedantic -Wconversion -Wfloat-equal -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wvla`, added to each tracked unit's recorded compile command with no `-w` or `-Wno-` that turns one off, and with `-isystem` on a directory of tracked files read as `-I`; a tracked header no unit includes is compiled on its own; a warning located in a tracked file fails |
 | CXX-10 | A text search | A `#pragma` or `_Pragma` in a tracked C or C++ file fails |
+| LANG-9 | GoogleTest's XML report | A test case whose source file is tracked and is not named `*_test.c`, `*_test.cc`, `*_test.cpp` or `*_test.cxx` fails |
 | CXX-5 | Doxygen | One pass: `EXTRACT_ALL = YES`, `EXTRACT_PRIVATE = YES`, `GENERATE_XML = YES`, `WARN_AS_ERROR = FAIL_ON_WARNINGS`; a declaration in a tracked header whose brief and detailed descriptions are both empty fails |
 | CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries` | The JSF queries for AV 162, AV 180 and AV 202 |
-| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. The refinements hold CPP-3 for integer types (`basic-int-types`), CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run, since over all code they fail code CXX-1 permits |
+| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. `cpp/jpl-c/heap-memory` (JPL Rule 5) holds CPP-1 for the `malloc` family, with initialization read from a function's name. The refinements hold CPP-3 for integer types other than a system typedef such as `size_t`, which `basic-int-types` exempts, CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run, since over all code they fail code CXX-1 permits |
 | CXX-1, CXX-6 | CodeQL, `codeql/cert-c-coding-standards` | INT33-C and FLP32-C; INT32-C and INT30-C, for AV 203's integer expressions |
 | CXX-7 | CodeQL | The JSF AV Rule 3 query, at its limit of 20 |
 | CXX-6, CXX-7 | CodeQL | The analysis reads the tree as the repository's prepare leaves it, so code typed through fetched headers is analysed; an open alert, at any severity, located in a tracked file fails |
-| CXX-1 | clang-tidy, over flight code | CPP-6 `modernize-use-nullptr`; CPP-8 `cppcoreguidelines-macro-usage`; CPP-10 `cppcoreguidelines-pro-type-reinterpret-cast`; CPP-14 `fuchsia-multiple-inheritance`; CPP-16 `cppcoreguidelines-pro-type-const-cast`; CPP-18 `google-explicit-constructor`; CPP-19 `cppcoreguidelines-init-variables`; CPP-20 `cppcoreguidelines-virtual-class-destructor`; a repository's `.clang-tidy` is not read. A `NOLINT` naming no check or `*`, one with no reason, and any `NOLINTBEGIN` or `NOLINTEND` fail |
-| CXX-1 | GCC, over flight code | CPP-9 `-Wold-style-cast`; CPP-15 `-Wsuggest-override`; CPP-20 `-Wnon-virtual-dtor`; CPP-25 `-fno-exceptions -fno-rtti` |
+| CXX-1 | clang-tidy, over flight code | CPP-6 `modernize-use-nullptr`; CPP-8 `cppcoreguidelines-macro-usage`; CPP-10 `cppcoreguidelines-pro-type-reinterpret-cast`; CPP-14 `fuchsia-multiple-inheritance`; CPP-16 `cppcoreguidelines-pro-type-const-cast`; CPP-18 `google-explicit-constructor`; CPP-19 `cppcoreguidelines-init-variables`; CPP-20 `cppcoreguidelines-virtual-class-destructor`; CPP-3 for floating types, a query-based custom check (`--experimental-custom-checks`) failing a declaration or return type that is `float`, `double` or `long double` other than through `F32` or `F64`; the F´ style guide's naming, `readability-identifier-naming` with `MacroDefinitionCase`, `EnumConstantCase`, `ScopedEnumConstantCase`, `GlobalConstantCase`, `ClassConstantCase` and `StaticConstantCase` `UPPER_CASE`, `VariableCase`, `GlobalVariableCase`, `LocalVariableCase`, `LocalConstantCase`, `ParameterCase`, `ConstantParameterCase`, `MemberCase`, `ClassMemberCase`, `FunctionCase` and `MethodCase` `camelBack`, `MemberPrefix` and `ClassMemberPrefix` `m_`, and `ClassCase`, `StructCase`, `UnionCase`, `EnumCase`, `NamespaceCase`, `TypedefCase` and `TypeAliasCase` `CamelCase`, a constant being a `const` or `constexpr` variable of static storage duration; the guide's static members, `readability-static-accessed-through-instance`; a repository's `.clang-tidy` is not read. A configuration error clang-tidy reports is not a pass. A `NOLINT` naming no check or `*`, one with no reason, and any `NOLINTBEGIN` or `NOLINTEND` fail |
+| CXX-1 | GCC, over flight code | CPP-9 `-Wold-style-cast`; CPP-15 `-Wsuggest-override`; CPP-20 `-Wnon-virtual-dtor`; CPP-25, and CPP-1 for exception machinery, `-fno-exceptions -fno-rtti` |
+| CXX-1 | The compile commands, with CXX-2 and CXX-4 | CPP-5: a flight entry compiles as C++14 with the pinned compiler and no warning |
 | CXX-6 | osv-scanner | `scan source -r --no-ignore --include-git-root --x-no-default-plugins --x-plugins vcs/gitrepo --x-plugins filesystem/vendored` over the tree as the prepare leaves it: a known vulnerability in a dependency checked out as a git clone, or copied under a directory osv-scanner's vendored list names, fails. A record names the clone's directory as its package, in the `GIT` ecosystem |
 | CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage`; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
-| LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file that no unit instantiates fails |
+| LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
 
 - **CXX-9.** No tool decides these, and review holds them: the F´ rules CPP-2, 4, 7, 11, 13, 17, 21
-  to 24, 26 to 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive
+  to 24, 27, 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive
   and not only one at file scope; CPP-25's ban on the standard library; CPP-30, which asks whether
-  an earlier named constant exists; JPL Rules 6 and 8, on task ownership, Rule 10, which is a
-  property of the platform's configuration, and what Rule 1's undefined behaviour leaves after the
-  queries and warnings above; FLP32-C on an unconstrained `sqrt`, `log` or `pow`, which its query
-  under-approximates by design; AV 203 for floating-point expressions, which ESBMC 8.9.0 decides on
-  a plain seed but cannot parse in Eigen code, where the floating-point code it would check is, and
-  for which CBMC's `--float-overflow-check` is not measured; a known vulnerability in a dependency
-  copied without its git history under a directory name osv-scanner's vendored list does not hold;
-  and whether a system test built without `--coverage` runs product code. Looked for:
-  `codeql/cpp-queries` 1.10.2, the coding-standards packs at 2.63.0, F´'s 32 queries, clang-tidy
-  23.1.8's checks, GCC 16.2.0's options, cppcheck 2.23.0, ESBMC 8.9.0, CBMC's and ESBMC's documented
-  checks, and gcovr 8.9's options.
+  an earlier named constant exists; JPL Rules 6 and 8, on task ownership, and Rule 10, which is a
+  property of the platform's configuration; FLP32-C on an unconstrained `sqrt`, `log` or `pow`,
+  which its query under-approximates by design; a known vulnerability in a dependency copied
+  without its git history under a directory name osv-scanner's vendored list does not hold;
+  whether a system test built without `--coverage` runs product code; and, for a test a plain CTest
+  `add_test` runs, whether its source carries the test postfix, since CTest's report names no
+  source. Looked for: `codeql/cpp-queries` 1.10.2, the coding-standards packs at 2.63.0, F´'s 32
+  queries, clang-tidy 23.1.8's checks, GCC 16.2.0's options, cppcheck 2.23.0, ESBMC 8.9.0, CBMC's
+  and ESBMC's documented checks, gcovr 8.9's options, and CTest's JUnit fields and the compile
+  database.
+- **Held by no check.** A tool decides each of these in part or in whole, and no check named
+  here runs it: AV 203 for floating-point expressions, whose overflow CBMC 6.11.0's
+  `--float-overflow-check` decides for a harness and is unmeasured on Eigen code, where ESBMC 8.9.0
+  fails to parse, and whose underflow no static tool decides; what JPL Rule 1's undefined behaviour
+  leaves after the queries and warnings above, which ASan and UBSan in the measured test build
+  decide on every executed path, unmeasured; CPP-1's `new` and `delete` after initialization,
+  which a call-graph query decides once initialization is defined; CPP-3 for a system typedef such
+  as `size_t` away from an external interface; and the F´ style guide's `this->` for an instance
+  member, its class-name access to a static member from inside the class, its Pascal case for FPP
+  names, and its module directory layout, each decidable over the compiler's or FPP's own reading
+  of the code.
 
 Source: the documentation of each tool.

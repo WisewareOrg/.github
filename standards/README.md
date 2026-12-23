@@ -24,17 +24,12 @@ Each language standard applies these and does not restate them.
 - **LANG-1, scope.** A standard applies to every tracked file in its language, in every
   repository, tests included, unless a rule says otherwise.
 - **LANG-2, one configuration.** Every repository uses the settings its language standard states,
-  unchanged apart from the names of its own paths. A repository adds no rule, turns no rule off
-  and exempts no file. A single finding may still be recorded where it occurs, with its reason
-  (the plan's COD-3 and SEC-2), in a form LANG-11 states.
-- **LANG-3, toolchain.** A repository pins one exact version of the language's toolchain, and the
-  automated dependency update keeps it at the latest stable release. The toolchain is what
-  compiles or runs the language's code; a tool that checks, formats, tests or installs code is
-  pinned under LANG-4. The pin is one tracked place, and the checks and the measured tests run the
-  version it names. Any other tracked file that names the toolchain, at a version or at none, in a
-  form a version manager, a build or a container build reads, is a second pin and fails, even at
-  an equal value. A declaration of the versions the code supports selects nothing and is not a
-  pin. Each language standard's LANG-3 row names the pin and the forms that fail.
+  unchanged apart from the names of its own paths: it adds no rule, turns no rule off and exempts
+  no file.
+- **LANG-3, toolchain.** A repository names one exact version of each language's toolchain in one
+  tracked place, and no other tracked file selects that toolchain, at any version. The toolchain
+  is what compiles or runs the language's code; a tool that checks, formats, tests or installs
+  code is pinned under LANG-4.
 - **LANG-4, pins.** Every tool a standard names is pinned to an exact version (the plan's COD-4).
 - **LANG-5, coverage.** Coverage counts the unit, integration and contract tests; the system
   tier tests the product as built for release and is not measured (the plan's TST-14). Every
@@ -49,37 +44,72 @@ Each language standard applies these and does not restate them.
   item is at most 120 characters.
 - **LANG-8, proof.** A setting stated in a standard is relied on once the check that applies it
   has been seen to fail and to pass (the plan's CHK-2).
-- **LANG-9, where tests are.** A test file is named with a test postfix its language's standard
-  names, and a unit test sits beside the unit it tests. A repository states
-  where its system tests are, in its `wise-ci.toml`; no rule sets any other location.
+- **LANG-9, test names.** A test file is named with a test postfix its language's standard names.
 - **LANG-10, encoding.** Every tracked file in an accepted language is UTF-8.
-- **LANG-11, records.** A finding is recorded in one of these forms, each naming the one finding
-  and giving its reason:
-  - inline, on the line of the finding: the tool's own documented form where it has one
-    (`#nosec <rule> -- <reason>`, `// eslint-disable-next-line <rule> -- <reason>`,
-    `# shellcheck disable=<code> # <reason>`), and otherwise the record followed by
-    ` -- <reason>` (`# noqa: <code> -- <reason>`, `// NOLINT(<check>) -- <reason>`,
-    `# zizmor: ignore[<audit>] -- <reason>`, `# gitleaks:allow -- <reason>`). A
-    `.gitleaksignore` entry has its reason on a `#` line directly above it;
-  - for a CodeQL alert, its dismissal with a comment giving the reason. A security alert is
-    dismissed as a false positive, used in tests or mitigated, with the reason it cannot be
-    exploited, and never as won't fix;
-  - for a known vulnerability in a dependency, an entry in the repository's `wise-ci.toml` naming
-    the advisory, the package and the reason it cannot be exploited. An entry that matches no
-    finding fails.
+- **LANG-11, records.** A finding that is not fixed is recorded in the form the table below gives
+  its tool, naming the one finding and giving its reason (the plan's COD-3). A tool the table does
+  not list has no record form, and its finding is fixed.
+- **LANG-12, toolchain updates.** Each toolchain pin is kept at the toolchain's latest stable
+  release.
+- **LANG-13, unit tests.** A unit test sits beside the unit it tests.
+- **LANG-14, system tests.** A repository states where its system tests are, in its
+  `wise-ci.toml`.
+- **LANG-15, security dismissals.** A security alert is dismissed only as a false positive, used
+  in tests or mitigated, with the reason it cannot be exploited.
+- **LANG-16, stale dependency records.** A repository's `wise-ci.toml` holds no dependency entry
+  that matches no finding.
+
+| Tool | Record | What holds its form and reason |
+|---|---|---|
+| ruff | `# noqa: <code> -- <reason>` | The check's own predicate; ruff `PGH004` and `RUF100` (python.md) |
+| ty | `# ty: ignore[<rule>] -- <reason>` | The check's own predicate; ty's `unused-ignore-comment` and `blanket-ignore-comment` (python.md) |
+| golangci-lint | `//nolint:<linter> // <reason>` | nolintlint (go.md) |
+| gosec | `#nosec <rule> -- <reason>` | gosec's `nosec-require-rules` and `nosec-require-justification` (go.md) |
+| ESLint and its plugins | `// eslint-disable-next-line <rule> -- <reason>` | eslint-comments (typescript.md) |
+| ShellCheck | `# shellcheck disable=<code> # <reason>` | The check's own predicate (shell.md) |
+| clang-tidy | `// NOLINT(<check>) -- <reason>` or `// NOLINTNEXTLINE(<check>) -- <reason>` | The check's own predicate (cpp.md) |
+| zizmor | `# zizmor: ignore[<audit>] -- <reason>` | The check's own predicate |
+| gitleaks | `# gitleaks:allow -- <reason>`, or a `.gitleaksignore` entry with its reason on a `#` line directly above it | The check's own predicate |
+| CodeQL | The alert's dismissal, with a comment giving the reason | The code-scanning check: a dismissed alert whose comment is empty fails |
+| pip-audit, govulncheck, `npm audit`, osv-scanner | An entry in the repository's `wise-ci.toml` naming the advisory, the package and the reason it cannot be exploited | Each language's audit check: a vulnerability no entry names, and an entry with no reason, fail |
+
+zizmor and gitleaks run over every repository, whatever its languages, so their forms are stated
+here.
 
 Source: NPR 7150.2D §3.7.5 (SWE-220), which requires safety-critical components to "have a
 cyclomatic complexity value of 15 or lower"; the Go specification, "Source code is Unicode text
 encoded in UTF-8", and PEP 3120, which makes UTF-8 Python's source encoding; the plan's SEC-2,
 which admits two outcomes for a security finding, fixed or shown not exploitable, so won't fix
-records neither. Organization decisions: LANG-2; LANG-3; LANG-6's application of that figure to
-all code; LANG-7, whose exception is for an item that cannot be split, such as a URL; LANG-9;
-LANG-10's application to every accepted language; LANG-11's forms; and the list of accepted
-languages.
+records neither. Organization decisions: LANG-2; LANG-3, under which a declaration of the
+versions the code supports selects nothing and passes; LANG-12; LANG-6's application of that
+figure to all code; LANG-7, whose exception is for an item that cannot be split, such as a URL;
+LANG-9; LANG-13, which sets no other location for a test, and LANG-14, which leaves where a
+repository's system tests are to the repository; LANG-10's application to every accepted
+language; LANG-11's forms; LANG-15; LANG-16; and the list of accepted languages.
 
-No tool decides these, and review holds them: whether a record's reason is true, and whether a
-security dismissal's comment shows why the flaw cannot be exploited (a check decides that the
-reason is there); that a unit test sits beside its own unit, since a check cannot tell a unit test
-from an integration test, which has no single unit; and which tier a test belongs to (the plan's
-TST-3). That a pin is the latest stable release is the automated update's duty, and no check
-compares it with the newest release.
+## Tools
+
+| Rule | Tool | Setting |
+|---|---|---|
+| LANG-3 | Each language's toolchain check | The pin and the forms that fail are each language standard's LANG-3 row |
+| LANG-12 | Renovate, with the organization's shared preset | Proposes each stable release of a pinned toolchain as an update |
+| LANG-9 | Each language's test runner | Each language standard's LANG-9 row |
+| LANG-10 | A UTF-8 decode, in each language's static check | A tracked file of the language that does not decode as UTF-8 fails |
+| LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails; a stated location that holds no tracked file fails; a test under a stated location is not measured |
+| LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails |
+| LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails |
+
+No tool decides these, and review holds them, since each is a judgement of what code or text
+means: whether a record's reason is true, and whether a security dismissal's comment shows why the
+flaw cannot be exploited (a check decides that the reason is there); that a unit test sits beside
+its own unit (LANG-13), since an integration test has no single unit and no test runner records a
+test's tier; which tier a test belongs to (the plan's TST-3), and so whether every system test is
+under a stated location (LANG-14). Looked for: a marker or convention of a test's tier in the
+tree (none), the test runners' selection options (they say what runs, not its tier), and import
+heuristics (unsound, since the lower tiers start the product as a child process).
+
+That no install command, `PATH` change or wrapper selects a second toolchain (LANG-3) is held by
+review, since those forms are open; each language standard's LANG-3 row names every form a check
+decides. Looked for: the files mise, asdf, proto, pyenv, goenv, gvm, nvm and Volta read; the
+package managers' manifests; the toolchains' setup actions; image names; and the toolchains' own
+selection variables.

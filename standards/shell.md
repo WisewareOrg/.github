@@ -27,11 +27,9 @@ published guide, and the rules a check decides come from the linter's published 
   language.
 - **SH-4, format.** Scripts are formatted by the formatter, with 2 spaces of indentation, and
   never by hand.
-- **SH-5, error handling.** A bash script's first command is `set -euo pipefail`. A POSIX `sh`
-  script's first command is `set -eu`. A library, a `.sh` file that is not executable and is only
-  sourced, runs under the options of the script that sources it, and sets none. A workflow step
-  that runs shell runs under `shell: bash`, declared on the step or as its job's or workflow's
-  default, which runs it with `-e` and `pipefail`.
+- **SH-5, error handling.** A bash script's first command is `set -euo pipefail`, and a POSIX
+  `sh` script's first command is `set -eu`. A library, a `.sh` file that is not executable and is
+  only sourced, is exempt.
 - **SH-6, lint.** Scripts pass the linter (the plan's COD-3).
 - **SH-7, where shell lives.** A `just` recipe or a workflow step holds plain commands, one to a
   line, and may chain them with `&&`. Anything with a variable, a pipe, a condition, a loop or an
@@ -42,43 +40,47 @@ published guide, and the rules a check decides come from the linter's published 
   a shell is outside this rule.
 - **SH-8, tests.** Scripts are tested with bats-core. A script is tested under the shell it runs
   in. Coverage is measured by line, under bash, which is what the coverage tool traces. A test
-  file is a `.bats` file (LANG-9).
+  file is a `.bats` file.
 - **SH-9, test files.** A bats test file follows the framework's form. SH-3 and SH-5 do not apply
   to it; the framework sets `-e` for every test.
-- **SH-11, interpreter line.** An executable bash script's first line is `#!/usr/bin/env bash`,
-  so the bash first on the `PATH`, which is the pinned one in every check and test, runs it.
+- **SH-11, interpreter line.** An executable bash script's first line is `#!/usr/bin/env bash`.
+- **SH-12, workflow steps.** A workflow step that runs shell runs under `shell: bash`, declared on
+  the step or as its job's or workflow's default.
 
-Source: the Google Shell Style Guide §1.1, "Bash is the only shell scripting language permitted
-for executables", "Executables must start with `#!/bin/bash` and minimal flags" and "Use set to
-set shell options"; §1.2, "If you are writing a script that is more than 100 lines long, or that
-uses non-straightforward control flow logic, you should rewrite it in a more structured language
-*now*" and "Shell should only be used for small utilities or simple wrapper scripts"; §2.1,
-"Libraries must have a .sh extension and should not be executable"; §4.4, "TODOs should include
-the string TODO in all caps"; §8.3, "Constants and anything exported to the environment should be
-capitalized, separated with underscores, and declared at the top of the file"; §8.6, "Put all
-functions together in the file just below constants. Don't hide executable code between
-functions"; §5.1, "Indent 2 spaces. No
-tabs."; §5.7, "Always quote strings containing variables, command substitutions, spaces or shell
-meta characters"; §6.6, "`eval` should be avoided". The Bash Reference Manual and the POSIX Shell
-Command Language, for what `-e`, `-u` and `pipefail` do. Organization decisions: POSIX `sh` in
-SH-2, where the guide permits bash only; a line of 120 characters, where the guide says 80; SH-3
-as a requirement, where the guide says "should"; SH-5, which the guide does not require, and its
-place as the first command, since a command before it runs without the options; SH-7; SH-9;
-SH-11, which departs from §1.1's `#!/bin/bash` so that the pinned bash, and not the host's, runs a
-script a test starts; for §8.6, an `if`, `case`, `&&` or `||` command before the first function is
-not examined, because the guide's own §8.3 example needs one; for §8.3, a constant set at runtime
+Source: the Google Shell Style Guide §1.1, "Bash is the only shell scripting language permitted for
+executables", "Executables must start with `#!/bin/bash` and minimal flags" and "Use set to set
+shell options"; §1.2, "If you are writing a script that is more than 100 lines long, or that uses
+non-straightforward control flow logic, you should rewrite it in a more structured language *now*"
+and "Shell should only be used for small utilities or simple wrapper scripts"; §2.1, "Libraries must
+have a .sh extension and should not be executable", so a library runs under the options of the
+script that sources it; §4.4, "TODOs should include the string TODO in all caps"; §8.3, "Constants
+and anything exported to the environment should be capitalized, separated with underscores, and
+declared at the top of the file"; §8.6, "Put all functions together in the file just below
+constants. Don't hide executable code between functions"; §5.1, "Indent 2 spaces. No tabs."; §5.7,
+"Always quote strings containing variables, command substitutions, spaces or shell meta characters";
+§6.6, "`eval` should be avoided". The Bash Reference Manual and the POSIX Shell Command Language,
+for what `-e`, `-u` and `pipefail` do. Organization decisions: POSIX `sh` in SH-2, where the guide
+permits bash only; a line of 120 characters, where the guide says 80; SH-3 as a requirement, where
+the guide says "should"; SH-5, which the guide does not require, and its place as the first command,
+since a command before it runs without the options; SH-7; SH-9; SH-11, which departs from §1.1's
+`#!/bin/bash` so that the bash first on the `PATH`, and not the host's, runs a script a test starts;
+SH-12, under which a step runs with `-e` and `pipefail`; LANG-3's reach, bash only, since no route
+pins a POSIX `sh`; LANG-5 for shell, which departs from LANG-5's "tests included" as stated below;
+LANG-6's count, which is McCabe's, applied to shell's constructs, since no standard defines how to
+count shell's complexity; for §8.6, an `if`, `case`, `&&` or `||` command before the first function
+is not examined, because the guide's own §8.3 example needs one; for §8.3, a constant set at runtime
 is made readonly anywhere at the top level, where the guide says immediately; for §4.4, the
 identifier after `TODO` is any non-empty token, a username or a tracker reference, where the guide
 names the person with the best context, since no file carries an owner's name; a bats `@test` is a
-declaration, not executable code; a lowercase name another program reads from the environment is
-a recorded finding; §8.3's preference for `readonly` or `export` over `declare` is not held; and
-the choice of each tool below.
+declaration, not executable code; a lowercase name another program reads from the environment is a
+recorded finding; §8.3's preference for `readonly` or `export` over `declare` is not held; and the
+choice of each tool below.
 
 ## Tools
 
 | Rule | Tool | Setting |
 |---|---|---|
-| LANG-3 | mise | `bash` at one exact `X.Y.Z` in the root mise file; a `.tool-versions` or second mise file naming bash fails. LANG-3 reaches bash only: no route pins a POSIX `sh`, and a script SH-8 runs under `sh` is in its verdict run, not its measured run. The pin governs the shell the checks and the tests run under, and SH-11 makes it the bash a test's script runs under; a POSIX `sh` script runs the host's `sh` |
+| LANG-3 | mise | `bash` at one exact `X.Y.Z` in the root mise file; a `.tool-versions` or second mise file naming bash fails, and so do an image named `bash` in a `FROM`, a compose `image:`, a workflow `container:` or a devcontainer `image`, and a `just` `set shell` that names bash by a path. The checks and the tests run under the pinned bash, and a script whose first line SH-11 states runs under it too; a POSIX `sh` script's tests run it under the host's `sh` |
 | SH-4 | shfmt | `shfmt -d -i 2 -ci -bn`, which its manual says closely resembles the Google style; the root `.editorconfig` states the same for every shell file, so an editor's shfmt writes that format |
 | SH-1, SH-6 | ShellCheck | `shellcheck -x`, every default check, and the optional `require-double-brackets` (SC2292, bash only), `check-extra-masked-returns` (SC2312) and `check-set-e-suppressed` (SC2310, SC2311), over every tracked script. A disable is `# shellcheck disable=<code> # <reason>`; `disable=all` fails |
 | SH-1 | The check's own predicates, over shfmt's syntax tree | Each of these fails: a function name outside `^[a-z][a-z0-9_]*(::[a-z][a-z0-9_]*)*$` (§8.1); a script that defines a function other than `main` and does not define `main` last and call it as `main "$@"` on its last line that is not a comment (§8.7); a call of `eval` (§6.6) or `alias` (§7); a file with no comment before its first command (§4.1); a shell file whose name does not end in `.sh`, unless it is executable and has no extension (§2.1); a constant (`readonly`, `declare -r`) or an exported variable (`export`, `declare -x`) whose name does not match `^[A-Z][A-Z0-9_]*$`, and a constant declared below the first function (§8.3); an uppercase variable assigned outside a function and never made `readonly` or exported (§8.3); a statement between two functions, and, before the first function, a simple command other than an assignment, `set`, `source`, `.`, `shopt`, `readonly`, `export` or `unset`, or a `for`, `while` or `until` loop (§8.6); a comment that holds `TODO` and not `TODO(<identifier>):`, or `todo` in any other case followed by `(` or `:` (§4.4) |
@@ -86,19 +88,26 @@ the choice of each tool below.
 | SH-2 | The check's own predicate | A script whose first line names an interpreter other than `bash` or `sh` fails |
 | SH-11 | The check's own predicate | A tracked file git records as executable (`100755`) whose interpreter is bash and whose first line is not `#!/usr/bin/env bash` fails |
 | SH-3 | A line count | A script of more than 100 lines fails, every line counted: code, comments and blank lines |
-| SH-5 | The check's own predicates | A script whose first command, read from shfmt's syntax tree, is not its `set` line fails, a library excepted; a workflow step that runs shell under anything but `shell: bash` fails |
+| SH-5 | The check's own predicate | A script whose first command, read from shfmt's syntax tree, is not its `set` line fails, a library excepted; a non-executable `.sh` file that a tracked recipe, step or script runs as the argument of `bash` or `sh`, or as `./`, is not a library |
+| SH-12 | The check's own predicate | A workflow step that runs shell under anything but `shell: bash` fails |
 | SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&`, or a second command fails |
 | LANG-6 | The check's own count, over shfmt's syntax tree | Per function: 1, plus each `if` and `elif`, `for`, `while` and `until`, each `case` item, and each `&&` and `||`; 15 passes and 16 fails |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
-| SH-8 | bats-core | The test runner |
-| SH-8, LANG-5 | bashcov 4.0.3 | Line coverage, with each script of the measured run under the pinned bash; a line no measured test reaches fails |
+| SH-8 | bats-core | The test runner; each test runs once as written, under the shell its script names |
+| LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs, and the code it tests reads unreached |
+| SH-8, LANG-5 | bashcov 4.0.3 | The tests run a second time under bashcov, with every script they start, POSIX `sh` ones included, run under the pinned bash; a line of a tracked shell file outside the stated system-test locations that no test reaches fails |
+| LANG-5 | A text search | A comment holding `:nocov:`, the exclusion marker of SimpleCov, through which bashcov reports, fails |
 
-- **SH-10.** No tool decides these, and review holds them: the guide's use of STDERR for errors
-  (§3.1), whether a comment says enough, whether a name is descriptive, and builtins against
-  external commands (§9.2); whether a script's control flow is straightforward (SH-3); whether a
-  POSIX `sh` script runs where bash is not available, which nothing in the repository records
-  (SH-2); and whether a non-executable `.sh` file is only sourced (SH-5). No standard defines
-  how to count shell's complexity, so LANG-6's count is McCabe's, applied to shell's constructs
-  as an organization decision.
+- **SH-10.** No tool decides these, and review holds them: that an error message goes to STDERR
+  (§3.1); whether a comment says enough; whether a name is descriptive; an external command used
+  where a builtin exists, beyond what ShellCheck's checks decide (§9.2); whether a script's control
+  flow is straightforward beyond LANG-6's count (SH-3); that a script written for POSIX `sh` needs
+  it because it runs where bash is not available, which nothing in the repository records (SH-2);
+  and that a non-executable `.sh` file is not run by anything outside the tracked files (SH-5).
+  Looked for: ShellCheck 0.12.0 with every default and all twelve optional checks, shfmt 3.15.0,
+  bashate 2.1.1 and lizard 1.26.2.
+- **LANG-5 for shell.** A `.bats` file is not in the measured population: bats runs a translated
+  copy of each test file, so the coverage tool sees the copy and not the file. This departs from
+  LANG-5's "tests included".
 
 Source: the documentation of each tool.
