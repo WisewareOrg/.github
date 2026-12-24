@@ -65,8 +65,8 @@ the guide says "should"; SH-5, which the guide does not require, and its place a
 since a command before it runs without the options; SH-7; SH-9; SH-11, which departs from §1.1's
 `#!/bin/bash` so that the bash first on the `PATH`, and not the host's, runs a script a test starts;
 SH-12, under which a step runs with `-e` and `pipefail`; LANG-3's reach, bash only, since no route
-pins a POSIX `sh`, and only in a repository that tracks a shell file; LANG-5 for shell, a departure
-stated below;
+pins a POSIX `sh`; LANG-3's reach to a repository that tracks a shell file; LANG-5 for shell, a
+departure stated below;
 LANG-6's count, which is McCabe's, applied to shell's constructs, since no standard defines how to
 count shell's complexity; for §8.6, an `if`, `case`, `&&` or `||` command before the first function
 is not examined, because the guide's own §8.3 example needs one; for §8.3, a constant set at runtime
