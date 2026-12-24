@@ -120,6 +120,10 @@ choice of each tool below.
   0.17.8, every rule read; pycodestyle 2.15.0; pylint 4.2.1; pydoclint 0.12.0; flake8-docstrings
   1.7.0; docformatter 1.7.8; refurb 2.3.1; codespell 2.4.3 and typos 1.53.0, which decide spelling
   and not grammar.
+- **PY-6 and PY-10.** No tool decides this, and review holds it: an install of the project by a
+  command a Python or shell script builds at run time, since no static tool decides what a program
+  will build when it runs. Looked for: Python's `ast` and shfmt 3.15.0's syntax tree, which read a
+  command written as a literal and not one held in a name or a variable.
 
 Source: the documentation of each tool; `ruff format` holds PEP 8's indentation, whitespace,
 blank-line and trailing-comma parts, since ruff's `E1`, `E2` and `E3` rules are preview and not
