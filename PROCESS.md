@@ -178,7 +178,9 @@ Every repository uses these four tiers, by these names.
 
 - **TST-14.** Coverage is a measurement, never evidence. It shows that code was executed, not that
   it was checked. It is measured by line, and by branch where the language's tools measure
-  branches, over the tests of every tier on a revision on which they have all run.
+  branches, over the unit, integration and contract tests. The system tier tests the product as
+  built for release and is not measured; code is built so that the other three tiers can reach
+  all of it.
 - **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of three
   things. Something was overbuilt, and the code is removed. Something was underspecified, and the
   missing case is added to the requirement or the test cases. Or the tests cannot yet reach code
