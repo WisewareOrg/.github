@@ -35,7 +35,9 @@ from the published rule sets of the tools.
   install uses the lock as committed.
 - **TS-8, tests.** Tests are run by Vitest, and coverage is measured by line and by branch; a
   browser test, of the system tier, is run by Playwright. A test file is named `*.test.ts`, a test
-  Vitest runs, or `*.spec.ts`, a browser test Playwright runs.
+  Vitest runs, or `*.spec.ts`, a browser test Playwright runs. A `vitest.config.*` or
+  `playwright.config.*` file, which its runner loads for tests alone, is the test framework's
+  file (LANG-17).
 - **TS-9, compiler versions.** Types are checked with the latest stable TypeScript. The linter and
   the Svelte checker run on the latest TypeScript they support. Both versions are pinned.
 - **TS-11, exported types.** An exported declaration carries the explicit type annotations the
@@ -50,9 +52,10 @@ option is enabled"; the TypeScript configuration reference, which says `strict` 
 since TypeScript 6.0 and lists the checks in TS-3 as off by default; typescript-eslint, which says
 its rule sets enable no formatting rules. Organization decisions: a line of 120 characters, where
 the guide's column limit is 80; the checks in TS-3 beyond `strict`; TS-5's requirement on every
-exported name; the scope of TS-6; TS-7; TS-8's two postfixes, one for each runner, and Playwright
-for the system tier's browser tests; TS-9; the default export of a tool's configuration file, which
-the tool loads by that export; and the choice of each tool below.
+exported name; the scope of TS-6; TS-7; TS-8's two postfixes, one for each runner, and its naming
+of each runner's configuration file, and Playwright for the system tier's browser tests; TS-9; the
+default export of a tool's configuration file, which the tool loads by that export; and the choice
+of each tool below.
 
 ## Tools
 
@@ -83,6 +86,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-6 | CodeQL | The JavaScript and TypeScript analysis, in every repository that holds either |
 | TS-6 | `npm audit` | Any vulnerability fails |
 | COD-3 | @eslint-community/eslint-plugin-eslint-comments | `require-description` and `no-unlimited-disable`: a disable names its rule and carries `-- <reason>` |
+| COD-3 | ESLint | `linterOptions.reportUnusedDisableDirectives: 'error'`: a disable that suppresses no finding fails |
 | LANG-6 | ESLint | `complexity` with `max: 15` |
 | TS-7 | npm | A committed `package-lock.json` at each npm workspace root, current with its `package.json` files; no other package manager's lock. No tracked recipe, workflow step, Dockerfile `RUN` line or script installs by any command but `npm ci` (`npm install`, `npm i`, `npm add`, and every `yarn`, `pnpm` or `bun` install fail) |
 | LANG-9 | Vitest | Collects only `*.test.ts` files: no other file runs under Vitest, and a test file named with neither postfix is product code, so it and the code it tests read unreached |

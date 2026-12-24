@@ -72,6 +72,7 @@ choice of each tool below.
 | LANG-6 | ruff, linter | `lint.select` holds `C901`; `lint.mccabe.max-complexity = 15` |
 | COD-3 | ruff, linter | `lint.select` holds `PGH004`, so a `# noqa` names its rule, and `RUF100`, so a `# noqa` that suppresses nothing fails |
 | PY-6 | uv | Each project's `uv.lock` is committed at its workspace root and current with its `pyproject.toml` (`uv lock --check`); a tracked `uv.lock` that belongs to no project fails. No tracked recipe, workflow step, Dockerfile `RUN` line or script changes the lock: `uv lock` without `--check`, `uv add`, `uv remove`, and any uv command with `--upgrade`, `-U`, `--upgrade-package` or `-P` fail |
+| PY-6, PY-10 | The check's own predicate | An install of the project by `pip install`, `pip3 install`, `python -m pip install`, `python3 -m pip install` or `uv pip install` in a tracked Dockerfile `RUN` line, recipe or workflow step fails, since it bypasses the lock and can install development dependencies. A target is the project when it is a path to a tracked uv project or names a tracked uv project's `[project] name`; a target that is not a literal fails |
 | PY-10 | The check's own predicate | A Dockerfile `RUN` line that runs `uv sync` without `--no-dev` fails |
 | PY-12 | The check's own predicate | A tracked Python file whose first line is an interpreter line that does not start `#!/usr/bin/env ` fails |
 | PY-7 | pytest | The test runner |
@@ -85,11 +86,12 @@ choice of each tool below.
   `[tool.poetry.dependencies]` or `[tool.pixi]`; a `FROM python:` line; a devcontainer image
   `python:`; an `actions/setup-python` `python-version` or `python-version-file` in any tracked
   GitHub Actions file; an `astral-sh/setup-uv` `python-version`; `UV_PYTHON` set in a mise
-  `[env]`, a workflow `env:`, or a recipe or step line; uv's `--python` or `-p` on a recipe, step
-  or `RUN` line; an image whose name or tag names Python (`python:` under any registry, a
-  `uv:python3.13-…` tag, a `devcontainers/python` image) in a `FROM`, a `COPY --from=`, a compose
-  `image:`, a workflow `container:` or `services:` entry, or a devcontainer `image`; a devcontainer
-  `python` feature; a `.prototools` naming `python`. `requires-python` states a floor and passes.
+  `[env]`, a workflow `env:`, or a recipe or step line; uv's `--python` or `-p`, through `uvx` as
+  through `uv`, on a recipe, step or `RUN` line; an image whose name or tag names Python (`python:`
+  under any registry, a `uv:python3.13-…` tag, a `devcontainers/python` image) in a `FROM`, a
+  `COPY --from=`, a compose `image:`, a workflow `container:` or `services:` entry, or a
+  devcontainer `image`; a devcontainer `python` feature; a `.prototools` naming `python`.
+  `requires-python` states a floor and passes.
 - **PY-8.** `S101` is ignored because tests are written with `assert`. `S603` is ignored because it
   fires on every subprocess call and cannot tell a safe one from an unsafe one; the rules for
   running a shell and for building a command from input stay, and CodeQL traces whether input
@@ -118,11 +120,6 @@ choice of each tool below.
   0.17.8, every rule read; pycodestyle 2.15.0; pylint 4.2.1; pydoclint 0.12.0; flake8-docstrings
   1.7.0; docformatter 1.7.8; refurb 2.3.1; codespell 2.4.3 and typos 1.53.0, which decide spelling
   and not grammar.
-- **Held by no check.** An install of the project by `pip install` or `uv pip install` in a tracked
-  Dockerfile, recipe or step, which bypasses the lock (PY-6) and can install development
-  dependencies (PY-10): a check over the commands' first words decides it, and none runs it:
-  WisewareOrg/wise-ci issue 175 "Give a check to each decidable rule the standards list as held by
-  no check".
 
 Source: the documentation of each tool; `ruff format` holds PEP 8's indentation, whitespace,
 blank-line and trailing-comma parts, since ruff's `E1`, `E2` and `E3` rules are preview and not

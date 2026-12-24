@@ -32,12 +32,13 @@ published guide, and the rules a check decides come from the linter's published 
   only sourced, is exempt.
 - **SH-6, lint.** Scripts pass the linter (the plan's COD-3).
 - **SH-7, where shell lives.** A `just` recipe or a workflow step holds plain commands, one to a
-  line, and may chain them with `&&`. Anything with a variable, a pipe, a condition, a loop or an
-  error branch is a script file. A variable is any of the shell's own expansions or assignments:
-  a parameter expansion, a command, arithmetic or process substitution, or an assignment. A
-  `just` `{{…}}` or an Actions `${{ … }}` expression is substituted before the shell runs and is
-  not one. A `just` recipe with a shebang line is a script, and fails. A step whose `shell` is not
-  a shell is outside this rule.
+  line, and may chain them with `&&`. A line is a logical line: a physical line joined with the
+  next while it ends in a backslash. A redirection to a literal path leaves a command plain.
+  Anything with a variable, a pipe, a condition, a loop or an error branch is a script file. A
+  variable is any of the shell's own expansions or assignments: a parameter expansion, a command,
+  arithmetic or process substitution, or an assignment. A `just` `{{…}}` or an Actions `${{ … }}`
+  expression is substituted before the shell runs and is not one. A `just` recipe with a shebang
+  line is a script, and fails. A step whose `shell` is not a shell is outside this rule.
 - **SH-8, tests.** Scripts are tested with bats-core. A script is tested under the shell it runs
   in. A test file is a `.bats` file.
 - **SH-9, test files.** A bats test file follows the framework's form. SH-3 and SH-5 do not apply
@@ -79,9 +80,9 @@ choice of each tool below.
 
 | Rule | Tool | Setting |
 |---|---|---|
-| LANG-3 | mise | `bash` at one exact `X.Y.Z` in the root mise file; a `.tool-versions` or second mise file naming bash fails, and so do an image named `bash` in a `FROM`, a compose `image:`, a workflow `container:` or a devcontainer `image`, and a `just` `set shell` that names bash by a path. The checks and the tests run under the pinned bash, and a script whose first line SH-11 states runs under it too; a POSIX `sh` script's tests run it under the host's `sh` |
+| LANG-3 | mise | `bash` at one exact `X.Y.Z` in the root mise file; a `.tool-versions` or second mise file naming bash fails, and so do an image named `bash` in a `FROM`, a compose `image:`, a workflow `container:` or a devcontainer `image`, and a `just` `set shell` that names bash by a path. The checks and the tests run under the pinned bash, and a script whose first line SH-11 states runs under it too; a POSIX `sh` script's tests run it under the host's `sh`. The pin is required of a repository that tracks a shell file; one whose shell lives only in `just` recipes and workflow steps need not pin bash |
 | SH-4 | shfmt | `shfmt -d -i 2 -ci -bn`, which its manual says closely resembles the Google style; the root `.editorconfig` states the same for every shell file, so an editor's shfmt writes that format |
-| SH-1, SH-6 | ShellCheck | `shellcheck -x`, every default check, and the optional `require-double-brackets` (SC2292, bash only), `check-extra-masked-returns` (SC2312) and `check-set-e-suppressed` (SC2310, SC2311), over every tracked script. A disable is `# shellcheck disable=<code> # <reason>`; `disable=all` fails |
+| SH-1, SH-6 | ShellCheck | `shellcheck -x`, every default check, and the optional `require-double-brackets` (SC2292, bash only), `check-extra-masked-returns` (SC2312) and `check-set-e-suppressed` (SC2310, SC2311), over every tracked script. A disable is `# shellcheck disable=<code> # <reason>`; `disable=all` fails; a disable that suppresses no finding of a code it names, in the scope it covers, fails, which ShellCheck does not report, so the check's own predicate runs ShellCheck with the directive removed |
 | SH-1 | The check's own predicates, over shfmt's syntax tree | Each of these fails: a function name outside `^[a-z][a-z0-9_]*(::[a-z][a-z0-9_]*)*$` (§8.1); a script that defines a function other than `main` and does not define `main` last and call it as `main "$@"` on its last line that is not a comment (§8.7); a call of `eval` (§6.6) or `alias` (§7); a file with no comment before its first command (§4.1); a shell file whose name does not end in `.sh`, unless it is executable and has no extension (§2.1); a constant (`readonly`, `declare -r`) or an exported variable (`export`, `declare -x`) whose name does not match `^[A-Z][A-Z0-9_]*$`, and a constant declared below the first function (§8.3); an uppercase variable assigned outside a function and never made `readonly` or exported (§8.3); a statement between two functions, and, before the first function, a simple command other than an assignment, `set`, `source`, `.`, `shopt`, `readonly`, `export` or `unset`, or a `for`, `while` or `until` loop (§8.6); a comment that holds `TODO` and not `TODO(<identifier>):`, or `todo` in any other case followed by `(` or `:` (§4.4) |
 | SH-6 | actionlint | Runs ShellCheck over workflow steps |
 | SH-2 | The check's own predicate | A script whose first line names an interpreter other than `bash` or `sh` fails |
@@ -89,7 +90,7 @@ choice of each tool below.
 | SH-3 | A line count | A script of more than 100 lines fails, every line counted: code, comments and blank lines |
 | SH-5 | The check's own predicate | A script whose first command, read from shfmt's syntax tree, is not its `set` line fails, a library excepted; a non-executable `.sh` file that a tracked recipe, step or script runs as the argument of `bash` or `sh`, or as `./`, is not a library |
 | SH-12 | The check's own predicate | A workflow step that runs shell under anything but `shell: bash` fails |
-| SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&`, or a second command fails |
+| SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&` (a redirection to a literal path is not one), or a second command fails |
 | LANG-6 | The check's own count, over shfmt's syntax tree | Per function: 1, plus each `if` and `elif`, `for`, `while` and `until`, each `case` item, and each `&&` and `||`; 15 passes and 16 fails |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows |
 | SH-8 | bats-core | The test runner; each test runs under the shell its script names |

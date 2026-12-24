@@ -51,8 +51,12 @@ is the one F´ publishes, applied to all C and C++; one compiler, GCC, the LANG-
 set the CXX-4 row states; CXX-5; CXX-7's figure of 20 in place of LANG-6's 15; that a compiler
 warning has no record form (LANG-11), so it is fixed, which JPL Rule 2 requires; the departure from
 JPL Rule 2 under which a CodeQL or clang-tidy finding may be recorded, since a range analysis's
-false positive on a guard it cannot follow cannot always be rewritten away; and the choice of each
-tool below.
+false positive on a guard it cannot follow cannot always be rewritten away; CPP-1's "after
+initialization" and CPP-3's "an external interface", read as the rows state; the CWE numbers
+cppcheck's results are read for as JPL Rule 1's undefined behaviour; the sanitizer settings
+`detect_leaks=0`, since a leak is not undefined behaviour and a host interpreter frees nothing at
+exit, and `new_delete_type_mismatch=0`, since the preloaded runtime applies it to libraries the
+repository does not build; and the choice of each tool below.
 
 ## Tools
 
@@ -68,45 +72,37 @@ tool below.
 | LANG-9 | GoogleTest's XML report | A test case whose source file is tracked and is not named `*_test.c`, `*_test.cc`, `*_test.cpp` or `*_test.cxx` fails |
 | CXX-5 | Doxygen | One pass: `EXTRACT_ALL = YES`, `EXTRACT_PRIVATE = YES`, `GENERATE_XML = YES`, `WARN_AS_ERROR = FAIL_ON_WARNINGS`; a declaration in a tracked header whose brief and detailed descriptions are both empty fails |
 | CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries` | The JSF queries for AV 162, AV 180 and AV 202 |
-| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. `cpp/jpl-c/heap-memory` (JPL Rule 5) holds CPP-1 for the `malloc` family, with initialization read from a function's name. The refinements hold CPP-3 for integer types other than a system typedef such as `size_t`, which `basic-int-types` exempts, CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). With the warnings and the CERT queries below they hold CPP-27, which adopts the JPL standard. *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run, since over all code they fail code CXX-1 permits |
+| CXX-1, CXX-6 | CodeQL, `codeql/cpp-queries:JPL_C` with F´'s queries at the v4.4.2 commit `f22ce8f2f2943e641d454e9daa7f129e6c878d32` | One query per rule, 42 in all: the 29 stock `JPL_C` queries F´ does not refine, and F´'s 13 refinements (`cpp/fprime/jpl-c/*` and `cpp/fprime/checking-parameter-values`) in place of the stock queries they refine. `cpp/jpl-c/heap-memory` (JPL Rule 5) holds CPP-1 for the `malloc` family, with initialization read from a function's name. The refinements hold CPP-3 for integer types other than a system typedef such as `size_t`, which `basic-int-types` exempts, CPP-29 (`use-of-assertions-side-effect`), CPP-32 (`checking-return-values`) and CPP-34 (`loop-bounds`). With the warnings and the CERT queries below they hold CPP-27, which adopts the JPL standard. *The Power of Ten*'s own queries do not run: each states a rule a `JPL_C` query states. F´'s other queries do not run: none decides a rule that CXX-9 leaves to review |
 | CXX-1, CXX-6 | CodeQL, `codeql/cert-c-coding-standards` | INT33-C and FLP32-C; INT32-C and INT30-C, for AV 203's integer expressions |
+| CXX-1, CXX-6 | CodeQL, wise-ci's query `wise-ci/cpp/float-overflow` | AV 203 for floating-point expressions: a `float` or `double` `+`, `-`, `*` or `/` whose operands' ranges allow a result past the type's largest finite value fails, and so does a division by a range that holds 0. A range analysis's false positive on a guard it cannot follow is recorded by dismissing its alert |
+| CXX-1, CXX-6 | CodeQL, wise-ci's queries, over flight code | CPP-1 after initialization, `wise-ci/fprime/dynamic-memory-after-init`: a `new`, a `delete`, a `malloc`-family call or an allocation by the standard library, reachable from an override of a virtual function of an F´ `*ComponentBase` class other than `preamble`, a constructor or a destructor, fails. CPP-3 for a system typedef, `wise-ci/fprime/system-typedef`: a system typedef such as `size_t` fails away from an external interface, a function that overrides, or is passed to, a declaration outside the repository; an exact-width `<cstdint>` type passes. The style guide's member access: `wise-ci/fprime/implicit-this`, an instance member of the enclosing class used without `this->`, and `wise-ci/fprime/unqualified-static`, a static member of the enclosing class used inside it without the class name |
 | CXX-7 | CodeQL | The JSF AV Rule 3 query, at its limit of 20 |
-| CXX-6, CXX-7 | CodeQL | The analysis reads the tree as the repository's prepare leaves it, so code typed through fetched headers is analysed; an open alert, at any severity, located in a tracked file fails |
-| CXX-1 | clang-tidy, over flight code | CPP-6 `modernize-use-nullptr`; CPP-8 `cppcoreguidelines-macro-usage`; CPP-10 `cppcoreguidelines-pro-type-reinterpret-cast`; CPP-14 `fuchsia-multiple-inheritance`; CPP-16 `cppcoreguidelines-pro-type-const-cast`; CPP-18 `google-explicit-constructor`; CPP-19 `cppcoreguidelines-init-variables`; CPP-20 `cppcoreguidelines-virtual-class-destructor`; CPP-3 for floating types, a query-based custom check (`--experimental-custom-checks`) failing a declaration or return type that is `float`, `double` or `long double` other than through `F32` or `F64`; the F´ style guide's naming, `readability-identifier-naming` with `MacroDefinitionCase`, `EnumConstantCase`, `ScopedEnumConstantCase`, `GlobalConstantCase`, `ClassConstantCase` and `StaticConstantCase` `UPPER_CASE`, `VariableCase`, `GlobalVariableCase`, `LocalVariableCase`, `LocalConstantCase`, `ParameterCase`, `ConstantParameterCase`, `MemberCase`, `ClassMemberCase`, `FunctionCase` and `MethodCase` `camelBack`, `MemberPrefix` and `ClassMemberPrefix` `m_`, and `ClassCase`, `StructCase`, `UnionCase`, `EnumCase`, `NamespaceCase`, `TypedefCase` and `TypeAliasCase` `CamelCase`, a constant being a `const` or `constexpr` variable of static storage duration; the guide's static members, `readability-static-accessed-through-instance`; a repository's `.clang-tidy` is not read. A configuration error clang-tidy reports is not a pass. A `NOLINT` naming no check or `*`, one with no reason, and any `NOLINTBEGIN` or `NOLINTEND` fail |
+| CXX-6, CXX-7 | CodeQL | The analysis reads the tree as the repository's prepare leaves it, so code typed through fetched headers is analysed; an open alert, at any severity, located in a tracked file fails; a tracked C or C++ file the analysis expected and did not extract fails as an alert, and a dismissal with its reason is its record |
+| CXX-1 | clang-tidy, over flight code | CPP-6 `modernize-use-nullptr`; CPP-8 `cppcoreguidelines-macro-usage`; CPP-10 `cppcoreguidelines-pro-type-reinterpret-cast`; CPP-14 `fuchsia-multiple-inheritance`; CPP-16 `cppcoreguidelines-pro-type-const-cast`; CPP-18 `google-explicit-constructor`; CPP-19 `cppcoreguidelines-init-variables`; CPP-20 `cppcoreguidelines-virtual-class-destructor`; CPP-3 for floating types, a query-based custom check (`--experimental-custom-checks`) failing a declaration or return type that is `float`, `double` or `long double` other than through `F32` or `F64`; the F´ style guide's naming, `readability-identifier-naming` with `MacroDefinitionCase`, `EnumConstantCase`, `ScopedEnumConstantCase`, `GlobalConstantCase`, `ClassConstantCase` and `StaticConstantCase` `UPPER_CASE`, `VariableCase`, `GlobalVariableCase`, `LocalVariableCase`, `LocalConstantCase`, `ParameterCase`, `ConstantParameterCase`, `MemberCase`, `ClassMemberCase`, `FunctionCase` and `MethodCase` `camelBack`, `MemberPrefix` and `ClassMemberPrefix` `m_`, and `ClassCase`, `StructCase`, `UnionCase`, `EnumCase`, `NamespaceCase`, `TypedefCase` and `TypeAliasCase` `CamelCase`, a constant being a `const` or `constexpr` variable of static storage duration; the guide's static members, `readability-static-accessed-through-instance`; a repository's `.clang-tidy` is not read. A configuration error clang-tidy reports is not a pass. A `NOLINT` naming no check or `*`, one with no reason, and any `NOLINTBEGIN` or `NOLINTEND` fail. A `NOLINT` or `NOLINTNEXTLINE` that suppresses no finding of a check it names also fails: clang-tidy 23.1.8 has no option or check that reports one, so the check's own predicate runs clang-tidy over the file with the comment removed and looks for a finding of each named check on the line the comment covers. A check clang-tidy does not run here suppresses nothing |
 | CXX-1 | GCC, over flight code | CPP-9 `-Wold-style-cast`; CPP-15 `-Wsuggest-override`; CPP-20 `-Wnon-virtual-dtor`; CPP-25, and CPP-1 for exception machinery, `-fno-exceptions -fno-rtti` |
 | CXX-1 | The compile commands, with CXX-2 and CXX-4 | CPP-5: a flight entry compiles as C++14 with the pinned compiler and no warning |
+| CXX-1 | fprime-fpp 3.4.0, `fpp-locate-defs`, over every tracked `.fpp` file that is not test code (LANG-17) | The style guide's Pascal case: every segment of a component's, port's or type's qualified name, and every module segment of a topology's, matches `[A-Z][A-Za-z0-9]*`. Its module directory layout: a port's file sits in `<package>/Ports/<Name>/`, a type's in `<package>/Types/<Name>/`, a component's in `<package>/<Name>/` and a topology's in a directory named `Top`, `<package>` being the first segment of the name and `<Name>` the last; a type a component defines lives with it. Constants and instances are not judged |
 | CXX-6 | osv-scanner | `scan source -r --no-ignore --include-git-root --x-no-default-plugins --x-plugins vcs/gitrepo --x-plugins filesystem/vendored` over the tree as the prepare leaves it: a known vulnerability in a dependency checked out as a git clone, or copied under a directory osv-scanner's vendored list names, fails. A record names the clone's directory as its package, in the `GIT` ecosystem |
-| CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage`; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch of product code no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header of product code is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
+| CXX-1, CXX-6, CXX-8 | GCC's AddressSanitizer and UndefinedBehaviorSanitizer | JPL Rule 1's undefined behaviour on every path a test executes: the unit, integration and contract tests build with `-g --coverage -fsanitize=address,undefined -fno-sanitize-recover=all` and run with the sanitizer runtimes preloaded, `detect_leaks=0` and `new_delete_type_mismatch=0`; a sanitizer report fails, and so does an executed unit of product code whose object does not record a compile with these flags |
+| CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage` and the sanitizer flags above; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch of product code no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header of product code is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
 | LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file of product code that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
+| CXX-1, CXX-6 | cppcheck | JPL Rule 1's undefined behaviour on paths no test runs: `--enable=warning` over every compile command, no `--inline-suppr`; a result of severity `error` or `warning`, located in a tracked file, whose CWE is 119, 125, 128, 131, 190, 191, 369, 415, 416, 457, 476, 562, 590, 664, 758, 762, 786, 787, 788 or 908 fails |
 
 - **CXX-9.** No tool decides these, and review holds them: the F´ rules CPP-2, 4, 7, 11, 13, 17, 21
   to 24, 28, 31, 33 and 35 to 37; CPP-12, whose clang-tidy check flags every using-directive
   and not only one at file scope; CPP-25's ban on the standard library; CPP-30, which asks whether
   an earlier named constant exists; JPL Rules 6 and 8, on task ownership, and Rule 10, which is a
   property of the platform's configuration; FLP32-C on an unconstrained `sqrt`, `log` or `pow`,
-  which its query under-approximates by design; a known vulnerability in a dependency copied
-  without its git history under a directory name osv-scanner's vendored list does not hold;
-  whether a system test built without `--coverage` runs product code; and, for a test a plain CTest
-  `add_test` runs, whether its source carries the test postfix, since CTest's report names no
-  source. Looked for: `codeql/cpp-queries` 1.10.2, the coding-standards packs at 2.63.0, F´'s 32
-  queries, clang-tidy 23.1.8's checks, GCC 16.2.0's options, cppcheck 2.23.0, ESBMC 8.9.0, CBMC's
-  and ESBMC's documented checks, gcovr 8.9's options, and CTest's JUnit fields and the compile
-  database.
-- **Held by no check.** A tool decides each of these in part or in whole, and no check named
-  here runs it:
-  - AV 203 for floating-point expressions, whose overflow CBMC 6.11.0's `--float-overflow-check`
-    decides for a harness and is unmeasured on Eigen code, where ESBMC 8.9.0 fails to parse, and
-    whose underflow no static tool decides: WisewareOrg/wise-ci issue 173 "Find a check for
-    floating-point overflow in C and C++ (AV 203)";
-  - what JPL Rule 1's undefined behaviour leaves after the queries and warnings above, which ASan
-    and UBSan in the measured test build decide on every executed path, unmeasured:
-    WisewareOrg/wise-ci issue 174 "Find a check for the undefined behaviour JPL Rule 1 forbids and
-    no check reports";
-  - CPP-1's `new` and `delete` after initialization, which a call-graph query decides once
-    initialization is defined; CPP-3 for a system typedef such as `size_t` away from an external
-    interface; and the F´ style guide's `this->` for an instance member, its class-name access to a
-    static member from inside the class, its Pascal case for FPP names, and its module directory
-    layout, each decidable over the compiler's or FPP's own reading of the code: WisewareOrg/wise-ci
-    issue 175 "Give a check to each decidable rule the standards list as held by no check".
+  which its query under-approximates by design; AV 203 for floating-point underflow; a known
+  vulnerability in a dependency copied without its git history under a directory name
+  osv-scanner's vendored list does not hold; whether a system test built without `--coverage` runs
+  product code; and, for a test a plain CTest `add_test` runs, whether its source carries the test
+  postfix, since CTest's report names no source. Looked for: `codeql/cpp-queries` 1.10.2; the
+  coding-standards packs at 2.63.0; F´'s 32 queries; clang-tidy 23.1.8's checks; GCC 16.2.0's
+  options; cppcheck 2.23.0; ESBMC 8.9.0, and CBMC's and ESBMC's documented checks; CBMC 6.11.0,
+  whose options check floating-point overflow, NaN and division by zero and none underflow, and
+  whose C++ front end stops at C++11; CodeQL's range analysis, which bounds a magnitude from above
+  only; a process-wide floating-point trap, which kills CPython and NumPy at results they define;
+  gcovr 8.9's options; and CTest's JUnit fields and the compile database.
 
 Source: the documentation of each tool.
