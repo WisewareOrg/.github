@@ -74,12 +74,15 @@ Each language standard applies these and does not restate them.
 | ShellCheck | `# shellcheck disable=<code> # <reason>` | The check's own predicate (shell.md) |
 | clang-tidy | `// NOLINT(<check>) -- <reason>` or `// NOLINTNEXTLINE(<check>) -- <reason>` | The check's own predicate (cpp.md) |
 | zizmor | `# zizmor: ignore[<audit>] -- <reason>` | The check's own predicate; an ignore that suppresses no finding fails |
-| gitleaks | `# gitleaks:allow -- <reason>`, or a `.gitleaksignore` entry with its reason on a `#` line directly above it | The check's own predicate; an allow comment or an entry that matches no finding fails |
+| gitleaks | `# gitleaks` joined without a space to `:allow -- <reason>`, or a `.gitleaksignore` entry with its reason on a `#` line directly above it | The check's own predicate; an allow comment or an entry that matches no finding fails |
 | CodeQL | The alert's dismissal, with a comment giving the reason | The code-scanning check: a dismissed alert whose comment is empty fails |
 | pip-audit, govulncheck, `npm audit`, osv-scanner | An entry in the repository's `wise-ci.toml` naming the advisory, the package and the reason it cannot be exploited | Each language's audit check: a vulnerability no entry names, and an entry with no reason, fail |
 
 zizmor and gitleaks run over every repository, whatever its languages, so their forms, and when a
-record of theirs suppresses nothing, are stated here.
+record of theirs suppresses nothing, are stated here. gitleaks honours its allow marker anywhere on
+a line, in any file, so a line holding the marker whole is a record wherever it sits, prose and
+tests included; a tracked file that only names the marker writes it in parts, as the gitleaks row
+does.
 
 Source: NPR 7150.2D §3.7.5 (SWE-220), which requires safety-critical components to "have a
 cyclomatic complexity value of 15 or lower"; the Go specification, "Source code is Unicode text
