@@ -4,7 +4,9 @@ The organization's standard for each language it accepts, as the
 [software development plan](../PROCESS.md) requires (COD-1). Each names the published coding
 standard for the language and the tools and settings that enforce it. The tools run in the shared
 checks of [wise-ci](https://github.com/WisewareOrg/wise-ci): a repository runs them all through
-one entry and states what they need to know about it in one file, `wise-ci.toml`.
+one entry, and each tool's exit status is the verdict. A repository states which of its files are
+product code in one file, `wise-ci.toml`, under `[tests] product-code`, the only key the checks
+read. A rule that no tool run decides is held by review, and its row names Review as its tool.
 
 | Language | Standard |
 |---|---|
@@ -52,8 +54,7 @@ Each language standard applies these and does not restate them.
 - **LANG-12, toolchain updates.** Each toolchain pin is kept at the toolchain's latest stable
   release.
 - **LANG-13, unit tests.** A unit test sits beside the unit it tests.
-- **LANG-14, system tests.** A repository states where its system tests are, in its
-  `wise-ci.toml`.
+- **LANG-14, system tests.** A repository states where its system tests are.
 - **LANG-15, security dismissals.** A security alert is dismissed only as a false positive, used
   in tests or mitigated, with the reason it cannot be exploited.
 - **LANG-16, stale dependency records.** A repository's `wise-ci.toml` holds no dependency entry
@@ -62,21 +63,22 @@ Each language standard applies these and does not restate them.
   its test framework's, and a file whose path names it test code, a mock, a test helper or a
   fixture; all other code is product code, whatever imports or includes it. A mock is named a mock.
   A repository states which of its files are product code whatever their name, such as a fixture
-  that is the product.
+  that is the product, in `[tests] product-code` of its `wise-ci.toml`: each entry is a tracked file,
+  or a directory by whole path segments.
 
 | Tool | Record | What holds its form and reason |
 |---|---|---|
-| ruff | `# noqa: <code> -- <reason>` | The check's own predicate; ruff `PGH004` and `RUF100` (python.md) |
-| ty | `# ty: ignore[<rule>] -- <reason>` | The check's own predicate; ty's `unused-ignore-comment` and `blanket-ignore-comment` (python.md) |
+| ruff | `# noqa: <code> -- <reason>` | ruff `PGH004` and `RUF100` (python.md) hold that a `# noqa` names its code and suppresses a finding; review holds its reason |
+| ty | `# ty: ignore[<rule>] -- <reason>` | ty's `unused-ignore-comment` and `blanket-ignore-comment` (python.md) hold that a `# ty: ignore` names its rule and suppresses a finding; review holds its reason |
 | golangci-lint | `//nolint:<linter> // <reason>` | nolintlint (go.md) |
-| gosec | `#nosec <rule> -- <reason>` | gosec's `nosec-require-rules` and `nosec-require-justification` (go.md) |
-| ESLint and its plugins | `// eslint-disable-next-line <rule> -- <reason>` | eslint-comments (typescript.md) |
-| ShellCheck | `# shellcheck disable=<code> # <reason>` | The check's own predicate (shell.md) |
-| clang-tidy | `// NOLINT(<check>) -- <reason>` or `// NOLINTNEXTLINE(<check>) -- <reason>` | The check's own predicate (cpp.md) |
-| zizmor | `# zizmor: ignore[<audit>] -- <reason>` | The check's own predicate; an ignore that suppresses no finding fails |
-| gitleaks | `# gitleaks` joined without a space to `:allow -- <reason>`, or a `.gitleaksignore` entry with its reason on a `#` line directly above it | The check's own predicate; an allow comment or an entry that matches no finding fails |
-| CodeQL | The alert's dismissal, with a comment giving the reason | The code-scanning check: a dismissed alert whose comment is empty fails |
-| pip-audit, govulncheck, `npm audit`, osv-scanner | An entry in the repository's `wise-ci.toml` naming the advisory, the package and the reason it cannot be exploited | Each language's audit check: a vulnerability no entry names, and an entry with no reason, fail |
+| gosec | `#nosec <rule> -- <reason>` | gosec's `nosec-require-rules` and `nosec-require-justification` (go.md) hold that a `#nosec` names its rule and gives its reason; review holds that it suppresses a finding |
+| ESLint and its plugins | `// eslint-disable-next-line <rule> -- <reason>` | eslint-comments and ESLint's `reportUnusedDisableDirectives` (typescript.md) |
+| ShellCheck | `# shellcheck disable=<code> # <reason>` | Review (shell.md) |
+| clang-tidy | `// NOLINT(<check>) -- <reason>` or `// NOLINTNEXTLINE(<check>) -- <reason>` | Review (cpp.md); the shared checks do not run clang-tidy |
+| zizmor | `# zizmor: ignore[<audit>] -- <reason>` | Review: zizmor honours the comment, and review holds that it suppresses a finding and gives its reason |
+| gitleaks | `# gitleaks` joined without a space to `:allow -- <reason>`, or a `.gitleaksignore` entry with its reason on a `#` line directly above it | Review: gitleaks honours the marker and the entry, and review holds that each matches a finding and gives its reason |
+| CodeQL | The alert's dismissal, with a comment giving the reason | Review: no check reads a dismissal's comment |
+| pip-audit, govulncheck, `npm audit`, osv-scanner | None: no key of `wise-ci.toml` records an advisory, so a finding is fixed | The tool's exit status |
 
 zizmor and gitleaks run over every repository, whatever its languages, so their forms, and when a
 record of theirs suppresses nothing, are stated here. gitleaks honours its allow marker anywhere on
@@ -101,20 +103,21 @@ and the list of accepted languages.
 
 | Rule | Tool | Setting |
 |---|---|---|
-| LANG-3 | Each language's toolchain check | The pin and the forms that fail are each language standard's LANG-3 row |
+| LANG-3 | Review | The pin and the forms that are rejected are each language standard's LANG-3 row |
 | LANG-12 | Renovate, with the organization's shared preset | Opens a pull request for each stable release of a pinned toolchain; the pin is current once that pull request merges, and no check fails a pin whose update is left unmerged |
-| LANG-9 | Each language's test runner | Each language standard's LANG-9 row |
-| LANG-10 | A UTF-8 decode, in each language's static check | A tracked file of the language that does not decode as UTF-8 fails |
-| LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails, and an empty list (`system = []`) states that it has none; a stated location that holds no tracked file fails; a test under a stated location is not measured |
-| LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails |
-| LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails |
-| LANG-17 | Each language's coverage check, and cpp.md's CXX-1 row | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`. A file the repository states as product code is product code whatever its path |
+| LANG-9 | Review | Each language standard's LANG-9 row |
+| LANG-10 | Review | A tracked file of the language that does not decode as UTF-8 is rejected |
+| LANG-14 | Review | Where the repository states its system tests, and that each stated location holds a tracked file; no key of `wise-ci.toml` holds the locations, and no coverage step leaves out a test under one |
+| LANG-15 | Review | A security alert dismissed as won't fix is rejected; no check reads a dismissal |
+| LANG-16 | Review | `wise-ci.toml` holds no dependency entry (its one key is `[tests] product-code`), so none matches no finding; a dependency entry added to it is rejected |
+| LANG-17 | Python's coverage step | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`; a `conftest.py` is test code too. A `[tests] product-code` entry, a tracked file or a directory by whole path segments, is product code whatever its path; a value that is not a list of strings, or an entry that matches no tracked `.py` file, fails the step |
+| LANG-17 | Review | In Go, TypeScript, C and C++ and shell: that a file whose path names it test code is test code, and that each product file so named is stated in `[tests] product-code`; no step of those languages reads either |
 
 No tool decides these, and review holds them, since each is a judgement of what code or text
 means: whether a record's reason is true, and whether a security dismissal's comment shows why the
-flaw cannot be exploited (a check decides that the reason is there); that a unit test sits beside
-its own unit (LANG-13), since an integration test has no single unit and no test runner records a
-test's tier; which tier a test belongs to (the plan's TST-3), and so whether every system test is
+flaw cannot be exploited (a tool decides that the reason is there only where the record table says
+so); that a unit test sits beside its own unit (LANG-13), since an integration test has no single
+unit and no test runner records a test's tier; which tier a test belongs to (the plan's TST-3), and so whether every system test is
 under a stated location (LANG-14); and that a mock is named a mock, that a file whose path names
 it test code is test code, and that the repository states each product file so named (LANG-17).
 Looked for: a marker or convention of a test's tier in the tree (none), the test runners'
@@ -122,7 +125,7 @@ selection options (they say what runs, not its tier), and import heuristics (uns
 lower tiers start the product as a child process).
 
 That no install command, `PATH` change or wrapper selects a second toolchain (LANG-3) is held by
-review, since those forms are open; each language standard's LANG-3 row names every form a check
-decides. Looked for: the files mise, asdf, proto, pyenv, goenv, gvm, nvm and Volta read; the
+review, as is every other form; each language standard's LANG-3 row names the forms a reviewer
+rejects. Looked for: the files mise, asdf, proto, pyenv, goenv, gvm, nvm and Volta read; the
 package managers' manifests; the toolchains' setup actions; image names; and the toolchains' own
 selection variables.
