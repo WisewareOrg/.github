@@ -88,12 +88,12 @@ choice of each tool below.
 | SH-6 | actionlint | Runs ShellCheck over workflow steps |
 | SH-2 | The check's own predicate | A script whose first line names an interpreter other than `bash` or `sh` fails. Not run by the shared checks. |
 | SH-11 | The check's own predicate | A tracked file git records as executable (`100755`) whose interpreter is bash and whose first line is not `#!/usr/bin/env bash` fails. Not run by the shared checks. |
-| SH-3 | A line count | A script of more than 100 lines fails, every line counted: code, comments and blank lines. Not run by the shared checks. |
+| SH-3 | A line count | A script of more than 100 lines fails, every line counted: code, comments and blank lines. The shared checks run `grep -c ''` over every tracked `*.sh` and `*.bash` file, which counts an unterminated last line and leading blank lines, and fail a script of more than 100 lines. |
 | SH-5 | The check's own predicate | A script whose first command, read from shfmt's syntax tree, is not its `set` line fails, a library excepted; a non-executable `.sh` file that a tracked recipe, step or script runs as the argument of `bash` or `sh`, or as `./`, is not a library. Not run by the shared checks. |
 | SH-12 | The check's own predicate | A workflow step that runs shell under anything but `shell: bash` fails. Not run by the shared checks. |
 | SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&` (a redirection to a literal path is not one), or a second command fails. Not run by the shared checks. |
 | LANG-6 | The check's own count, over shfmt's syntax tree | Per function: 1, plus each `if` and `elif`, `for`, `while` and `until`, each `case` item, and each `&&` and `||`; 15 passes and 16 fails. Not run by the shared checks. |
-| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows. Not run by the shared checks. |
+| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows. The shared checks run one search expression over every tracked `*.sh`, `*.bash` and `*.bats` file, which fails a line of more than 120 code points that does not end in one item holding no space or tab with at most 120 characters before it. Not run by the shared checks: a file holding a NUL byte, which the search skips. |
 | SH-8 | bats-core | The test runner; each test runs under the shell its script names. The shared checks run `bats` over every tracked `.bats` file. Not run by the shared checks: that each test runs under the shell its script names. |
 | LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs. The shared checks run `bats` over every tracked `.bats` file. Not run by the shared checks: a test in a file named otherwise, which never runs and which no check reports, since shell is not measured for coverage. |
 

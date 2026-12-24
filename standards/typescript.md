@@ -76,7 +76,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-1 | knip | `--include exports,nsExports,types,nsTypes`, with no configuration of its own, so its framework plugins read each project's entry points; an export or type in a tracked file that no other module uses fails |
 | TS-4 | svelte-check | `--fail-on-warnings` |
 | TS-2 | Prettier with prettier-plugin-svelte | `prettier --check`; `printWidth: 120`, `singleQuote: true`, `semi: true`, `useTabs: false`, `tabWidth: 2`, `endOfLine: 'lf'`; no `.editorconfig` or ignore file read |
-| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows. Not run by the shared checks. |
+| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows. The shared checks run one search expression over every tracked `*.ts`, `*.mts`, `*.cts` and `*.svelte` file, which fails a line of more than 120 code points that does not end in one item holding no space or tab with at most 120 characters before it. Not run by the shared checks: a file holding a NUL byte, which the search skips. |
 | TS-3 | The TypeScript compiler | `tsc --noEmit`, with the checks TS-3 names and each member of `strict` set. svelte-check reads the same options. The shared checks run `tsc` and `svelte-check` for each tracked `tsconfig.json` through a temporary configuration that extends it and then sets those options, so the options reach a Svelte component's script; a TypeScript file under no tracked `tsconfig.json` is not judged, which fails their run. |
 | TS-11 | The TypeScript compiler | `declaration` and `isolatedDeclarations`, in the same run; a TS9037 finding in a `*.config.ts`, `*.config.mts` or `*.config.cts` file is discarded, as TS-1 excepts that file's default export. The shared checks run it as a second `tsc` run for each tracked `tsconfig.json`, with the TS-3 options and those two, over the files the repository's own `exclude` leaves in and not over any `*.config.ts`, `*.config.mts` or `*.config.cts` file. Not run by the shared checks: a finding other than TS9037 in those files, which the run leaves out whole. |
 | TS-5 | eslint-plugin-jsdoc | `jsdoc/require-jsdoc` with `publicOnly: true`, `require` for function declarations, arrow functions, function expressions and classes, and `contexts` for interfaces, type aliases, enums, exported variables and `declare function`; `jsdoc/no-types`. A name exported only through an export list (`export { v }`) is held by wise-ci's own ESLint rule. Not run by the shared checks: the rule for a name exported only through an export list. |
@@ -84,7 +84,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | TS-6 | eslint-plugin-no-unsanitized | `no-unsanitized/method` and `no-unsanitized/property` |
 | TS-6 | eslint-plugin-svelte | `svelte/no-at-html-tags` |
 | TS-6 | CodeQL | The JavaScript and TypeScript analysis, in every repository that holds either |
-| TS-6 | `npm audit` | Any vulnerability fails |
+| TS-6 | `npm audit` | Any vulnerability fails. The shared checks run it per tracked `package-lock.json`; it reads no `wise-ci.toml` record, so a vulnerability a record names still fails. |
 | COD-3 | @eslint-community/eslint-plugin-eslint-comments | `require-description` and `no-unlimited-disable`: a disable names its rule and carries `-- <reason>` |
 | COD-3 | ESLint | `linterOptions.reportUnusedDisableDirectives: 'error'`: a disable that suppresses no finding fails |
 | LANG-6 | ESLint | `complexity` with `max: 15` |

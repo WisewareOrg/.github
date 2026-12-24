@@ -58,7 +58,7 @@ choice of each tool below.
 |---|---|---|
 | LANG-3 | uv | One exact `X.Y.Z` in a single root `.python-version`, which uv reads in CI and locally, so the checks and the measured tests run that version; the forms that fail are below. Not run by the shared checks: the forms that fail. |
 | PY-1 | ruff, linter | `lint.select` holds `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `SIM` |
-| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows; ruff's `line-length = 120`, with `E501` ignored, since the count is the rule's one holder. The shared checks run ruff with the shipped `ruff.toml`, whose `line-length = 120` and unignored `E501` fail a line over 120 columns by width, and exempt a line that is one word or ends in a URL. Not run by the shared checks: the count by code points, and the exception for an item that is not a URL. |
+| LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows; ruff's `line-length = 120`, with `E501` ignored, since the count is the rule's one holder. The shared checks run one search expression over every tracked `*.py` file, which fails a line of more than 120 code points that does not end in one item holding no space or tab with at most 120 characters before it. The shipped `ruff.toml` ignores `E501`, as this row states, so the search is the one holder. Not run by the shared checks: a file holding a NUL byte, which the search skips. |
 | PY-2 | ruff, formatter | `ruff format --check`, defaults |
 | PY-3 | ruff, linter | `lint.select` holds `D` and `D417`; `lint.pydocstyle.convention = "google"` |
 | PY-3 | interrogate | `--fail-under 100`; `ignore-overloaded-functions = true`, since ruff's `D418` forbids a docstring on an `@overload` stub |
@@ -68,7 +68,7 @@ choice of each tool below.
 | COD-3 | The check's own predicate | A `# ty: ignore[<rule>]` with no ` -- <reason>` after it fails. Not run by the shared checks. |
 | PY-5 | ruff, linter | `lint.select` holds `S`; `lint.ignore = ["E501", "S101", "S603", "S607"]` |
 | PY-5 | CodeQL | The Python analysis, in every repository that holds Python |
-| PY-5 | pip-audit | Run against every tracked `uv.lock`, with PyPI's advisory service (`-s pypi`); any vulnerability fails |
+| PY-5 | pip-audit | Run against every tracked `uv.lock`, with PyPI's advisory service (`-s pypi`); any vulnerability fails. The shared checks run it so; it reads no `wise-ci.toml` record, so a vulnerability a record names still fails. |
 | LANG-6 | ruff, linter | `lint.select` holds `C901`; `lint.mccabe.max-complexity = 15` |
 | COD-3 | ruff, linter | `lint.select` holds `PGH004`, so a `# noqa` names its rule, and `RUF100`, so a `# noqa` that suppresses nothing fails |
 | PY-6 | uv | Each project's `uv.lock` is committed at its workspace root and current with its `pyproject.toml` (`uv lock --check`); a tracked `uv.lock` that belongs to no project fails. No tracked recipe, workflow step, Dockerfile `RUN` line or script changes the lock: `uv lock` without `--check`, `uv add`, `uv remove`, and any uv command with `--upgrade`, `-U`, `--upgrade-package` or `-P` fail. Not run by the shared checks: the lock committed at its workspace root, a lock that belongs to no project, and the commands that change the lock. |
