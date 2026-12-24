@@ -101,13 +101,17 @@ repository does not build; and the choice of each tool below.
   which its query under-approximates by design; AV 203 for floating-point underflow; a known
   vulnerability in a dependency copied without its git history under a directory name
   osv-scanner's vendored list does not hold; whether a system test built without `--coverage` runs
-  product code; and, for a test a plain CTest `add_test` runs, whether its source carries the test
-  postfix, since CTest's report names no source. Looked for: `codeql/cpp-queries` 1.10.2; the
+  product code; whether a run left out of the measured run is a Monte Carlo run, a parity run or a
+  run like them, since no property of a test file tells such a run from a unit test; and, for a
+  test a plain CTest `add_test` runs, whether its source carries the test postfix, since CTest's
+  report names no source. Looked for: `codeql/cpp-queries` 1.10.2; the
   coding-standards packs at 2.63.0; F´'s 32 queries; clang-tidy 23.1.8's checks; GCC 16.2.0's
   options; cppcheck 2.23.0; ESBMC 8.9.0, and CBMC's and ESBMC's documented checks; CBMC 6.11.0,
   whose options check floating-point overflow, NaN and division by zero and none underflow, and
   whose C++ front end stops at C++11; CodeQL's range analysis, which bounds a magnitude from above
   only; a process-wide floating-point trap, which kills CPython and NumPy at results they define;
-  gcovr 8.9's options; and CTest's JUnit fields and the compile database.
+  gcovr 8.9's options; CTest's JUnit fields and the compile database; and, for an exempt run as for
+  a test's tier (LANG-14), a marker or convention in the tree and the test runners' selection
+  options, which say what runs and not what kind of run it is.
 
 Source: the documentation of each tool.
