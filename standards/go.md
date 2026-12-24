@@ -51,7 +51,7 @@ policy with the other languages, so that "not called" is a reason written in the
 | GO-3 | godoclint, in golangci-lint | `pkg-doc`, `start-with-name`, `require-pkg-doc`, and `require-doc` for exported names; test files left out |
 | GO-5 | gosec, in golangci-lint | Every rule, test files included; a suppression is `#nosec <rule> -- <reason>` (`nosec-require-rules`, `nosec-require-justification`); a `#nosec` that suppresses no finding of a rule it names fails, which neither gosec nor nolintlint reports, so the check's own predicate reruns gosec with every `#nosec` ignored |
 | GO-5 | govulncheck | `-scan symbol`; any vulnerability it reports fails, at module, package or symbol level |
-| GO-5 | CodeQL | The Go analysis, in every repository that holds Go. It builds each module with cgo off, so a Go file that uses cgo is not analysed. It installs the repository's pinned `go` from `mise.lock`, so a repository whose `mise.lock` does not hold `go` at its pin fails the analysis: run `mise lock` and commit the file |
+| GO-5 | CodeQL | The Go analysis, in every repository that holds Go. It builds each module with cgo off, so a Go file that uses cgo is not analysed |
 | COD-3 | nolintlint, in golangci-lint | `require-explanation: true`, `require-specific: true`, `allow-unused: false`: a `//nolint:<linter> // <reason>` names its linter, gives its reason and suppresses a finding |
 | LANG-6 | gocyclo, in golangci-lint | A function of 15 passes and one of 16 fails: `min-complexity: 15` |
 | GO-6 | `go test` | `-race ./...` |
