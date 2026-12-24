@@ -35,8 +35,10 @@ In order of precedence: where two disagree, the earlier one governs.
 - **CXX-6, analysis.** Code passes static analysis against the standards above (the plan's COD-2,
   COD-3 and SEC-2).
 - **CXX-7, complexity.** The cyclomatic complexity of a function is at most 20.
-- **CXX-8, tests, coverage.** Coverage is measured by line and by branch. A test file is named
-  `*_test` followed by its source extension, as `foo_test.cpp`.
+- **CXX-8, tests, coverage.** Coverage is measured by line and by branch over the measured run,
+  the one `[cpp] test` command in `wise-ci.toml`; a run that command does not start is not
+  counted, so product code only that run reaches fails. A test file is named `*_test` followed by
+  its source extension, as `foo_test.cpp`.
 - **CXX-10, pragmas.** No tracked C or C++ file holds a `#pragma` directive or a `_Pragma`
   operator, `#pragma once` included.
 
@@ -61,7 +63,8 @@ initialization" and CPP-3's "an external interface", read as the rows state; the
 cppcheck's results are read for as JPL Rule 1's undefined behaviour; the sanitizer settings
 `detect_leaks=0`, since a leak is not undefined behaviour and a host interpreter frees nothing at
 exit, and `new_delete_type_mismatch=0`, since the preloaded runtime applies it to libraries the
-repository does not build; and the choice of each tool below.
+repository does not build; the sanitizers' exemption of Monte Carlo, parity and like runs, which
+narrows the sanitizers and not coverage, so LANG-5 has no departure here; and the choice of each tool below.
 
 ## Tools
 
@@ -88,7 +91,7 @@ repository does not build; and the choice of each tool below.
 | CXX-1 | The compile commands, with CXX-2 and CXX-4 | CPP-5: a flight entry compiles as C++14 with the pinned compiler and no warning |
 | CXX-1 | fprime-fpp 3.4.0, `fpp-locate-defs`, over every tracked `.fpp` file that is not test code (LANG-17) | The style guide's Pascal case: every segment of a component's, port's or type's qualified name, and every module segment of a topology's, matches `[A-Z][A-Za-z0-9]*`. Its module directory layout: a port's file sits in `<package>/Ports/<Name>/`, a type's in `<package>/Types/<Name>/`, a component's in `<package>/<Name>/` and a topology's in a directory named `Top`, `<package>` being the first segment of the name and `<Name>` the last; a type a component defines lives with it. Constants and instances are not judged |
 | CXX-6 | osv-scanner | `scan source -r --no-ignore --include-git-root --x-no-default-plugins --x-plugins vcs/gitrepo --x-plugins filesystem/vendored` over the tree as the prepare leaves it: a known vulnerability in a dependency checked out as a git clone, or copied under a directory osv-scanner's vendored list names, fails. A record names the clone's directory as its package, in the `GIT` ecosystem |
-| CXX-1, CXX-6, CXX-8 | GCC's AddressSanitizer and UndefinedBehaviorSanitizer | JPL Rule 1's undefined behaviour on every path a measured test executes: the unit, integration and contract tests the measured run holds build with `-g --coverage -fsanitize=address,undefined -fno-sanitize-recover=all` and run with the sanitizer runtimes preloaded, `detect_leaks=0` and `new_delete_type_mismatch=0`; a sanitizer report fails, and so does an executed unit of product code whose object does not record a compile with these flags. A Monte Carlo run, a parity run and a run like them are exempt, whatever tier they are written in, and are left out of the measured run; so they are outside the coverage read below too |
+| CXX-1, CXX-6, CXX-8 | GCC's AddressSanitizer and UndefinedBehaviorSanitizer | JPL Rule 1's undefined behaviour on every path a measured test executes: the unit, integration and contract tests the measured run holds build with `-g --coverage -fsanitize=address,undefined -fno-sanitize-recover=all` and run with the sanitizer runtimes preloaded, `detect_leaks=0` and `new_delete_type_mismatch=0`; a sanitizer report fails, and so does an executed unit of product code whose object does not record a compile with these flags. A Monte Carlo run, a parity run and a run like them (CXX-9) are exempt from these sanitizers, whatever tier they are written in. The measured run is the one `[cpp] test` command in `wise-ci.toml`; a run that command does not start is left out of it, and no key lists a left-out run. A line or branch of product code that only a left-out run reaches fails the coverage read (CXX-8, LANG-5) |
 | CXX-8, LANG-5 | gcov with gcovr | The unit, integration and contract tests build with `--coverage` and the sanitizer flags above; `gcovr --no-markers --exclude-throw-branches --exclude-unreachable-branches`; a line or branch of product code no measured test reaches fails, read from gcovr's report, with no threshold. Each tracked header of product code is also compiled on its own with `--coverage`, so inline code no measured unit reaches fails |
 | LANG-5 | cppcheck | `--enable=unusedFunction` over every compile command: a template in a tracked file of product code that no unit instantiates fails. No `--inline-suppr` is passed, so a suppression comment suppresses nothing |
 | CXX-1, CXX-6 | cppcheck | JPL Rule 1's undefined behaviour on paths no test runs: `--enable=warning` over every compile command, no `--inline-suppr`; a result of severity `error` or `warning`, located in a tracked file, whose CWE is 119, 125, 128, 131, 190, 191, 369, 415, 416, 457, 476, 562, 590, 664, 758, 762, 786, 787, 788 or 908 fails |
@@ -101,8 +104,11 @@ repository does not build; and the choice of each tool below.
   which its query under-approximates by design; AV 203 for floating-point underflow; a known
   vulnerability in a dependency copied without its git history under a directory name
   osv-scanner's vendored list does not hold; whether a system test built without `--coverage` runs
-  product code; whether a run left out of the measured run is a Monte Carlo run, a parity run or a
-  run like them, since no property of a test file tells such a run from a unit test; and, for a
+  product code; whether a run left out of the measured run is a Monte Carlo run, a parity run or one
+  whose verdict is a statistic or an agreement over many results and not an expected result for
+  each input, since no property of a test file tells such a run from a unit test, and no check
+  reads which runs are left out, that set being the difference between `[cpp] test`'s command and
+  the repository's full test recipe; and, for a
   test a plain CTest `add_test` runs, whether its source carries the test postfix, since CTest's
   report names no source. Looked for: `codeql/cpp-queries` 1.10.2; the
   coding-standards packs at 2.63.0; F´'s 32 queries; clang-tidy 23.1.8's checks; GCC 16.2.0's
