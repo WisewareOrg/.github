@@ -115,6 +115,7 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
     { selector: 'typeParameter', format: ['PascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid', custom: ascii },
     { selector: 'interface', format: ['StrictPascalCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid',
       custom: { regex: '^I[A-Z][a-z0-9]|[^A-Za-z0-9_$]', match: false } },
+    { selector: ['objectLiteralProperty', 'typeProperty'], modifiers: ['requiresQuotes'], format: null },
     { selector: 'import', format: null, custom: ascii },
     { selector: 'import', modifiers: ['namespace'], format: ['strictCamelCase'], custom: ascii,
       filter: { regex: '^(\\$|THREE)$', match: false } },
