@@ -50,14 +50,14 @@ policy with the other languages, so that "not called" is a reason written in the
 | GO-2 | golangci-lint | `formatters.enable: [gofmt]` |
 | GO-3 | godoclint, in golangci-lint | `pkg-doc`, `start-with-name`, `require-pkg-doc`, and `require-doc` for exported names; test files left out |
 | GO-5 | gosec, in golangci-lint | Every rule, test files included; a suppression is `#nosec <rule> -- <reason>` (`nosec-require-rules`, `nosec-require-justification`); a `#nosec` that suppresses no finding of a rule it names fails, which neither gosec nor nolintlint reports, so the check's own predicate reruns gosec with every `#nosec` ignored. Not run by the shared checks: the rerun for a `#nosec` that suppresses no finding. |
-| GO-5 | govulncheck | `-scan symbol`; any vulnerability it reports fails, at module, package or symbol level. The shared checks run it with `-scan symbol`, whose exit status counts a vulnerability a called symbol reaches only. Not run by the shared checks: a vulnerability at module or package level. |
+| GO-5 | govulncheck | `-scan symbol`; any vulnerability it reports fails, at module, package or symbol level. The shared checks run it at each level: `-scan symbol`, `-scan package` and `-scan module`. |
 | GO-5 | CodeQL | The Go analysis, in every repository that holds Go. It builds each module with cgo off. The shared checks run it with build mode `autobuild`. Not run by the shared checks: the build with cgo off. |
 | COD-3 | nolintlint, in golangci-lint | `require-explanation: true`, `require-specific: true`, `allow-unused: false`: a `//nolint:<linter> // <reason>` names its linter, gives its reason and suppresses a finding |
 | LANG-6 | gocyclo, in golangci-lint | A function of 15 passes and one of 16 fails: `min-complexity: 15` |
 | GO-6 | `go test` | `-race ./...` |
 | GO-7 | `go` | `GOFLAGS=-mod=readonly`; a module that requires anything has a committed `go.sum`, and `go mod tidy -diff` shows no change |
 | LANG-9 | `go test` | Runs only `_test.go` files as tests: a test in a file named otherwise never runs, and it and the code it tests read unreached. Not run by the shared checks. |
-| GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./...` over every package outside the stated system-test locations; a statement of product code with a count of zero fails. Not run by the shared checks. |
+| GO-8, LANG-5 | `go test` | `go test -covermode=atomic -coverpkg=./...` over every package outside the stated system-test locations; a statement of product code with a count of zero fails. The shared checks run `go test -race` with those options and hold the profile with go-test-coverage to 100% of statements per file, package and in total, leaving out a file whose path names test code (LANG-17) by its `exclude.paths` patterns, and read no `[tests] product-code`. They read no system-test location, so a test of any tier that `go test` runs counts toward the measure. Not run by the shared checks: the exclusion of the stated system-test locations. |
 | LANG-5 | Review | That the measured run holds no system-tier test (the plan's TST-14), since no tool reads a test's tier |
 
 - **GO-9.** No tool decides these sections of *Go Code Review Comments*, and review holds them:

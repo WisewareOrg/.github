@@ -76,7 +76,7 @@ choice of each tool below.
 | PY-10 | The check's own predicate | A Dockerfile `RUN` line that runs `uv sync` without `--no-dev` fails. Not run by the shared checks. |
 | PY-12 | The check's own predicate | A tracked Python file whose first line is an interpreter line that does not start `#!/usr/bin/env ` fails. Not run by the shared checks. |
 | PY-7 | pytest | The test runner. The shared checks run it per tracked `uv.lock`; a tracked `.py` file under no `uv.lock` is not judged, which fails their run. |
-| LANG-9 | pytest | `python_files = *_test.py`: a test file named otherwise is not collected, so the code it tests reads unreached. Not run by the shared checks. |
+| LANG-9 | pytest | `python_files = *_test.py`: a test file named otherwise is not collected, so the code it tests reads unreached. The shared checks run pytest with that option. |
 | PY-7, LANG-5 | coverage.py | `[run] branch = true`, `patch = ["subprocess"]`; `[report] exclude_lines` with PY-9's two patterns and no other, `partial_branches = []`, `fail_under = 100`; reported over every tracked Python file of product code outside the stated system-test locations. The shared checks report over every tracked `.py` file that is product code and read no system-test location, so a test of any tier that pytest runs counts toward the measure. Not run by the shared checks: the exclusion of the stated system-test locations. |
 | LANG-5 | Review | That the measured run holds no system-tier test (the plan's TST-14), since no tool reads a test's tier |
 

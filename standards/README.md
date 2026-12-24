@@ -5,10 +5,16 @@ The organization's standard for each language it accepts, as the
 standard for the language and the tools and settings that enforce it. The tools run in the shared
 checks of [wise-ci](https://github.com/WisewareOrg/wise-ci): a repository runs them all through
 one entry and states what they need to know about it in one file, `wise-ci.toml`. A tool the shared
-checks run uses the configuration they ship and not the repository's own, and its exit status is the
-verdict, except CodeQL: its job fails only on an execution error, and a finding gates through the
-repository ruleset's code-scanning rule. The shared checks read one key of `wise-ci.toml`, the one
-LANG-17's row names; a rule that names another key says in its row that they do not read it.
+checks run uses the configuration they ship and not the repository's own, except that a C or C++
+build is the repository's own `[cpp] test` command and each TypeScript project's `tsconfig.json` is
+extended by the shipped options. Its exit status is the verdict, except CodeQL: its job fails only
+on an execution error, and a finding gates through the repository ruleset's code-scanning rule; and
+cppcheck, whose results the shared checks hold to a severity and a list of CWEs. The shared checks
+read four keys of `wise-ci.toml`: `[tests] product-code`, which LANG-17's row names; `[cpp] test`,
+which CXX-8 names; and `[cpp] compile-commands` and `[cpp] flight`, which no rule names and which
+the cpp.md rows that need them define. A C or C++ repository whose `wise-ci.toml` states no
+`[cpp]` key a step needs is not judged, which fails its run. A rule that names another key says in
+its row that they do not read it.
 
 A row names the tool, with its settings, that decides its rule. A row whose tool the shared checks
 run is held by that run. A row ending *Not run by the shared checks* names a tool, or a check's own
@@ -113,13 +119,13 @@ and the list of accepted languages.
 |---|---|---|
 | LANG-3 | Each language's toolchain check | The pin and the forms that fail are each language standard's LANG-3 row. Not run by the shared checks. |
 | LANG-12 | Renovate, with the organization's shared preset | Opens a pull request for each stable release of a pinned toolchain; the pin is current once that pull request merges, and no check fails a pin whose update is left unmerged |
-| LANG-9 | Each language's test runner | Each language standard's LANG-9 row. Not run by the shared checks. |
+| LANG-9 | Each language's test runner | Each language standard's LANG-9 row. The shared checks run Python's, which collects `*_test.py` files only, and shell's, which runs `.bats` files only. Not run by the shared checks: Go's, TypeScript's and C and C++'s. |
 | LANG-10 | A UTF-8 decode, in each language's static check | A tracked file of the language that does not decode as UTF-8 fails. Not run by the shared checks. |
 | LANG-14 | Each language's coverage check | A repository holding a language that has a coverage check, whose `wise-ci.toml` states no system-test locations, fails, and an empty list (`system = []`) states that it has none; a stated location that holds no tracked file fails; a test under a stated location is not measured. The shared checks read no `system` key from `wise-ci.toml`. Not run by the shared checks. |
 | LANG-15 | The code-scanning check | A security alert dismissed as won't fix fails. Not run by the shared checks. |
 | LANG-16 | Each language's audit check | An entry in `wise-ci.toml` that matches no finding in any tracked lock or module fails. The shared checks read no dependency entry from `wise-ci.toml`. Not run by the shared checks. |
 | LANG-17 | Python's coverage step | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`. A file the repository states as product code is product code whatever its path. The step reads that statement from `[tests] product-code` of `wise-ci.toml`: a list of strings, each a tracked file or a directory by whole path segments; a value that is not a list of strings, or an entry that matches no tracked `.py` file, fails it. |
-| LANG-17 | Each other language's coverage check, and cpp.md's CXX-1 row | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`. A file the repository states as product code is product code whatever its path. Not run by the shared checks. |
+| LANG-17 | Each other language's coverage check, and cpp.md's CXX-1 row | A file's path names it test code when `mock`, `mocks`, `test`, `tests`, `testing`, `fixture` or `fixtures`, in any case, is a word of its tracked path, the path's words being split at `/`, `.`, `_` and `-` and before an upper-case letter that follows a lower-case one: `labgrid_mock.py`, `mock/actuator/Actuator.cpp`, `mocks/Card.svelte`, `Card.mock.svelte`, `read-mock.ts`, `MockClock.hpp`, `_testing/repo.py`, `fixtures.py`, `tests/helpers.py`. A file the repository states as product code is product code whatever its path. The shared checks run the words in gcovr's `--exclude` patterns for C and C++ and in go-test-coverage's `exclude.paths` for Go, patterns written apart from this row and from each other, and read no `[tests] product-code` for either. Not run by the shared checks: that those patterns agree with this row, the exclusion in TypeScript's coverage check and in cpp.md's CXX-1 row, and the statement of product code for C, C++, Go and TypeScript. |
 
 No tool decides these, and review holds them, since each is a judgement of what code or text
 means: whether a record's reason is true, and whether a security dismissal's comment shows why the

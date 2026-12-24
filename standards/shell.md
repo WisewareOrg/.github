@@ -94,8 +94,8 @@ choice of each tool below.
 | SH-7 | The check's own predicate, over shfmt's syntax tree | A recipe or step line holding a variable, a pipe, a condition, a loop, an operator other than `&&` (a redirection to a literal path is not one), or a second command fails. Not run by the shared checks. |
 | LANG-6 | The check's own count, over shfmt's syntax tree | Per function: 1, plus each `if` and `elif`, `for`, `while` and `until`, each `case` item, and each `&&` and `||`; 15 passes and 16 fails. Not run by the shared checks. |
 | LANG-7 | A line-length count | A line longer than 120 characters fails, except as LANG-7 allows. Not run by the shared checks. |
-| SH-8 | bats-core | The test runner; each test runs under the shell its script names. Not run by the shared checks. |
-| LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs. Not run by the shared checks. |
+| SH-8 | bats-core | The test runner; each test runs under the shell its script names. The shared checks run `bats` over every tracked `.bats` file. Not run by the shared checks: that each test runs under the shell its script names. |
+| LANG-9 | bats-core | Runs only `.bats` files: a test in a file named otherwise never runs. The shared checks run `bats` over every tracked `.bats` file. Not run by the shared checks: a test in a file named otherwise, which never runs and which no check reports, since shell is not measured for coverage. |
 
 - **SH-10.** No tool decides these, and review holds them: that an error message goes to STDERR
   (§3.1); whether a comment says enough; whether a name is descriptive; an external command used
