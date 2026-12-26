@@ -16,7 +16,9 @@ and the `[[advisory]]` table, which no rule names and which the rows that need t
 three are read by the Python check alone. A C or C++ repository whose `wise-ci.toml` states no
 `[cpp]` key a step needs is not judged, which fails its run, except that no `[cpp] flight` is a
 repository with no flight code, which passes. A rule that names another key says in its row that
-they do not read it.
+they do not read it. A C or C++ CodeQL leg is built by the `[cpp] test` command where `wise-ci.toml` states it,
+and that command's failure fails that leg, which then uploads nothing for C and C++ on that commit; no rule names
+that use of the key.
 
 A row names the tool, with its settings, that decides its rule. A row whose tool the shared checks
 run is held by that run. A row ending *Not run by the shared checks* names a tool, or a check's own
