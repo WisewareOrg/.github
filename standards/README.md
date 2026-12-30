@@ -9,7 +9,8 @@ checks run uses the configuration they ship and not the repository's own, except
 build is the repository's own `[cpp] test` command and each TypeScript project's `tsconfig.json` is
 extended by the shipped options. Its exit status is the verdict, except CodeQL: its job fails only
 on an execution error, and a finding gates through the repository ruleset's code-scanning rule; and
-cppcheck, whose results the shared checks hold to a severity and a list of CWEs. The shared checks
+cppcheck, whose results the shared checks hold to a severity and a list of CWEs, and, for an
+uncalled function and an analysis that ended early, to a location in a tracked file. The shared checks
 read these keys of `wise-ci.toml`: `[tests] product-code`, which LANG-17's row names; `[cpp] test`,
 which CXX-8 names; and `[cpp] compile-commands`, `[cpp] flight`, `[tests] system`, `[tests] test-code`
 and the `[[advisory]]` table, which no rule names and which the rows that need them define; the last
