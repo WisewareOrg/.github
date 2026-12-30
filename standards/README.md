@@ -81,9 +81,10 @@ Each language standard applies these and does not restate them.
   that matches no finding.
 - **LANG-17, test code.** Test code is the test files, a file its language's standard names as
   its test framework's, and a file whose path names it test code, a mock, a test helper or a
-  fixture; all other code is product code, whatever imports or includes it. A mock is named a mock.
-  A repository states which of its files are product code whatever their name, such as a fixture
-  that is the product.
+  fixture. Product code is the code the product ships, whatever imports or includes it; a
+  repository's tooling in a language the product does not ship is not product code. A mock is
+  named a mock. A repository states which of its files are product code whatever their name, such
+  as a fixture that is the product, and which are not.
 
 | Tool | Record | What holds its form and reason |
 |---|---|---|
