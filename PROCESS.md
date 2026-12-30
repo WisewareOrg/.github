@@ -181,12 +181,12 @@ Every repository uses these four tiers, by these names.
   branches, over the unit, integration and contract tests. The system tier tests the product as
   built for release and is not measured; code is built so that the other three tiers can reach
   all of it.
-- **TST-15.** Code that no test reaches, anywhere in the repository, fails. It means one of three
-  things. Something was overbuilt, and the code is removed. Something was underspecified, and the
-  missing case is added to the requirement or the test cases. Or the tests cannot yet reach code
-  that is right, and the means to reach it is built: a full disk is tested with a mock that
-  reports one. Defensive code is kept, and it is tested. Code that runs in only one configuration
-  is reached by running the tests in that configuration.
+- **TST-15.** [Product code](standards/README.md#rules-for-every-language) that no test reaches
+  fails. It means one of three things. Something was overbuilt, and the code is removed.
+  Something was underspecified, and the missing case is added to the requirement or the test
+  cases. Or the tests cannot yet reach code that is right, and the means to reach it is built: a
+  full disk is tested with a mock that reports one. Defensive code is kept, and it is tested. Code
+  that runs in only one configuration is reached by running the tests in that configuration.
 - **TST-16.** The gate is unreached code itself. There is no percentage to meet.
 
 Source for TST-15: NPR 7150.2D §4.5.9 (SWE-189), note, which says that code the tests do not cover
@@ -206,7 +206,7 @@ ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b ta
 Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
 Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
 TST-1's exclusion of the other three methods, the four tier names and what each is verified
-against, TST-5, TST-7, TST-15 as a gate, and TST-16.
+against, TST-5, TST-7, TST-15 as a gate and its limit to product code, and TST-16.
 
 ## Code
 
