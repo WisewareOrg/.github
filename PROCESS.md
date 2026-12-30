@@ -187,7 +187,7 @@ Every repository uses these four tiers, by these names.
   cases. Or the tests cannot yet reach code that is right, and the means to reach it is built: a
   full disk is tested with a mock that reports one. Defensive code is kept, and it is tested. Code
   that runs in only one configuration is reached by running the tests in that configuration.
-- **TST-16.** The gate is unreached code itself. There is no percentage to meet.
+- **TST-16.** The gate is unreached product code itself. There is no percentage to meet.
 
 Source for TST-15: NPR 7150.2D §4.5.9 (SWE-189), note, which says that code the tests do not cover
 "means one of four things and each requires action": a missing requirement, a missing test,
