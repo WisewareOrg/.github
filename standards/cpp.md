@@ -102,8 +102,8 @@ narrows the sanitizers and not coverage, so LANG-5 has no departure here; and th
   and not only one at file scope; CPP-25's ban on the standard library; CPP-30, which asks whether
   an earlier named constant exists; JPL Rules 6 and 8, on task ownership, and Rule 10, which is a
   property of the platform's configuration; JPL Rule 16's Boolean test in a `.c` file, where a
-  comparison has type `int`, so that F´'s query, which reads `bool`, fails every assertion and is
-  left out there, and no query or compiler option tells a Boolean test from a value by its type;
+  comparison has type `int`, so that F´'s query, which reads `bool`, reports a Boolean test as not
+  Boolean, depending on how the unit is compiled, and is left out there, and no query or compiler option tells a Boolean test from a value by its type;
   FLP32-C on an unconstrained `sqrt`, `log` or `pow`,
   which its query under-approximates by design; AV 203 for floating-point underflow; a known
   vulnerability in a dependency copied without its git history under a directory name
