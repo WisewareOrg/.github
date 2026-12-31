@@ -206,7 +206,8 @@ ECSS-E-ST-40C Rev.1 §5.5.3.2 and §5.6.3; NASA-STD-8739.8B Table 1, SWE-065b ta
 Practices, reviewer guide ("Will the tests actually fail when the code is broken?"); Google Testing
 Blog, "Code Coverage Best Practices"; Inozemtseva and Holmes (ICSE 2014). Organization decisions:
 TST-1's exclusion of the other three methods, the four tier names and what each is verified
-against, TST-5, TST-7, TST-15 as a gate and its limit to product code, and TST-16.
+against, TST-5, TST-7, TST-14's exclusion of the system tier, TST-15 as a gate and its limit to
+product code, and TST-16.
 
 ## Code
 
