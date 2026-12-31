@@ -33,8 +33,11 @@ from the published rule sets of the tools.
   with a known vulnerability fails (the plan's SEC-2).
 - **TS-7, dependencies.** Every dependency is an exact version in a committed lock file, and every
   install uses the lock as committed.
-- **TS-8, tests.** Tests are run by Vitest, and coverage is measured by line and by branch; a
-  browser test, of the system tier, is run by Playwright. A test file is named `*.test.ts`, a test
+- **TS-8, tests.** Tests are run by Vitest or by Playwright. What a test runs, and not its runner,
+  sets its tier (the plan's TST-3): a Playwright test of a component, or of the page with its
+  backend mocked, is a unit or an integration test, and one of the product as built for release is
+  a system test. Coverage is measured by line and by branch, over the unit, integration and
+  contract tests of both runners joined into one result. A test file is named `*.test.ts`, a test
   Vitest runs, or `*.spec.ts`, a browser test Playwright runs. A `vitest.config.*` or
   `playwright.config.*` file, which its runner loads for tests alone, is the test framework's
   file (LANG-17).
@@ -53,7 +56,7 @@ since TypeScript 6.0 and lists the checks in TS-3 as off by default; typescript-
 its rule sets enable no formatting rules. Organization decisions: a line of 120 characters, where
 the guide's column limit is 80; the checks in TS-3 beyond `strict`; TS-5's requirement on every
 exported name; the scope of TS-6; TS-7; TS-8's two postfixes, one for each runner, and its naming
-of each runner's configuration file, and Playwright for the system tier's browser tests; TS-9; the
+of each runner's configuration file, and Playwright for browser tests of any tier; TS-9; the
 default export of a tool's configuration file, which the tool loads by that export; and the choice
 of each tool below.
 
@@ -90,8 +93,8 @@ compiler is not the toolchain, because TS-9 sets two versions of it.
 | LANG-6 | ESLint | `complexity` with `max: 15` |
 | TS-7 | npm | A committed `package-lock.json` at each npm workspace root, current with its `package.json` files; no other package manager's lock. No tracked recipe, workflow step, Dockerfile `RUN` line or script installs by any command but `npm ci` (`npm install`, `npm i`, `npm add`, and every `yarn`, `pnpm` or `bun` install fail). The shared checks run `npm ci` in the directory of each tracked `package-lock.json`, which fails a lock that disagrees with its `package.json` files. Not run by the shared checks: the lock at each workspace root, another manager's lock, and the other install commands. |
 | LANG-9 | Vitest | Collects only `*.test.ts` files: no other file runs under Vitest, and a test file named with neither postfix is product code, so it and the code it tests read unreached. Not run by the shared checks. |
-| TS-8, LANG-5 | Vitest | `coverage.provider: 'istanbul'`; every tier but the system tier in one run, over the repository's own tracked product code outside the stated system-test locations; a line or branch no measured test reaches fails, read from the run's report, with no threshold. The shared checks run `vitest run` with thresholds of 100 on lines and branches, which is how Vitest fails a line or branch no measured test reaches, in each directory tracking a Vitest or Vite configuration, over the files that configuration includes; a directory where `vitest` is not installed is not judged, which fails their run. They pass Vitest no `include` or `exclude`, so a test file the configuration does not include runs nowhere in the shared checks, which departs from the plan's TST-7: a release can be cut from a revision on which it has not passed. Not run by the shared checks: the exclusion of the stated system-test locations. |
-| LANG-5 | Review | That the measured run holds no system-tier test (the plan's TST-14), since no tool reads a test's tier |
+| TS-8, LANG-5 | Vitest and Playwright | `coverage.provider: 'istanbul'`; every tier but the system tier, the Vitest and Playwright runs each counted by Istanbul and joined before the result is judged, over the repository's own tracked product code outside the stated system-test locations; a line or branch no measured test reaches fails, read from the run's report, with no threshold. The shared checks run `vitest run` with thresholds of 100 on lines and branches, which is how Vitest fails a line or branch no measured test reaches, in each directory tracking a Vitest or Vite configuration, over the files that configuration includes; a directory where `vitest` is not installed is not judged, which fails their run. They pass Vitest no `include` or `exclude`, so a test file the configuration does not include runs nowhere in the shared checks, which departs from the plan's TST-7: a release can be cut from a revision on which it has not passed. Not run by the shared checks: the Playwright tests, the joining of their coverage with Vitest's, and the exclusion of the stated system-test locations. |
+| LANG-5 | Review | That no measured run, of Vitest or of Playwright, holds a system-tier test (the plan's TST-14), since no tool reads a test's tier |
 | LANG-5 | ESLint | `no-warning-comments` with the terms `istanbul ignore`, `v8 ignore` and `c8 ignore` at the comment's start: a coverage-ignore comment fails, since istanbul has no switch to turn its markers off |
 
 - **TS-1's naming options.** `@typescript-eslint/naming-convention`, as shipped:
