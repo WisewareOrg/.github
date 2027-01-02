@@ -22,7 +22,7 @@ repository with no flight code, which passes. A rule that names another key says
 they do not read it. A C or C++ CodeQL leg is built by the `[cpp] test` command where `wise-ci.toml` states it,
 and that command's failure fails that leg, which then uploads nothing for C and C++ on that commit; no rule names
 that use of the key. The Tools rows describe wise-ci at commit
-`e4a123c6b011add82e7d2f275d577541baa6d9cd`; a change to a check that a row describes moves that
+`43fae3d2e7f5391f6c0b2df1d1bfdf706c8e1217`; a change to a check that a row describes moves that
 commit and the row together, and the list below the Tools table says what holds that.
 
 A row names the tool, with its settings, that decides its rule. A row whose tool the shared checks
